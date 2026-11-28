@@ -1,0 +1,965 @@
+[
+ {
+  "id": "Mjolnir",
+  "name": "Mjölnir",
+  "tooltip": "Thor's hammer. Strikes hard; slays frost giants and the dead.",
+  "kind": "sword",
+  "sprite": "labrys",
+  "palette": "basalt",
+  "accent": "wood",
+  "damage": 62,
+  "use_time": 34,
+  "knockback": 9.0,
+  "size": [
+   48,
+   48
+  ],
+  "rarity": "Pink",
+  "value": 150000,
+  "bonus_vs": [
+   "mod:Draugr",
+   "mod:Jotunn"
+  ],
+  "recipe": {
+   "ingredients": [
+    [
+     "mod:ThunderIron",
+     14
+    ],
+    [
+     "vanilla:HallowedBar",
+     8
+    ],
+    [
+     "mod:RuneStone",
+     6
+    ]
+   ],
+   "station": "vanilla:MythrilAnvil"
+  }
+ },
+ {
+  "id": "Gungnir",
+  "name": "Gungnir",
+  "tooltip": "Odin's spear. It never misses its mark.",
+  "kind": "sword",
+  "sprite": "trident",
+  "palette": "gold",
+  "damage": 54,
+  "use_time": 22,
+  "knockback": 6.0,
+  "size": [
+   54,
+   54
+  ],
+  "rarity": "Pink",
+  "value": 140000,
+  "recipe": {
+   "ingredients": [
+    [
+     "mod:Heartwood",
+     10
+    ],
+    [
+     "vanilla:GoldBar",
+     12
+    ],
+    [
+     "mod:MimirGlass",
+     4
+    ],
+    [
+     "mod:RuneStone",
+     6
+    ]
+   ],
+   "station": "vanilla:MythrilAnvil"
+  }
+ },
+ {
+  "id": "Gjallarhorn",
+  "name": "Gjallarhorn",
+  "tooltip": "Heimdall's horn. Quickens your step and steadies your strikes.",
+  "kind": "accessory",
+  "sprite": "horn",
+  "palette": "gold",
+  "effects": {
+   "speed": 0.2,
+   "crit": 8
+  },
+  "defense": 2,
+  "size": [
+   34,
+   34
+  ],
+  "rarity": "Lime",
+  "value": 80000,
+  "recipe": {
+   "ingredients": [
+    [
+     "mod:RainbowShard",
+     6
+    ],
+    [
+     "vanilla:GoldBar",
+     8
+    ],
+    [
+     "mod:RuneStone",
+     4
+    ]
+   ],
+   "station": "vanilla:Anvils"
+  }
+ },
+ {
+  "id": "FreyrsBow",
+  "name": "Skadi's Hunting Bow",
+  "tooltip": "A winter huntress's bow. Fast and light.",
+  "kind": "bow",
+  "sprite": "bow",
+  "palette": "wood",
+  "damage": 34,
+  "use_time": 17,
+  "knockback": 2.5,
+  "size": [
+   24,
+   46
+  ],
+  "rarity": "Green",
+  "value": 30000,
+  "recipe": {
+   "ingredients": [
+    [
+     "mod:Heartwood",
+     8
+    ],
+    [
+     "mod:SpindleThread",
+     4
+    ]
+   ],
+   "station": "vanilla:Anvils"
+  }
+ },
+ {
+  "id": "DraugrBlade",
+  "name": "Draugr Blade",
+  "tooltip": "A barrow-blade, nicked and rusted but still sharp.",
+  "kind": "sword",
+  "sprite": "xiphos",
+  "palette": "basalt",
+  "damage": 24,
+  "use_time": 25,
+  "knockback": 4.0,
+  "size": [
+   40,
+   40
+  ],
+  "rarity": "Blue",
+  "value": 9000,
+  "recipe": {
+   "ingredients": [
+    [
+     "vanilla:IronBar",
+     8
+    ],
+    [
+     "mod:RuneStone",
+     2
+    ]
+   ],
+   "station": "vanilla:Anvils"
+  }
+ },
+ {
+  "id": "StaffOfStorms",
+  "name": "Staff of Storms",
+  "tooltip": "Thor's lightning at your call.",
+  "kind": "staff",
+  "sprite": "staff",
+  "palette": "wood",
+  "accent": "duat",
+  "damage": 40,
+  "mana": 12,
+  "use_time": 28,
+  "knockback": 5.0,
+  "shoot": "ThorBolt",
+  "shoot_speed": 14.0,
+  "size": [
+   40,
+   40
+  ],
+  "rarity": "Lime",
+  "value": 70000,
+  "recipe": {
+   "ingredients": [
+    [
+     "mod:ThunderIron",
+     10
+    ],
+    [
+     "mod:Heartwood",
+     6
+    ],
+    [
+     "vanilla:Cloud",
+     12
+    ]
+   ],
+   "station": "vanilla:MythrilAnvil"
+  }
+ },
+ {
+  "id": "RavenCharm",
+  "name": "Odin's Raven Charm",
+  "tooltip": "Huginn and Muninn tell you where to strike.",
+  "kind": "accessory",
+  "sprite": "charm",
+  "palette": "basalt",
+  "accent": "gold",
+  "effects": {
+   "crit": 7,
+   "damage": 0.05
+  },
+  "size": [
+   30,
+   30
+  ],
+  "rarity": "Green",
+  "value": 20000,
+  "recipe": {
+   "ingredients": [
+    [
+     "mod:RuneStone",
+     5
+    ],
+    [
+     "vanilla:Feather",
+     6
+    ]
+   ],
+   "station": "vanilla:Anvils"
+  }
+ },
+ {
+  "id": "BifrostBoots",
+  "name": "Bifrost Sandals",
+  "tooltip": "Walk the rainbow bridge.",
+  "kind": "accessory",
+  "sprite": "sandals",
+  "palette": "duat",
+  "accent": "gold",
+  "effects": {
+   "run_speed": 6.5,
+   "speed": 0.1,
+   "no_fall": true
+  },
+  "size": [
+   32,
+   32
+  ],
+  "rarity": "Green",
+  "value": 30000,
+  "recipe": {
+   "ingredients": [
+    [
+     "mod:RainbowShard",
+     5
+    ],
+    [
+     "vanilla:Leather",
+     6
+    ]
+   ],
+   "station": "vanilla:Anvils"
+  }
+ },
+ {
+  "id": "TyrsShield",
+  "name": "Tyr's Oathshield",
+  "tooltip": "He gave his hand for an oath. You take no knockback.",
+  "kind": "accessory",
+  "sprite": "shield",
+  "palette": "bone",
+  "accent": "blood",
+  "effects": {
+   "no_knockback": true
+  },
+  "defense": 5,
+  "size": [
+   32,
+   34
+  ],
+  "rarity": "Lime",
+  "value": 50000,
+  "recipe": {
+   "ingredients": [
+    [
+     "vanilla:IronBar",
+     12
+    ],
+    [
+     "mod:RuneStone",
+     4
+    ]
+   ],
+   "station": "vanilla:Anvils"
+  }
+ },
+ {
+  "id": "HeimdallsEye",
+  "name": "Heimdall's Eye",
+  "tooltip": "He hears the grass grow. Critical strikes and a longer stride.",
+  "kind": "accessory",
+  "sprite": "eye",
+  "palette": "gold",
+  "accent": "duat",
+  "effects": {
+   "crit": 10,
+   "speed": 0.08
+  },
+  "size": [
+   30,
+   30
+  ],
+  "rarity": "Lime",
+  "value": 60000,
+  "recipe": {
+   "ingredients": [
+    [
+     "mod:MimirGlass",
+     3
+    ],
+    [
+     "mod:RainbowShard",
+     3
+    ]
+   ],
+   "station": "vanilla:Anvils"
+  }
+ },
+ {
+  "id": "FreyrsTotem",
+  "name": "Freyr's Totem",
+  "tooltip": "A golden harvest-idol. More life, regenerating.",
+  "kind": "accessory",
+  "sprite": "idol",
+  "palette": "gold",
+  "effects": {
+   "life": 40,
+   "regen": 2
+  },
+  "size": [
+   28,
+   34
+  ],
+  "rarity": "Green",
+  "value": 40000,
+  "recipe": {
+   "ingredients": [
+    [
+     "mod:Heartwood",
+     6
+    ],
+    [
+     "mod:ValhallaHoney",
+     3
+    ]
+   ],
+   "station": "vanilla:Anvils"
+  }
+ },
+ {
+  "id": "OdinsMantle",
+  "name": "Odin's Mantle",
+  "tooltip": "A wanderer's cloak. More damage, more mana.",
+  "kind": "accessory",
+  "sprite": "cloak",
+  "palette": "lapis",
+  "effects": {
+   "damage": 0.08,
+   "mana": 60
+  },
+  "size": [
+   30,
+   34
+  ],
+  "rarity": "Lime",
+  "value": 70000,
+  "recipe": {
+   "ingredients": [
+    [
+     "mod:RavenCharm",
+     1
+    ],
+    [
+     "vanilla:Silk",
+     10
+    ],
+    [
+     "mod:MimirGlass",
+     2
+    ]
+   ],
+   "station": "vanilla:Anvils"
+  }
+ },
+ {
+  "id": "FenrirsFetter",
+  "name": "Gleipnir Fragment",
+  "tooltip": "A sliver of the unbreakable ribbon. Grants minions and resolve.",
+  "kind": "accessory",
+  "sprite": "relic",
+  "palette": "bone",
+  "accent": "blood",
+  "effects": {
+   "minions": 1,
+   "damage": 0.1,
+   "no_knockback": true
+  },
+  "size": [
+   30,
+   30
+  ],
+  "rarity": "Yellow",
+  "value": 120000
+ },
+ {
+  "id": "ThorsValorPotion",
+  "name": "Thor's Valor",
+  "tooltip": "Increases damage",
+  "kind": "potion",
+  "buff": "ThorsValor",
+  "seconds": 600,
+  "sprite": "potion",
+  "palette": "sun",
+  "rarity": "Green",
+  "value": 2000,
+  "recipe": {
+   "ingredients": [
+    [
+     "vanilla:BottledWater",
+     1
+    ],
+    [
+     "mod:ThunderIron",
+     1
+    ]
+   ],
+   "station": "vanilla:Bottles"
+  }
+ },
+ {
+  "id": "AegisPotion",
+  "name": "Aegis of Frigg",
+  "tooltip": "Life regeneration",
+  "kind": "potion",
+  "buff": "AegisOfFrigg",
+  "seconds": 600,
+  "sprite": "potion",
+  "palette": "linen",
+  "rarity": "Green",
+  "value": 2000,
+  "recipe": {
+   "ingredients": [
+    [
+     "vanilla:BottledWater",
+     1
+    ],
+    [
+     "mod:SpindleThread",
+     1
+    ]
+   ],
+   "station": "vanilla:Bottles"
+  }
+ },
+ {
+  "id": "BifrostPotion",
+  "name": "Bifrost Spark",
+  "tooltip": "Increases movement speed",
+  "kind": "potion",
+  "buff": "BifrostSpark",
+  "seconds": 480,
+  "sprite": "potion",
+  "palette": "duat",
+  "rarity": "Green",
+  "value": 2000,
+  "recipe": {
+   "ingredients": [
+    [
+     "vanilla:BottledWater",
+     1
+    ],
+    [
+     "mod:RainbowShard",
+     1
+    ]
+   ],
+   "station": "vanilla:Bottles"
+  }
+ },
+ {
+  "id": "AllFathersEyePotion",
+  "name": "All-Father's Eye",
+  "tooltip": "Increases critical chance",
+  "kind": "potion",
+  "buff": "AllFathersEye",
+  "seconds": 600,
+  "sprite": "potion",
+  "palette": "lapis",
+  "rarity": "Green",
+  "value": 2000,
+  "recipe": {
+   "ingredients": [
+    [
+     "vanilla:BottledWater",
+     1
+    ],
+    [
+     "mod:MimirGlass",
+     1
+    ]
+   ],
+   "station": "vanilla:Bottles"
+  }
+ },
+ {
+  "id": "HallMeadPotion",
+  "name": "Hall Mead",
+  "tooltip": "Strong regeneration",
+  "kind": "potion",
+  "buff": "HallMead",
+  "seconds": 300,
+  "sprite": "potion",
+  "palette": "gold",
+  "rarity": "Green",
+  "value": 2000,
+  "recipe": {
+   "ingredients": [
+    [
+     "vanilla:BottledWater",
+     1
+    ],
+    [
+     "mod:ValhallaHoney",
+     1
+    ]
+   ],
+   "station": "vanilla:Bottles"
+  }
+ },
+ {
+  "id": "TricksterPotion",
+  "name": "Trickster's Draught",
+  "tooltip": "Speed and critical chance",
+  "kind": "potion",
+  "buff": "TricksterDraught",
+  "seconds": 480,
+  "sprite": "potion",
+  "palette": "scarab",
+  "rarity": "Green",
+  "value": 2000,
+  "recipe": {
+   "ingredients": [
+    [
+     "vanilla:BottledWater",
+     1
+    ],
+    [
+     "mod:SerpentScale",
+     1
+    ]
+   ],
+   "station": "vanilla:Bottles"
+  }
+ },
+ {
+  "id": "BlessingPotion",
+  "name": "Blessing of Yggdrasil",
+  "tooltip": "Regeneration and life",
+  "kind": "potion",
+  "buff": "YggdrasilBlessing",
+  "seconds": 600,
+  "sprite": "potion",
+  "palette": "turquoise",
+  "rarity": "Green",
+  "value": 2000,
+  "recipe": {
+   "ingredients": [
+    [
+     "vanilla:BottledWater",
+     1
+    ],
+    [
+     "mod:WorldTreeLeaf",
+     1
+    ]
+   ],
+   "station": "vanilla:Bottles"
+  }
+ },
+ {
+  "id": "MimirsPotion",
+  "name": "Mimir's Knowledge",
+  "tooltip": "Increases mana",
+  "kind": "potion",
+  "buff": "MimirsKnowledge",
+  "seconds": 600,
+  "sprite": "potion",
+  "palette": "duat",
+  "rarity": "Green",
+  "value": 2000,
+  "recipe": {
+   "ingredients": [
+    [
+     "vanilla:BottledWater",
+     1
+    ],
+    [
+     "mod:MimirGlass",
+     1
+    ],
+    [
+     "mod:YggdrasilSap",
+     1
+    ]
+   ],
+   "station": "vanilla:Bottles"
+  }
+ },
+ {
+  "id": "TyrsPotion",
+  "name": "Tyr's Courage",
+  "tooltip": "Damage and life",
+  "kind": "potion",
+  "buff": "TyrsCourage",
+  "seconds": 600,
+  "sprite": "potion",
+  "palette": "blood",
+  "rarity": "Green",
+  "value": 2000,
+  "recipe": {
+   "ingredients": [
+    [
+     "vanilla:BottledWater",
+     1
+    ],
+    [
+     "mod:RuneStone",
+     1
+    ],
+    [
+     "vanilla:IronBar",
+     2
+    ]
+   ],
+   "station": "vanilla:Bottles"
+  }
+ },
+ {
+  "id": "FreyrsPotion",
+  "name": "Freyr's Blessing",
+  "tooltip": "Regeneration and speed",
+  "kind": "potion",
+  "buff": "FreyrsBlessing",
+  "seconds": 600,
+  "sprite": "potion",
+  "palette": "sun",
+  "rarity": "Green",
+  "value": 2000,
+  "recipe": {
+   "ingredients": [
+    [
+     "vanilla:BottledWater",
+     1
+    ],
+    [
+     "mod:ValhallaHoney",
+     1
+    ],
+    [
+     "mod:YggdrasilFruit",
+     1
+    ]
+   ],
+   "station": "vanilla:Bottles"
+  }
+ },
+ {
+  "id": "ThunderIron",
+  "name": "Thunder Iron",
+  "tooltip": "Iron struck by lightning. Thor's metal.",
+  "kind": "material",
+  "sprite": "bar",
+  "palette": "basalt",
+  "rarity": "Green",
+  "value": 3000,
+  "size": [
+   24,
+   24
+  ]
+ },
+ {
+  "id": "SpindleThread",
+  "name": "Spindle Thread",
+  "tooltip": "Frigg's weaving.",
+  "kind": "material",
+  "sprite": "scroll",
+  "palette": "linen",
+  "rarity": "Green",
+  "value": 1500,
+  "size": [
+   24,
+   24
+  ]
+ },
+ {
+  "id": "RainbowShard",
+  "name": "Rainbow Shard",
+  "tooltip": "A splinter of the Bifrost.",
+  "kind": "material",
+  "sprite": "shard",
+  "palette": "duat",
+  "rarity": "Green",
+  "value": 2500,
+  "size": [
+   24,
+   24
+  ]
+ },
+ {
+  "id": "MimirGlass",
+  "name": "Mimir Glass",
+  "tooltip": "From the well of wisdom.",
+  "kind": "material",
+  "sprite": "lens",
+  "palette": "duat",
+  "rarity": "Green",
+  "value": 2500,
+  "size": [
+   24,
+   24
+  ]
+ },
+ {
+  "id": "ValhallaHoney",
+  "name": "Valhalla Honey",
+  "tooltip": "The honey of the hall.",
+  "kind": "material",
+  "sprite": "flower",
+  "palette": "gold",
+  "rarity": "Green",
+  "value": 1500,
+  "size": [
+   24,
+   24
+  ]
+ },
+ {
+  "id": "SerpentScale",
+  "name": "Serpent Scale",
+  "tooltip": "Loki's trickery, in a scale.",
+  "kind": "material",
+  "sprite": "scale",
+  "palette": "scarab",
+  "rarity": "Green",
+  "value": 1500,
+  "size": [
+   24,
+   24
+  ]
+ },
+ {
+  "id": "RuneStone",
+  "name": "Rune Stone",
+  "tooltip": "Cut with the old letters.",
+  "kind": "material",
+  "sprite": "tablet",
+  "palette": "basalt",
+  "rarity": "Blue",
+  "value": 1000,
+  "size": [
+   24,
+   24
+  ]
+ },
+ {
+  "id": "YggdrasilSap",
+  "name": "Yggdrasil Sap",
+  "tooltip": "Sweet and faintly golden.",
+  "kind": "material",
+  "sprite": "flower",
+  "palette": "turquoise",
+  "rarity": "Green",
+  "value": 1500,
+  "size": [
+   24,
+   24
+  ]
+ },
+ {
+  "id": "SacredRoot",
+  "name": "Sacred Root",
+  "tooltip": "A root of the world tree.",
+  "kind": "material",
+  "sprite": "shard",
+  "palette": "wood",
+  "rarity": "Green",
+  "value": 1500,
+  "size": [
+   24,
+   24
+  ]
+ },
+ {
+  "id": "Heartwood",
+  "name": "Heartwood",
+  "tooltip": "Wood from deep in the world tree.",
+  "kind": "material",
+  "sprite": "bar",
+  "palette": "wood",
+  "rarity": "Green",
+  "value": 800,
+  "size": [
+   24,
+   24
+  ]
+ },
+ {
+  "id": "AncientBark",
+  "name": "Ancient Bark",
+  "tooltip": "Bark older than the gods.",
+  "kind": "material",
+  "sprite": "bar",
+  "palette": "sand",
+  "rarity": "Green",
+  "value": 500,
+  "size": [
+   24,
+   24
+  ]
+ },
+ {
+  "id": "WorldTreeLeaf",
+  "name": "World Tree Leaf",
+  "tooltip": "A golden leaf of Yggdrasil.",
+  "kind": "material",
+  "sprite": "flower",
+  "palette": "gold",
+  "rarity": "Green",
+  "value": 1500,
+  "size": [
+   24,
+   24
+  ]
+ },
+ {
+  "id": "YggdrasilFruit",
+  "name": "Yggdrasil Fruit",
+  "tooltip": "A fruit of the world tree.",
+  "kind": "material",
+  "sprite": "flower",
+  "palette": "flame",
+  "rarity": "Green",
+  "value": 2000,
+  "size": [
+   24,
+   24
+  ]
+ },
+ {
+  "id": "TrollHide",
+  "name": "Troll Hide",
+  "tooltip": "Tough as stone.",
+  "kind": "material",
+  "sprite": "scale",
+  "palette": "basalt",
+  "rarity": "Green",
+  "value": 1200,
+  "size": [
+   24,
+   24
+  ]
+ },
+ {
+  "id": "FrostGiantTear",
+  "name": "Frost Giant Tear",
+  "tooltip": "Cold forever.",
+  "kind": "material",
+  "sprite": "shard",
+  "palette": "duat",
+  "rarity": "Blue",
+  "value": 2000,
+  "size": [
+   24,
+   24
+  ]
+ },
+ {
+  "id": "FenrirsChain",
+  "name": "Broken Chain",
+  "tooltip": "Summons Fenrir, the Bound Wolf. Use anywhere.",
+  "kind": "summon",
+  "boss": "Fenrir",
+  "sprite": "relic",
+  "palette": "basalt",
+  "accent": "bone",
+  "rarity": "Blue",
+  "value": 10000,
+  "size": [
+   30,
+   30
+  ],
+  "recipe": {
+   "ingredients": [
+    [
+     "mod:ThunderIron",
+     5
+    ],
+    [
+     "mod:TrollHide",
+     3
+    ],
+    [
+     "mod:RuneStone",
+     5
+    ]
+   ],
+   "station": "vanilla:Anvils"
+  }
+ },
+ {
+  "id": "FenrirBag",
+  "name": "Treasure Bag (Fenrir)",
+  "tooltip": "Right-click to open",
+  "kind": "bag",
+  "boss": "Fenrir",
+  "sprite": "bag",
+  "palette": "basalt",
+  "accent": "gold",
+  "rarity": "Expert",
+  "value": 0,
+  "size": [
+   32,
+   32
+  ],
+  "drops": [
+   {
+    "item": "mod:FenrirsFetter",
+    "denom": 1
+   },
+   {
+    "item": "mod:Mjolnir",
+    "denom": 6
+   },
+   {
+    "item": "vanilla:GoldCoin",
+    "denom": 1,
+    "min": 8,
+    "max": 15
+   }
+  ]
+ }
+]

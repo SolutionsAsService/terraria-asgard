@@ -1,0 +1,12 @@
+{
+  "schema": "shadw.mod/1",
+  "id": "asgard",
+  "name": "Asgard",
+  "version": "0.1.0",
+  "description": "A SHADW mod.",
+  "author": "SolutionsAsService",
+  "game": "terraria",
+  "adapter": "terraria-tmodloader",
+  "game_versions": ["1.4.4"],
+  "capabilities": ["items"]
+}

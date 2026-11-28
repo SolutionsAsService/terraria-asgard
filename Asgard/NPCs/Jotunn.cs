@@ -1,0 +1,49 @@
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent.ItemDropRules;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace Asgard.NPCs
+{
+    public class Jotunn : ModNPC
+    {
+        public override void SetStaticDefaults()
+        {
+            Main.npcFrameCount[Type] = 3;
+        }
+
+        public override void SetDefaults()
+        {
+            NPC.width = 40;
+            NPC.height = 56;
+            NPC.damage = 52;
+            NPC.defense = 18;
+            NPC.lifeMax = 340;
+            NPC.HitSound = SoundID.NPCHit1;
+            NPC.DeathSound = SoundID.NPCDeath1;
+            NPC.knockBackResist = 0.05f;
+            NPC.value = 900.0f;
+            NPC.aiStyle = NPCAIStyleID.Fighter;
+            AIType = NPCID.Zombie;
+            AnimationType = NPCID.Zombie;
+        }
+
+        public override float SpawnChance(NPCSpawnInfo spawnInfo)
+        {
+            if (Systems.AsgardWorld.InArea(spawnInfo.Player, Systems.AsgardWorld.HelsHollowArea))
+            {
+                return 0.2f;
+            }
+            return (spawnInfo.Player.ZoneDirtLayerHeight || spawnInfo.Player.ZoneRockLayerHeight) ? 0.03f : 0f;
+        }
+
+        public override void ModifyNPCLoot(NPCLoot npcLoot)
+        {
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.FrostGiantTear>(), 2, 1, 2));
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.RainbowShard>(), 14, 1, 1));
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Items.Heartwood>(), 6, 1, 2));
+        }
+    }
+}

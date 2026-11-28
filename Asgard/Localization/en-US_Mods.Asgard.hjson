@@ -1,0 +1,295 @@
+Mods: {
+	Asgard: {
+		Items: {
+			Mjolnir: {
+				DisplayName: '''Mjölnir'''
+				Tooltip: '''Thor's hammer. Strikes hard; slays frost giants and the dead.'''
+			}
+			Gungnir: {
+				DisplayName: '''Gungnir'''
+				Tooltip: '''Odin's spear. It never misses its mark.'''
+			}
+			Gjallarhorn: {
+				DisplayName: '''Gjallarhorn'''
+				Tooltip: '''Heimdall's horn. Quickens your step and steadies your strikes.'''
+			}
+			FreyrsBow: {
+				DisplayName: '''Skadi's Hunting Bow'''
+				Tooltip: '''A winter huntress's bow. Fast and light.'''
+			}
+			DraugrBlade: {
+				DisplayName: '''Draugr Blade'''
+				Tooltip: '''A barrow-blade, nicked and rusted but still sharp.'''
+			}
+			StaffOfStorms: {
+				DisplayName: '''Staff of Storms'''
+				Tooltip: '''Thor's lightning at your call.'''
+			}
+			RavenCharm: {
+				DisplayName: '''Odin's Raven Charm'''
+				Tooltip: '''Huginn and Muninn tell you where to strike.'''
+			}
+			BifrostBoots: {
+				DisplayName: '''Bifrost Sandals'''
+				Tooltip: '''Walk the rainbow bridge.'''
+			}
+			TyrsShield: {
+				DisplayName: '''Tyr's Oathshield'''
+				Tooltip: '''He gave his hand for an oath. You take no knockback.'''
+			}
+			HeimdallsEye: {
+				DisplayName: '''Heimdall's Eye'''
+				Tooltip: '''He hears the grass grow. Critical strikes and a longer stride.'''
+			}
+			FreyrsTotem: {
+				DisplayName: '''Freyr's Totem'''
+				Tooltip: '''A golden harvest-idol. More life, regenerating.'''
+			}
+			OdinsMantle: {
+				DisplayName: '''Odin's Mantle'''
+				Tooltip: '''A wanderer's cloak. More damage, more mana.'''
+			}
+			FenrirsFetter: {
+				DisplayName: '''Gleipnir Fragment'''
+				Tooltip: '''A sliver of the unbreakable ribbon. Grants minions and resolve.'''
+			}
+			ThorsValorPotion: {
+				DisplayName: '''Thor's Valor'''
+				Tooltip: '''Increases damage'''
+			}
+			AegisPotion: {
+				DisplayName: '''Aegis of Frigg'''
+				Tooltip: '''Life regeneration'''
+			}
+			BifrostPotion: {
+				DisplayName: '''Bifrost Spark'''
+				Tooltip: '''Increases movement speed'''
+			}
+			AllFathersEyePotion: {
+				DisplayName: '''All-Father's Eye'''
+				Tooltip: '''Increases critical chance'''
+			}
+			HallMeadPotion: {
+				DisplayName: '''Hall Mead'''
+				Tooltip: '''Strong regeneration'''
+			}
+			TricksterPotion: {
+				DisplayName: '''Trickster's Draught'''
+				Tooltip: '''Speed and critical chance'''
+			}
+			BlessingPotion: {
+				DisplayName: '''Blessing of Yggdrasil'''
+				Tooltip: '''Regeneration and life'''
+			}
+			MimirsPotion: {
+				DisplayName: '''Mimir's Knowledge'''
+				Tooltip: '''Increases mana'''
+			}
+			TyrsPotion: {
+				DisplayName: '''Tyr's Courage'''
+				Tooltip: '''Damage and life'''
+			}
+			FreyrsPotion: {
+				DisplayName: '''Freyr's Blessing'''
+				Tooltip: '''Regeneration and speed'''
+			}
+			ThunderIron: {
+				DisplayName: '''Thunder Iron'''
+				Tooltip: '''Iron struck by lightning. Thor's metal.'''
+			}
+			SpindleThread: {
+				DisplayName: '''Spindle Thread'''
+				Tooltip: '''Frigg's weaving.'''
+			}
+			RainbowShard: {
+				DisplayName: '''Rainbow Shard'''
+				Tooltip: '''A splinter of the Bifrost.'''
+			}
+			MimirGlass: {
+				DisplayName: '''Mimir Glass'''
+				Tooltip: '''From the well of wisdom.'''
+			}
+			ValhallaHoney: {
+				DisplayName: '''Valhalla Honey'''
+				Tooltip: '''The honey of the hall.'''
+			}
+			SerpentScale: {
+				DisplayName: '''Serpent Scale'''
+				Tooltip: '''Loki's trickery, in a scale.'''
+			}
+			RuneStone: {
+				DisplayName: '''Rune Stone'''
+				Tooltip: '''Cut with the old letters.'''
+			}
+			YggdrasilSap: {
+				DisplayName: '''Yggdrasil Sap'''
+				Tooltip: '''Sweet and faintly golden.'''
+			}
+			SacredRoot: {
+				DisplayName: '''Sacred Root'''
+				Tooltip: '''A root of the world tree.'''
+			}
+			Heartwood: {
+				DisplayName: '''Heartwood'''
+				Tooltip: '''Wood from deep in the world tree.'''
+			}
+			AncientBark: {
+				DisplayName: '''Ancient Bark'''
+				Tooltip: '''Bark older than the gods.'''
+			}
+			WorldTreeLeaf: {
+				DisplayName: '''World Tree Leaf'''
+				Tooltip: '''A golden leaf of Yggdrasil.'''
+			}
+			YggdrasilFruit: {
+				DisplayName: '''Yggdrasil Fruit'''
+				Tooltip: '''A fruit of the world tree.'''
+			}
+			TrollHide: {
+				DisplayName: '''Troll Hide'''
+				Tooltip: '''Tough as stone.'''
+			}
+			FrostGiantTear: {
+				DisplayName: '''Frost Giant Tear'''
+				Tooltip: '''Cold forever.'''
+			}
+			FenrirsChain: {
+				DisplayName: '''Broken Chain'''
+				Tooltip: '''Summons Fenrir, the Bound Wolf. Use anywhere.'''
+			}
+			FenrirBag: {
+				DisplayName: '''Treasure Bag (Fenrir)'''
+				Tooltip: '''Right-click to open'''
+			}
+			RuneStoneBrick: {
+				DisplayName: '''Rune Stone Brick'''
+				Tooltip: ""
+			}
+			ValhallaGold: {
+				DisplayName: '''Valhalla Gold'''
+				Tooltip: ""
+			}
+			CarvedRune: {
+				DisplayName: '''Carved Rune Stone'''
+				Tooltip: ""
+			}
+			AsgardTimber: {
+				DisplayName: '''Asgard Timber'''
+				Tooltip: ""
+			}
+			AsgardShingle: {
+				DisplayName: '''Asgard Shingle'''
+				Tooltip: ""
+			}
+			RuneMoss: {
+				DisplayName: '''Rune Moss Stone'''
+				Tooltip: ""
+			}
+			HelStone: {
+				DisplayName: '''Hel Stone'''
+				Tooltip: ""
+			}
+			RuneStoneBrick: {
+				DisplayName: '''Rune Stone Brick'''
+				Tooltip: ""
+			}
+			ValhallaGold: {
+				DisplayName: '''Valhalla Gold'''
+				Tooltip: ""
+			}
+			CarvedRune: {
+				DisplayName: '''Carved Rune Stone'''
+				Tooltip: ""
+			}
+			AsgardTimber: {
+				DisplayName: '''Asgard Timber'''
+				Tooltip: ""
+			}
+			AsgardShingle: {
+				DisplayName: '''Asgard Shingle'''
+				Tooltip: ""
+			}
+			RuneMoss: {
+				DisplayName: '''Rune Moss Stone'''
+				Tooltip: ""
+			}
+			HelStone: {
+				DisplayName: '''Hel Stone'''
+				Tooltip: ""
+			}
+		}
+		NPCs: {
+			Draugr: {
+				DisplayName: '''Draugr'''
+			}
+			Troll: {
+				DisplayName: '''Troll'''
+			}
+			Jotunn: {
+				DisplayName: '''Jötunn'''
+			}
+			OdinsRaven: {
+				DisplayName: '''Odin's Raven'''
+			}
+			Fenrir: {
+				DisplayName: '''Fenrir, the Bound Wolf'''
+			}
+		}
+		Projectiles: {
+			ThorBolt: {
+				DisplayName: '''Thor's Bolt'''
+			}
+			FenrirHowl: {
+				DisplayName: '''Fenrir's Howl'''
+			}
+			FrostShard: {
+				DisplayName: '''Frost Shard'''
+			}
+			FenrirRock: {
+				DisplayName: '''Thrown Stone'''
+			}
+		}
+		Buffs: {
+			ThorsValor: {
+				DisplayName: '''Thor's Valor'''
+				Description: ""
+			}
+			AegisOfFrigg: {
+				DisplayName: '''Aegis of Frigg'''
+				Description: ""
+			}
+			BifrostSpark: {
+				DisplayName: '''Bifrost Spark'''
+				Description: ""
+			}
+			AllFathersEye: {
+				DisplayName: '''All-Father's Eye'''
+				Description: ""
+			}
+			HallMead: {
+				DisplayName: '''Hall Mead'''
+				Description: ""
+			}
+			TricksterDraught: {
+				DisplayName: '''Trickster's Draught'''
+				Description: ""
+			}
+			YggdrasilBlessing: {
+				DisplayName: '''Blessing of Yggdrasil'''
+				Description: ""
+			}
+			MimirsKnowledge: {
+				DisplayName: '''Mimir's Knowledge'''
+				Description: ""
+			}
+			TyrsCourage: {
+				DisplayName: '''Tyr's Courage'''
+				Description: ""
+			}
+			FreyrsBlessing: {
+				DisplayName: '''Freyr's Blessing'''
+				Description: ""
+			}
+		}
+	}
+}

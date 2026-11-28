@@ -1,0 +1,106 @@
+[
+ {
+  "id": "ThorsValor",
+  "name": "Thor's Valor",
+  "tooltip": "Thunder in the arm: more damage",
+  "effects": {
+   "damage": 0.15
+  },
+  "glyph": "bolt",
+  "palette": "sun"
+ },
+ {
+  "id": "AegisOfFrigg",
+  "name": "Aegis of Frigg",
+  "tooltip": "Frigg's thread holds: life regeneration",
+  "effects": {
+   "regen": 4
+  },
+  "glyph": "heart",
+  "palette": "linen"
+ },
+ {
+  "id": "BifrostSpark",
+  "name": "Bifrost Spark",
+  "tooltip": "The rainbow bridge: faster movement",
+  "effects": {
+   "speed": 0.25
+  },
+  "glyph": "bolt",
+  "palette": "duat"
+ },
+ {
+  "id": "AllFathersEye",
+  "name": "All-Father's Eye",
+  "tooltip": "Odin sees through you: more critical chance",
+  "effects": {
+   "crit": 12
+  },
+  "glyph": "sun",
+  "palette": "lapis"
+ },
+ {
+  "id": "HallMead",
+  "name": "Hall Mead",
+  "tooltip": "Valhalla's honey: strong regeneration",
+  "effects": {
+   "regen": 6
+  },
+  "glyph": "grape",
+  "palette": "gold"
+ },
+ {
+  "id": "TricksterDraught",
+  "name": "Trickster's Draught",
+  "tooltip": "Loki's luck: speed and critical chance",
+  "effects": {
+   "speed": 0.15,
+   "crit": 8
+  },
+  "glyph": "grape",
+  "palette": "scarab"
+ },
+ {
+  "id": "YggdrasilBlessing",
+  "name": "Blessing of Yggdrasil",
+  "tooltip": "The world tree's gift: regeneration and life",
+  "effects": {
+   "regen": 3,
+   "life": 20
+  },
+  "glyph": "heart",
+  "palette": "turquoise"
+ },
+ {
+  "id": "MimirsKnowledge",
+  "name": "Mimir's Knowledge",
+  "tooltip": "The well's wisdom: more mana",
+  "effects": {
+   "mana": 60
+  },
+  "glyph": "sun",
+  "palette": "duat"
+ },
+ {
+  "id": "TyrsCourage",
+  "name": "Tyr's Courage",
+  "tooltip": "An oath kept: damage and life",
+  "effects": {
+   "damage": 0.1,
+   "life": 30
+  },
+  "glyph": "bolt",
+  "palette": "blood"
+ },
+ {
+  "id": "FreyrsBlessing",
+  "name": "Freyr's Blessing",
+  "tooltip": "A good harvest: regeneration and speed",
+  "effects": {
+   "regen": 3,
+   "speed": 0.1
+  },
+  "glyph": "heart",
+  "palette": "sun"
+ }
+]

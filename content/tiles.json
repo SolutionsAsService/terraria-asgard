@@ -1,0 +1,58 @@
+[
+ {
+  "id": "RuneStoneBrick",
+  "name": "Rune Stone Brick",
+  "pattern": "brick",
+  "palette": "basalt",
+  "map_color": "#5a5a6c",
+  "dust": "Stone"
+ },
+ {
+  "id": "ValhallaGold",
+  "name": "Valhalla Gold",
+  "pattern": "golden",
+  "palette": "gold",
+  "map_color": "#d8b030",
+  "dust": "GoldCoin"
+ },
+ {
+  "id": "CarvedRune",
+  "name": "Carved Rune Stone",
+  "pattern": "weathered",
+  "palette": "basalt",
+  "map_color": "#6a6a80",
+  "dust": "Stone"
+ },
+ {
+  "id": "AsgardTimber",
+  "name": "Asgard Timber",
+  "pattern": "timber",
+  "palette": "wood",
+  "map_color": "#8a6a3a",
+  "dust": "WoodFurniture"
+ },
+ {
+  "id": "AsgardShingle",
+  "name": "Asgard Shingle",
+  "pattern": "shingle",
+  "palette": "wood",
+  "map_color": "#6a4a2a",
+  "dust": "WoodFurniture"
+ },
+ {
+  "id": "RuneMoss",
+  "name": "Rune Moss Stone",
+  "pattern": "moss",
+  "palette": "basalt",
+  "map_color": "#40604a",
+  "dust": "Grass"
+ },
+ {
+  "id": "HelStone",
+  "name": "Hel Stone",
+  "pattern": "blackmarble",
+  "palette": "basalt",
+  "map_color": "#2a2a38",
+  "dust": "Stone"
+ }
+]

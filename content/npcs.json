@@ -1,0 +1,227 @@
+[
+ {
+  "id": "Draugr",
+  "name": "Draugr",
+  "sprite": "hoplite",
+  "ai": "fighter",
+  "size": [
+   36,
+   52
+  ],
+  "life": 85,
+  "damage": 28,
+  "defense": 10,
+  "kb": 0.4,
+  "value": 120,
+  "spawn": {
+   "zone": "surface",
+   "chance": 0.07,
+   "areas": {
+    "ValhallaHall": 0.5,
+    "HelsHollow": 0.4
+   }
+  },
+  "drops": [
+   {
+    "item": "mod:RuneStone",
+    "denom": 4,
+    "min": 1,
+    "max": 2
+   },
+   {
+    "item": "vanilla:Bone",
+    "denom": 1,
+    "min": 1,
+    "max": 3
+   },
+   {
+    "item": "mod:DraugrBlade",
+    "denom": 25
+   },
+   {
+    "item": "vanilla:IronBar",
+    "denom": 8
+   }
+  ]
+ },
+ {
+  "id": "Troll",
+  "name": "Troll",
+  "sprite": "cyclops",
+  "ai": "fighter",
+  "size": [
+   40,
+   56
+  ],
+  "life": 220,
+  "damage": 42,
+  "defense": 14,
+  "kb": 0.1,
+  "value": 400,
+  "spawn": {
+   "zone": "underground",
+   "chance": 0.05,
+   "areas": {
+    "HelsHollow": 0.3
+   }
+  },
+  "drops": [
+   {
+    "item": "mod:TrollHide",
+    "denom": 2,
+    "min": 1,
+    "max": 3
+   },
+   {
+    "item": "mod:RuneStone",
+    "denom": 3,
+    "min": 1,
+    "max": 3
+   },
+   {
+    "item": "mod:ThunderIron",
+    "denom": 12
+   }
+  ]
+ },
+ {
+  "id": "Jotunn",
+  "name": "Jötunn",
+  "sprite": "guardian",
+  "ai": "fighter",
+  "size": [
+   40,
+   56
+  ],
+  "life": 340,
+  "damage": 52,
+  "defense": 18,
+  "kb": 0.05,
+  "value": 900,
+  "spawn": {
+   "zone": "underground",
+   "chance": 0.03,
+   "areas": {
+    "HelsHollow": 0.2
+   }
+  },
+  "drops": [
+   {
+    "item": "mod:FrostGiantTear",
+    "denom": 2,
+    "min": 1,
+    "max": 2
+   },
+   {
+    "item": "mod:RainbowShard",
+    "denom": 14
+   },
+   {
+    "item": "mod:Heartwood",
+    "denom": 6,
+    "min": 1,
+    "max": 2
+   }
+  ]
+ },
+ {
+  "id": "OdinsRaven",
+  "name": "Odin's Raven",
+  "sprite": "bird",
+  "ai": "bat",
+  "size": [
+   34,
+   28
+  ],
+  "life": 40,
+  "damage": 20,
+  "defense": 2,
+  "kb": 0.7,
+  "value": 80,
+  "spawn": {
+   "zone": "surface",
+   "chance": 0.04,
+   "areas": {
+    "ValhallaHall": 0.6
+   }
+  },
+  "drops": [
+   {
+    "item": "vanilla:Feather",
+    "denom": 1,
+    "min": 1,
+    "max": 3
+   },
+   {
+    "item": "mod:RavenCharm",
+    "denom": 40
+   }
+  ]
+ },
+ {
+  "id": "Fenrir",
+  "name": "Fenrir, the Bound Wolf",
+  "boss": true,
+  "sprite": "boss:cerberus",
+  "size": [
+   110,
+   80
+  ],
+  "life": 5200,
+  "damage": 70,
+  "defense": 22,
+  "kb": 0.0,
+  "value": 150000,
+  "movement": "ground",
+  "walk": {
+   "speed": 3.6,
+   "jump": 10
+  },
+  "flag": "downedFenrir",
+  "attacks": {
+   "charge": {
+    "speed": 11.0,
+    "passes": 3
+   },
+   "slam": {
+    "count": 7,
+    "speed": 9.0,
+    "projectile": "FenrirRock",
+    "damage": 45
+   },
+   "summon": {
+    "npc": "mod:Draugr",
+    "count": 2
+   }
+  },
+  "bag": "FenrirBag",
+  "drops": [
+   {
+    "item": "mod:SacredRoot",
+    "denom": 1,
+    "min": 4,
+    "max": 8
+   },
+   {
+    "item": "mod:ThunderIron",
+    "denom": 1,
+    "min": 6,
+    "max": 10
+   },
+   {
+    "item": "mod:FenrirsFetter",
+    "denom": 3
+   },
+   {
+    "item": "mod:Mjolnir",
+    "denom": 5
+   },
+   {
+    "item": "vanilla:GoldCoin",
+    "denom": 1,
+    "min": 8,
+    "max": 15
+   }
+  ]
+ }
+]
