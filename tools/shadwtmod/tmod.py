@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from tlib import art, cs, guild, psprite as ps, pyramid, sprites2 as s2, structs  # noqa: E402
+from tlib import art, cs, guild, norse, psprite as ps, pyramid, sprites2 as s2, structs  # noqa: E402
 
 KNOWN = {  # vanilla names the generator relies on and is confident exist; anything else is reported as unverified
     "ItemID": {"BottledWater", "StoneBlock", "Obsidian", "Leather", "Feather", "Cobweb", "Gel", "Lens", "GoldBar", "IronBar", "Silk", "Cactus", "SandBlock", "Sandstone", "Bone", "LifeCrystal", "HealingPotion", "GreaterHealingPotion", "LesserHealingPotion", "SoulofFlight", "SoulofNight", "SoulofLight",
@@ -313,8 +313,9 @@ def tile_canvas(t):
 
 
 ENEMY_FRAMES = {"cobra": (s2.enemy_cobra, 3), "guardian": (s2.enemy_guardian, 3), "scarab": (s2.enemy_scarab, 4), "fox": (s2.critter_fox, 7), "moonfox": (s2.critter_moonfox, 7), "deer": (s2.critter_deer, 7), "hedgehog": (s2.critter_hedgehog, 7), "frog": (s2.critter_frog, 7), "hoplite": (s2.enemy_hoplite, 3), "satyr": (s2.enemy_satyr, 3),
-                "cyclops": (s2.enemy_cyclops, 3), "bird": (s2.enemy_bird, 4), "snake": (s2.enemy_snake, 3)}
-BOSS_FNS = {"forgotten": s2.boss_forgotten, "anubis": s2.boss_anubis, "sun": s2.boss_sun, "minotaur": s2.boss_minotaur, "medusa": s2.boss_medusa, "zeus": s2.boss_zeus, "cerberus": s2.boss_cerberus, "hydra": s2.boss_hydra}
+                "cyclops": (s2.enemy_cyclops, 3), "bird": (s2.enemy_bird, 4), "snake": (s2.enemy_snake, 3),
+                "warg": (norse.enemy_warg, 3), "valkyrie": (norse.enemy_valkyrie, 4), "squirrel": (norse.critter_squirrel, 7), "sleipnir": (norse.critter_sleipnir, 7)}
+BOSS_FNS = {"forgotten": s2.boss_forgotten, "anubis": s2.boss_anubis, "sun": s2.boss_sun, "minotaur": s2.boss_minotaur, "medusa": s2.boss_medusa, "zeus": s2.boss_zeus, "cerberus": s2.boss_cerberus, "hydra": s2.boss_hydra, "nidhogg": norse.boss_nidhogg, "surtr": norse.boss_surtr, "hel": norse.boss_hel}
 
 
 def npc_sheet(n):
@@ -459,7 +460,7 @@ def preview(m):
     cells = []
     for n in m.enemies():
         sh = npc_sheet(n)
-        nf = 4 if n["sprite"] in ("scarab", "bird") else (7 if n.get("ai") == "critter" else 3)
+        nf = 4 if n["sprite"] in ("scarab", "bird", "valkyrie") else (7 if n.get("ai") == "critter" else 3)
         fh = sh.h // nf
         for i in range(nf):
             f = ps.Canvas(sh.w, fh)
@@ -480,7 +481,7 @@ def preview(m):
     first = []
     for n in m.enemies() + m.bosses():
         sh = npc_sheet(n)
-        nf = 4 if n["sprite"] in ("scarab", "bird") or n.get("boss") else (7 if n.get("ai") == "critter" else 3)
+        nf = 4 if n["sprite"] in ("scarab", "bird", "valkyrie") or n.get("boss") else (7 if n.get("ai") == "critter" else 3)
         fh = sh.h // nf
         f = ps.Canvas(sh.w, fh)
         for y in range(fh):

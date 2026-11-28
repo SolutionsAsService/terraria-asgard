@@ -1,0 +1,40 @@
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent.ItemDropRules;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace Asgard.NPCs
+{
+    /// <summary>A passive wanderer: it uses the vanilla bunny's AI and frame layout (seven frames), does no harm and is never hunted by the guild, only observed.</summary>
+    public class Sleipnir : ModNPC
+    {
+        public override void SetStaticDefaults()
+        {
+            Main.npcFrameCount[Type] = 7;
+            NPCID.Sets.CountsAsCritter[Type] = true;
+        }
+
+        public override void SetDefaults()
+        {
+            NPC.width = 48;
+            NPC.height = 38;
+            NPC.damage = 0;
+            NPC.defense = 0;
+            NPC.lifeMax = 40;
+            NPC.HitSound = SoundID.NPCHit1;
+            NPC.DeathSound = SoundID.NPCDeath1;
+            NPC.knockBackResist = 0.5f;
+            NPC.friendly = true;
+            NPC.aiStyle = NPCAIStyleID.Passive;
+            AIType = NPCID.Bunny;
+            AnimationType = NPCID.Bunny;
+        }
+
+        public override float SpawnChance(NPCSpawnInfo spawnInfo)
+        {
+            return spawnInfo.Player.ZoneOverworldHeight ? 0.03f : 0f;
+        }
+    }
+}

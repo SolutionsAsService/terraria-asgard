@@ -223,5 +223,314 @@
     "max": 15
    }
   ]
+ },
+ {
+  "id": "Warg",
+  "name": "Warg",
+  "sprite": "warg",
+  "ai": "fighter",
+  "size": [
+   52,
+   34
+  ],
+  "life": 130,
+  "damage": 36,
+  "defense": 8,
+  "kb": 0.3,
+  "value": 200,
+  "spawn": {
+   "zone": "surface",
+   "chance": 0.06,
+   "areas": {
+    "Yggdrasil": 0.5
+   }
+  },
+  "drops": [
+   {
+    "item": "mod:WargPelt",
+    "denom": 2,
+    "min": 1,
+    "max": 2
+   },
+   {
+    "item": "vanilla:Bone",
+    "denom": 3
+   }
+  ]
+ },
+ {
+  "id": "Valkyrie",
+  "name": "Valkyrie",
+  "sprite": "valkyrie",
+  "ai": "bat",
+  "size": [
+   44,
+   46
+  ],
+  "life": 190,
+  "damage": 44,
+  "defense": 12,
+  "kb": 0.2,
+  "value": 600,
+  "spawn": {
+   "zone": "surface",
+   "chance": 0.03,
+   "areas": {
+    "Yggdrasil": 0.4,
+    "ValhallaHall": 0.3
+   }
+  },
+  "drops": [
+   {
+    "item": "mod:ValkyrieFeather",
+    "denom": 1,
+    "min": 1,
+    "max": 3
+   },
+   {
+    "item": "mod:ValkyrieSpear",
+    "denom": 20
+   },
+   {
+    "item": "vanilla:SilverCoin",
+    "denom": 1,
+    "min": 20,
+    "max": 60
+   }
+  ]
+ },
+ {
+  "id": "Ratatoskr",
+  "name": "Ratatoskr",
+  "sprite": "squirrel",
+  "ai": "critter",
+  "size": [
+   26,
+   20
+  ],
+  "life": 10,
+  "spawn": {
+   "zone": "surface",
+   "chance": 0.15
+  },
+  "drops": [
+   {
+    "item": "mod:RatatoskrAcorn",
+    "denom": 3
+   }
+  ]
+ },
+ {
+  "id": "Sleipnir",
+  "name": "Sleipnir",
+  "sprite": "sleipnir",
+  "ai": "critter",
+  "size": [
+   48,
+   38
+  ],
+  "life": 40,
+  "spawn": {
+   "zone": "surface",
+   "chance": 0.03
+  },
+  "drops": [
+   {
+    "item": "mod:SleipnirHair",
+    "denom": 2,
+    "min": 1,
+    "max": 2
+   }
+  ]
+ },
+ {
+  "id": "Nidhogg",
+  "name": "Nidhögg",
+  "boss": true,
+  "sprite": "boss:nidhogg",
+  "size": [
+   140,
+   96
+  ],
+  "life": 9500,
+  "damage": 80,
+  "defense": 26,
+  "kb": 0.0,
+  "value": 200000,
+  "movement": "hover",
+  "hover": {
+   "height": 260,
+   "speed": 10
+  },
+  "flag": "downedNidhogg",
+  "attacks": {
+   "dash": {
+    "speed": 15.0,
+    "passes": 4
+   },
+   "volley": {
+    "count": 5,
+    "spread": 0.2,
+    "speed": 9.0,
+    "projectile": "NidhoggVenom",
+    "damage": 50,
+    "interval": 22
+   },
+   "summon": {
+    "npc": "mod:Warg",
+    "count": 2
+   },
+   "rain": {
+    "count": 5,
+    "speed": 8.0,
+    "projectile": "NidhoggVenom",
+    "damage": 50,
+    "interval": 30,
+    "waves": 3,
+    "spacing": 70
+   }
+  },
+  "bag": "NidhoggBag",
+  "drops": [
+   {
+    "item": "mod:WyrmScale",
+    "denom": 1,
+    "min": 10,
+    "max": 16
+   },
+   {
+    "item": "mod:NidhoggFang",
+    "denom": 4
+   },
+   {
+    "item": "vanilla:GoldCoin",
+    "denom": 1,
+    "min": 10,
+    "max": 20
+   }
+  ]
+ },
+ {
+  "id": "Surtr",
+  "name": "Surtr, Lord of Muspelheim",
+  "boss": true,
+  "sprite": "boss:surtr",
+  "size": [
+   84,
+   116
+  ],
+  "life": 12500,
+  "damage": 95,
+  "defense": 30,
+  "kb": 0.0,
+  "value": 250000,
+  "movement": "ground",
+  "walk": {
+   "speed": 3.2,
+   "jump": 11
+  },
+  "flag": "downedSurtr",
+  "attacks": {
+   "charge": {
+    "speed": 10.0,
+    "passes": 3
+   },
+   "slam": {
+    "count": 9,
+    "speed": 10.0,
+    "projectile": "SurtrFlame",
+    "damage": 60
+   },
+   "summon": {
+    "npc": "mod:Troll",
+    "count": 3
+   }
+  },
+  "bag": "SurtrBag",
+  "drops": [
+   {
+    "item": "mod:EmberOfMuspelheim",
+    "denom": 1,
+    "min": 10,
+    "max": 18
+   },
+   {
+    "item": "mod:Laevateinn",
+    "denom": 3
+   },
+   {
+    "item": "vanilla:GoldCoin",
+    "denom": 1,
+    "min": 12,
+    "max": 25
+   }
+  ]
+ },
+ {
+  "id": "Hel",
+  "name": "Hel, Queen of Niflheim",
+  "boss": true,
+  "sprite": "boss:hel",
+  "size": [
+   84,
+   112
+  ],
+  "life": 15000,
+  "damage": 85,
+  "defense": 28,
+  "kb": 0.0,
+  "value": 300000,
+  "movement": "hover",
+  "hover": {
+   "height": 240,
+   "speed": 8
+  },
+  "flag": "downedHel",
+  "attacks": {
+   "dash": {
+    "speed": 13.0,
+    "passes": 3
+   },
+   "volley": {
+    "count": 7,
+    "spread": 0.18,
+    "speed": 9.0,
+    "projectile": "HelWisp",
+    "damage": 55,
+    "interval": 20
+   },
+   "summon": {
+    "npc": "mod:Draugr",
+    "count": 4
+   },
+   "rain": {
+    "count": 6,
+    "speed": 9.0,
+    "projectile": "HelWisp",
+    "damage": 55,
+    "interval": 28,
+    "waves": 4,
+    "spacing": 60
+   }
+  },
+  "bag": "HelBag",
+  "drops": [
+   {
+    "item": "mod:HelsCrownShard",
+    "denom": 1,
+    "min": 10,
+    "max": 16
+   },
+   {
+    "item": "mod:HelsGrasp",
+    "denom": 4
+   },
+   {
+    "item": "vanilla:GoldCoin",
+    "denom": 1,
+    "min": 15,
+    "max": 30
+   }
+  ]
  }
 ]

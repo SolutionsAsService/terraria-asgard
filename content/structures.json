@@ -135,5 +135,89 @@
     }
    ]
   }
+ },
+ {
+  "id": "Yggdrasil",
+  "kind": "world_tree",
+  "site": "surface",
+  "foundation": "Dirt",
+  "tile_map": {
+   "B": "YggdrasilBark",
+   "G": "WorldTreeLeaves",
+   "H": "CarvedRune",
+   "L": "AsgardTimber"
+  },
+  "wall": "LivingWood",
+  "column_wall": "LivingWood",
+  "chest_loot": {
+   "valhalla": [
+    {
+     "item": "mod:ValkyrieSpear",
+     "denom": 4
+    },
+    {
+     "item": "mod:WorldTreeLeaf",
+     "denom": 1,
+     "min": 4,
+     "max": 10
+    },
+    {
+     "item": "mod:YggdrasilFruit",
+     "denom": 1,
+     "min": 2,
+     "max": 5
+    },
+    {
+     "item": "mod:HelsGrasp",
+     "denom": 25
+    },
+    {
+     "item": "mod:SleipnirsShoe",
+     "denom": 6
+    },
+    {
+     "item": "vanilla:GoldCoin",
+     "denom": 1,
+     "min": 8,
+     "max": 20
+    }
+   ],
+   "well": [
+    {
+     "item": "mod:MimirGlass",
+     "denom": 1,
+     "min": 3,
+     "max": 6
+    },
+    {
+     "item": "mod:MimirsPotion",
+     "denom": 1,
+     "min": 2,
+     "max": 4
+    },
+    {
+     "item": "mod:YggdrasilSap",
+     "denom": 1,
+     "min": 3,
+     "max": 8
+    },
+    {
+     "item": "mod:NidhoggSummon",
+     "denom": 3
+    },
+    {
+     "item": "mod:SurtrSummon",
+     "denom": 4
+    },
+    {
+     "item": "mod:HelSummon",
+     "denom": 4
+    },
+    {
+     "item": "mod:AcornOfRatatoskr",
+     "denom": 4
+    }
+   ]
+  }
  }
 ]

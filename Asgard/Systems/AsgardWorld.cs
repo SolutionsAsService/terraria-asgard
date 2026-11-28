@@ -10,8 +10,12 @@ namespace Asgard.Systems
     public class AsgardWorld : ModSystem
     {
         public static bool downedFenrir;
+        public static bool downedNidhogg;
+        public static bool downedSurtr;
+        public static bool downedHel;
         public static Rectangle ValhallaHallArea;
         public static Rectangle HelsHollowArea;
+        public static Rectangle YggdrasilArea;
 
         public static bool InArea(Player player, Rectangle area)
         {
@@ -21,13 +25,20 @@ namespace Asgard.Systems
         public override void ClearWorld()
         {
             downedFenrir = false;
+            downedNidhogg = false;
+            downedSurtr = false;
+            downedHel = false;
             ValhallaHallArea = Rectangle.Empty;
             HelsHollowArea = Rectangle.Empty;
+            YggdrasilArea = Rectangle.Empty;
         }
 
         public override void SaveWorldData(TagCompound tag)
         {
             if (downedFenrir) { tag["downedFenrir"] = true; }
+            if (downedNidhogg) { tag["downedNidhogg"] = true; }
+            if (downedSurtr) { tag["downedSurtr"] = true; }
+            if (downedHel) { tag["downedHel"] = true; }
             tag["ValhallaHallX"] = ValhallaHallArea.X;
             tag["ValhallaHallY"] = ValhallaHallArea.Y;
             tag["ValhallaHallW"] = ValhallaHallArea.Width;
@@ -36,18 +47,29 @@ namespace Asgard.Systems
             tag["HelsHollowY"] = HelsHollowArea.Y;
             tag["HelsHollowW"] = HelsHollowArea.Width;
             tag["HelsHollowH"] = HelsHollowArea.Height;
+            tag["YggdrasilX"] = YggdrasilArea.X;
+            tag["YggdrasilY"] = YggdrasilArea.Y;
+            tag["YggdrasilW"] = YggdrasilArea.Width;
+            tag["YggdrasilH"] = YggdrasilArea.Height;
         }
 
         public override void LoadWorldData(TagCompound tag)
         {
             downedFenrir = tag.ContainsKey("downedFenrir");
+            downedNidhogg = tag.ContainsKey("downedNidhogg");
+            downedSurtr = tag.ContainsKey("downedSurtr");
+            downedHel = tag.ContainsKey("downedHel");
             ValhallaHallArea = new Rectangle(tag.GetInt("ValhallaHallX"), tag.GetInt("ValhallaHallY"), tag.GetInt("ValhallaHallW"), tag.GetInt("ValhallaHallH"));
             HelsHollowArea = new Rectangle(tag.GetInt("HelsHollowX"), tag.GetInt("HelsHollowY"), tag.GetInt("HelsHollowW"), tag.GetInt("HelsHollowH"));
+            YggdrasilArea = new Rectangle(tag.GetInt("YggdrasilX"), tag.GetInt("YggdrasilY"), tag.GetInt("YggdrasilW"), tag.GetInt("YggdrasilH"));
         }
 
         public override void NetSend(BinaryWriter writer)
         {
             writer.Write(downedFenrir);
+            writer.Write(downedNidhogg);
+            writer.Write(downedSurtr);
+            writer.Write(downedHel);
             writer.Write(ValhallaHallArea.X);
             writer.Write(ValhallaHallArea.Y);
             writer.Write(ValhallaHallArea.Width);
@@ -56,13 +78,21 @@ namespace Asgard.Systems
             writer.Write(HelsHollowArea.Y);
             writer.Write(HelsHollowArea.Width);
             writer.Write(HelsHollowArea.Height);
+            writer.Write(YggdrasilArea.X);
+            writer.Write(YggdrasilArea.Y);
+            writer.Write(YggdrasilArea.Width);
+            writer.Write(YggdrasilArea.Height);
         }
 
         public override void NetReceive(BinaryReader reader)
         {
             downedFenrir = reader.ReadBoolean();
+            downedNidhogg = reader.ReadBoolean();
+            downedSurtr = reader.ReadBoolean();
+            downedHel = reader.ReadBoolean();
             ValhallaHallArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
             HelsHollowArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+            YggdrasilArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
         }
     }
 }

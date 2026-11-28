@@ -48,6 +48,22 @@
   "dust": "Grass"
  },
  {
+  "id": "YggdrasilBark",
+  "name": "Yggdrasil Bark",
+  "pattern": "timber",
+  "palette": "wood",
+  "map_color": "#7a5a34",
+  "dust": "WoodFurniture"
+ },
+ {
+  "id": "WorldTreeLeaves",
+  "name": "World Tree Leaves",
+  "pattern": "moss",
+  "palette": "gold",
+  "map_color": "#c8b040",
+  "dust": "Grass"
+ },
+ {
   "id": "HelStone",
   "name": "Hel Stone",
   "pattern": "blackmarble",

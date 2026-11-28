@@ -802,7 +802,7 @@ namespace Khemet.Systems
                 }}
                 for (int y = ground; y < ground + 3; y++)
                 {{
-                    WorldGen.PlaceTile(x, y, TileID.Sandstone, true, true);
+                    WorldGen.PlaceTile(x, y, TileID.{spec.get('foundation', 'Sandstone')}, true, true);
                 }}
             }}
             // place the blueprint
@@ -1686,7 +1686,7 @@ def structure_gen_cs(spec, bp, others=()):
                 }}
                 for (int y = groundLine; y < groundLine + 3; y++)
                 {{
-                    WorldGen.PlaceTile(x, y, TileID.Sandstone, true, true);
+                    WorldGen.PlaceTile(x, y, TileID.{spec.get('foundation', 'Sandstone')}, true, true);
                 }}
             }}"""
     if site == "underground":

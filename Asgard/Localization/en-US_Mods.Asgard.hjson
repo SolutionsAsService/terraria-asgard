@@ -161,6 +161,94 @@ Mods: {
 				DisplayName: '''Treasure Bag (Fenrir)'''
 				Tooltip: '''Right-click to open'''
 			}
+			Laevateinn: {
+				DisplayName: '''Laevateinn'''
+				Tooltip: '''Surtr's flaming sword, tempered in Muspelheim.'''
+			}
+			NidhoggFang: {
+				DisplayName: '''Nidhögg's Fang'''
+				Tooltip: '''It gnaws the root. It gnaws what it strikes.'''
+			}
+			ValkyrieSpear: {
+				DisplayName: '''Valkyrie's Spear'''
+				Tooltip: '''Chooses the slain. Strikes fast.'''
+			}
+			HelsGrasp: {
+				DisplayName: '''Hel's Grasp'''
+				Tooltip: '''A pale lantern that bites. Fires wisps of the dead.'''
+			}
+			SleipnirsShoe: {
+				DisplayName: '''Sleipnir's Horseshoe'''
+				Tooltip: '''Eight legs. Run faster and jump higher.'''
+			}
+			AcornOfRatatoskr: {
+				DisplayName: '''Ratatoskr's Acorn'''
+				Tooltip: '''The messenger sees all rumour. Increases critical chance and life.'''
+			}
+			MuspelheimCore: {
+				DisplayName: '''Muspelheim Core'''
+				Tooltip: '''A coal that was a world. Fire damage and defense.'''
+			}
+			HelsGaze: {
+				DisplayName: '''Hel's Gaze'''
+				Tooltip: '''Half the living, half the dead. Minions and mana.'''
+			}
+			NidhoggHeart: {
+				DisplayName: '''Heart of the Wyrm'''
+				Tooltip: '''Gnawing hunger. Regeneration and crit.'''
+			}
+			EmberOfMuspelheim: {
+				DisplayName: '''Ember of Muspelheim'''
+				Tooltip: '''Still burning.'''
+			}
+			WyrmScale: {
+				DisplayName: '''Wyrm Scale'''
+				Tooltip: '''From beneath the roots.'''
+			}
+			HelsCrownShard: {
+				DisplayName: '''Shard of Hel's Crown'''
+				Tooltip: '''Cold bone.'''
+			}
+			ValkyrieFeather: {
+				DisplayName: '''Valkyrie Feather'''
+				Tooltip: '''White and light as snow.'''
+			}
+			WargPelt: {
+				DisplayName: '''Warg Pelt'''
+				Tooltip: '''Coarse and black.'''
+			}
+			SleipnirHair: {
+				DisplayName: '''Sleipnir's Mane'''
+				Tooltip: '''Grey as the sea.'''
+			}
+			RatatoskrAcorn: {
+				DisplayName: '''Rat's Acorn'''
+				Tooltip: '''Carried between the eagle and the wyrm.'''
+			}
+			NidhoggSummon: {
+				DisplayName: '''Gnawed Root'''
+				Tooltip: '''Summons Nidhögg. Use near Yggdrasil's roots.'''
+			}
+			SurtrSummon: {
+				DisplayName: '''Muspel Brand'''
+				Tooltip: '''Summons Surtr, lord of fire.'''
+			}
+			HelSummon: {
+				DisplayName: '''Hel's Summons'''
+				Tooltip: '''Summons Hel, queen of Niflheim.'''
+			}
+			NidhoggBag: {
+				DisplayName: '''Treasure Bag (Nidhögg)'''
+				Tooltip: '''Right-click to open'''
+			}
+			SurtrBag: {
+				DisplayName: '''Treasure Bag (Surtr)'''
+				Tooltip: '''Right-click to open'''
+			}
+			HelBag: {
+				DisplayName: '''Treasure Bag (Hel)'''
+				Tooltip: '''Right-click to open'''
+			}
 			RuneStoneBrick: {
 				DisplayName: '''Rune Stone Brick'''
 				Tooltip: ""
@@ -183,6 +271,14 @@ Mods: {
 			}
 			RuneMoss: {
 				DisplayName: '''Rune Moss Stone'''
+				Tooltip: ""
+			}
+			YggdrasilBark: {
+				DisplayName: '''Yggdrasil Bark'''
+				Tooltip: ""
+			}
+			WorldTreeLeaves: {
+				DisplayName: '''World Tree Leaves'''
 				Tooltip: ""
 			}
 			HelStone: {
@@ -211,6 +307,14 @@ Mods: {
 			}
 			RuneMoss: {
 				DisplayName: '''Rune Moss Stone'''
+				Tooltip: ""
+			}
+			YggdrasilBark: {
+				DisplayName: '''Yggdrasil Bark'''
+				Tooltip: ""
+			}
+			WorldTreeLeaves: {
+				DisplayName: '''World Tree Leaves'''
 				Tooltip: ""
 			}
 			HelStone: {
@@ -234,6 +338,27 @@ Mods: {
 			Fenrir: {
 				DisplayName: '''Fenrir, the Bound Wolf'''
 			}
+			Warg: {
+				DisplayName: '''Warg'''
+			}
+			Valkyrie: {
+				DisplayName: '''Valkyrie'''
+			}
+			Ratatoskr: {
+				DisplayName: '''Ratatoskr'''
+			}
+			Sleipnir: {
+				DisplayName: '''Sleipnir'''
+			}
+			Nidhogg: {
+				DisplayName: '''Nidhögg'''
+			}
+			Surtr: {
+				DisplayName: '''Surtr, Lord of Muspelheim'''
+			}
+			Hel: {
+				DisplayName: '''Hel, Queen of Niflheim'''
+			}
 		}
 		Projectiles: {
 			ThorBolt: {
@@ -245,6 +370,15 @@ Mods: {
 			FrostShard: {
 				DisplayName: '''Frost Shard'''
 			}
+			NidhoggVenom: {
+				DisplayName: '''Wyrm Venom'''
+			}
+			SurtrFlame: {
+				DisplayName: '''Muspel Flame'''
+			}
+			HelWisp: {
+				DisplayName: '''Wisp of Niflheim'''
+			}
 			FenrirRock: {
 				DisplayName: '''Thrown Stone'''
 			}
@@ -252,43 +386,43 @@ Mods: {
 		Buffs: {
 			ThorsValor: {
 				DisplayName: '''Thor's Valor'''
-				Description: ""
+				Description: '''Thunder in the arm: more damage'''
 			}
 			AegisOfFrigg: {
 				DisplayName: '''Aegis of Frigg'''
-				Description: ""
+				Description: '''Frigg's thread holds: life regeneration'''
 			}
 			BifrostSpark: {
 				DisplayName: '''Bifrost Spark'''
-				Description: ""
+				Description: '''The rainbow bridge: faster movement'''
 			}
 			AllFathersEye: {
 				DisplayName: '''All-Father's Eye'''
-				Description: ""
+				Description: '''Odin sees through you: more critical chance'''
 			}
 			HallMead: {
 				DisplayName: '''Hall Mead'''
-				Description: ""
+				Description: '''Valhalla's honey: strong regeneration'''
 			}
 			TricksterDraught: {
 				DisplayName: '''Trickster's Draught'''
-				Description: ""
+				Description: '''Loki's luck: speed and critical chance'''
 			}
 			YggdrasilBlessing: {
 				DisplayName: '''Blessing of Yggdrasil'''
-				Description: ""
+				Description: '''The world tree's gift: regeneration and life'''
 			}
 			MimirsKnowledge: {
 				DisplayName: '''Mimir's Knowledge'''
-				Description: ""
+				Description: '''The well's wisdom: more mana'''
 			}
 			TyrsCourage: {
 				DisplayName: '''Tyr's Courage'''
-				Description: ""
+				Description: '''An oath kept: damage and life'''
 			}
 			FreyrsBlessing: {
 				DisplayName: '''Freyr's Blessing'''
-				Description: ""
+				Description: '''A good harvest: regeneration and speed'''
 			}
 		}
 	}

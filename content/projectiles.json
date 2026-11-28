@@ -57,6 +57,69 @@
   }
  },
  {
+  "id": "NidhoggVenom",
+  "name": "Wyrm Venom",
+  "hostile": true,
+  "sprite": "orb",
+  "palette": "turquoise",
+  "dust": "GreenTorch",
+  "light": [
+   0.3,
+   0.9,
+   0.5
+  ],
+  "size": [
+   20,
+   20
+  ],
+  "on_hit_buff": {
+   "buff": "Venom",
+   "seconds": 4
+  }
+ },
+ {
+  "id": "SurtrFlame",
+  "name": "Muspel Flame",
+  "hostile": true,
+  "sprite": "orb",
+  "palette": "flame",
+  "dust": "Torch",
+  "light": [
+   1.0,
+   0.5,
+   0.2
+  ],
+  "size": [
+   22,
+   22
+  ],
+  "on_hit_buff": {
+   "buff": "OnFire",
+   "seconds": 5
+  }
+ },
+ {
+  "id": "HelWisp",
+  "name": "Wisp of Niflheim",
+  "hostile": true,
+  "sprite": "orb",
+  "palette": "duat",
+  "dust": "Ice",
+  "light": [
+   0.4,
+   0.7,
+   1.0
+  ],
+  "size": [
+   18,
+   18
+  ],
+  "on_hit_buff": {
+   "buff": "Chilled",
+   "seconds": 3
+  }
+ },
+ {
   "id": "FenrirRock",
   "name": "Thrown Stone",
   "hostile": true,

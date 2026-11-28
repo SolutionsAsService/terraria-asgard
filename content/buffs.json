@@ -2,7 +2,7 @@
  {
   "id": "ThorsValor",
   "name": "Thor's Valor",
-  "tooltip": "Thunder in the arm: more damage",
+  "description": "Thunder in the arm: more damage",
   "effects": {
    "damage": 0.15
   },
@@ -12,7 +12,7 @@
  {
   "id": "AegisOfFrigg",
   "name": "Aegis of Frigg",
-  "tooltip": "Frigg's thread holds: life regeneration",
+  "description": "Frigg's thread holds: life regeneration",
   "effects": {
    "regen": 4
   },
@@ -22,7 +22,7 @@
  {
   "id": "BifrostSpark",
   "name": "Bifrost Spark",
-  "tooltip": "The rainbow bridge: faster movement",
+  "description": "The rainbow bridge: faster movement",
   "effects": {
    "speed": 0.25
   },
@@ -32,7 +32,7 @@
  {
   "id": "AllFathersEye",
   "name": "All-Father's Eye",
-  "tooltip": "Odin sees through you: more critical chance",
+  "description": "Odin sees through you: more critical chance",
   "effects": {
    "crit": 12
   },
@@ -42,7 +42,7 @@
  {
   "id": "HallMead",
   "name": "Hall Mead",
-  "tooltip": "Valhalla's honey: strong regeneration",
+  "description": "Valhalla's honey: strong regeneration",
   "effects": {
    "regen": 6
   },
@@ -52,7 +52,7 @@
  {
   "id": "TricksterDraught",
   "name": "Trickster's Draught",
-  "tooltip": "Loki's luck: speed and critical chance",
+  "description": "Loki's luck: speed and critical chance",
   "effects": {
    "speed": 0.15,
    "crit": 8
@@ -63,7 +63,7 @@
  {
   "id": "YggdrasilBlessing",
   "name": "Blessing of Yggdrasil",
-  "tooltip": "The world tree's gift: regeneration and life",
+  "description": "The world tree's gift: regeneration and life",
   "effects": {
    "regen": 3,
    "life": 20
@@ -74,7 +74,7 @@
  {
   "id": "MimirsKnowledge",
   "name": "Mimir's Knowledge",
-  "tooltip": "The well's wisdom: more mana",
+  "description": "The well's wisdom: more mana",
   "effects": {
    "mana": 60
   },
@@ -84,7 +84,7 @@
  {
   "id": "TyrsCourage",
   "name": "Tyr's Courage",
-  "tooltip": "An oath kept: damage and life",
+  "description": "An oath kept: damage and life",
   "effects": {
    "damage": 0.1,
    "life": 30
@@ -95,7 +95,7 @@
  {
   "id": "FreyrsBlessing",
   "name": "Freyr's Blessing",
-  "tooltip": "A good harvest: regeneration and speed",
+  "description": "A good harvest: regeneration and speed",
   "effects": {
    "regen": 3,
    "speed": 0.1
