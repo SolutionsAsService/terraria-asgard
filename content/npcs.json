@@ -416,8 +416,8 @@
   "boss": true,
   "sprite": "boss:surtr",
   "size": [
-   100,
-   140
+   120,
+   150
   ],
   "life": 12500,
   "damage": 95,
@@ -472,8 +472,8 @@
   "boss": true,
   "sprite": "boss:hel",
   "size": [
-   100,
-   130
+   104,
+   128
   ],
   "life": 15000,
   "damage": 85,

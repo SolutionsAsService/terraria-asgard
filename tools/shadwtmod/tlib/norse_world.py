@@ -340,25 +340,6 @@ def potion_freyrs(spec):
 # ------------------------------------------------------------------ materials
 
 
-def thunder_iron(spec):
-    """A tapered iron ingot a lightning bolt has struck: a forked scar of white-gold runs across its face."""
-    c = Canvas(34, 26)
-    top = P([(3, 9), (10, 3), (31, 3), (24, 9)])
-    front = P([(3, 9), (24, 9), (22, 22), (5, 22)])
-    side = P([(24, 9), (31, 3), (29, 16), (22, 22)])
-    mass(c, front, T("#5e6a86"), 2)
-    mass(c, side, T("#434c66"), 1)
-    fill(c, side - dil(set()), T("#434c66")[2])
-    fill(c, top, IRON[0])
-    fill(c, {(x, y) for (x, y) in top if y <= 4 or x <= 12}, K("#aab4c8"))
-    bolt = K("#ffe86a")
-    ln(c, [(17, 9), (12, 14), (16, 14), (10, 21)], bolt, 0)
-    ln(c, [(18, 9), (13, 14), (17, 14), (11, 21)], bolt, 0)
-    ln(c, [(15, 15), (20, 18)], bolt)
-    fill(c, {(14, 14), (15, 14)}, WHITE)
-    return done(c)
-
-
 def spindle_thread(spec):
     """A wooden spindle wound with silver thread; the loose end curls away (the Norns)."""
     c = Canvas(30, 34)
@@ -426,50 +407,6 @@ def valhalla_honey(spec):
     return done(c)
 
 
-def serpent_scale(spec):
-    """One scale of the World Serpent: a broad pointed plate with a bold rim, a ridge and growth arcs, one edge chipped."""
-    c = Canvas(28, 34)
-    sc = P([(14, 1), (25, 7), (26, 20), (14, 33), (3, 22), (3, 8)])
-    sc -= {(25, 7), (26, 8), (25, 8), (26, 9), (24, 6)}
-    mass(c, sc, T("#2aa88a"), 2)
-    inner = erode(erode(sc, 1), 1)
-    fill(c, inner, T("#3ccaa0")[1])
-    fill(c, {(x, y) for (x, y) in inner if x + y >= 34}, T("#1c7c6c")[0])
-    d = K("#14584e")
-    lnb(c, (7, 14), (14, 9), (21, 14), d)
-    lnb(c, (8, 21), (14, 15), (20, 21), d)
-    ln(c, [(14, 6), (14, 29)], d)
-    fill(c, {(14, 7), (14, 8)}, T("#7aeccc")[0])
-    return done(c)
-
-
-def rune_stone(spec):
-    """A standing rune stone: a chiselled slab with an arched top and the Thurisaz rune glowing blue."""
-    c = Canvas(26, 36)
-    slab = B(3, 10, 22, 33) | E(12.5, 11, 9.5, 8.5)
-    mass(c, slab, T("#8a90a4"), 2)
-    ln(c, [(15, 6), (13, 10), (15, 14)], T("#5a6078")[2])
-    rune = K("#5ad0ff")
-    fill(c, B(9, 11, 10, 27), rune)
-    ln(c, [(10, 14), (15, 17), (10, 21)], rune)
-    ln(c, [(10, 15), (14, 17), (10, 20)], rune)
-    moss = T("#58a840")
-    fill(c, {(x, y) for (x, y) in slab if y >= 30 and ((x * 5 + y) % 7 > 1 or y >= 32)}, moss[1])
-    fill(c, {(x, y) for (x, y) in slab if y == 30 and (x * 5 + y) % 7 > 1}, moss[0])
-    return done(c)
-
-
-def yggdrasil_sap(spec):
-    """Amber sap: a fat drop on a pool of the same gold."""
-    c = Canvas(24, 30)
-    pool = E(12, 25, 11, 4)
-    mass(c, pool, T("#e89a1c"))
-    drop = E(12, 17, 7.5, 7.5) | P([(12, 1), (16, 9), (8, 9)])
-    over(c, drop, T("#f4b830"), 2)
-    fill(c, B(8, 14, 9, 17), K("#fff0b0"))
-    return done(c)
-
-
 def sacred_root(spec):
     """A knotted root of the World Tree: forked, burled, with one gold-lit knot."""
     c = Canvas(32, 34)
@@ -502,25 +439,6 @@ def heartwood(spec):
     fill(c, E(10, 13, 5.4, 6.6), K("#b8783c"))
     fill(c, E(10, 13, 3.2, 4.2), T("#c83a2a")[1])
     fill(c, E(10, 13, 1.2, 1.8), T("#c83a2a")[2])
-    return done(c)
-
-
-def ancient_bark(spec):
-    """A strip of bark peeled from the trunk: furrowed grey outside, the near end rolled into a spiral, the far end ragged."""
-    c = Canvas(34, 24)
-    strip = P([(8, 5), (30, 3), (33, 8), (31, 13), (33, 19), (28, 21), (8, 19)])
-    bk = T("#7a6a5a")
-    mass(c, strip, bk, 2)
-    fur = K("#3e342c")
-    for y in (8, 12, 16):
-        ln(c, [(12, y), (20, y + 1), (27, y)], fur)
-    fill(c, B(14, 4, 14, 5) | B(22, 3, 22, 4), fur)
-    ln(c, [(30, 4), (29, 9)], T("#d8c8a0")[1])
-    roll = E(8, 12, 7, 8.5)
-    over(c, roll, T("#d8c08c"), 2)
-    fill(c, E(8, 12, 4.6, 6), K("#9a7a4c"))
-    fill(c, E(8, 12, 2.6, 3.8), K("#d8c08c"))
-    fill(c, E(8, 12, 1, 1.6), K("#6a4a28"))
     return done(c)
 
 
@@ -606,22 +524,6 @@ def ember_muspelheim(spec):
     return done(c)
 
 
-def wyrm_scale(spec):
-    """A wyrm's plate: three courses of overlapping dark-green scutes with a bright rim, one scute torn away."""
-    c = Canvas(32, 30)
-    g = T("#3a9a4a")
-    rows = ((6, (7, 16, 25)), (13, (11, 20)), (20, (7, 16, 25)))
-    for (y, xs) in rows:
-        for x in xs:
-            sc = B(x - 5, y, x + 4, y + 3) | E(x - 0.5, y + 3.5, 5, 6)
-            sc -= {(x - 5, y), (x + 4, y)}
-            over(c, sc, g, 2)
-    for (x, y) in ((16, 20),):
-        pass
-    fill(c, {(x, y) for (x, y) in B(14, 14, 18, 18)}, K("#c8e850"))
-    return done(c)
-
-
 def hels_crown_shard(spec):
     """A broken piece of Hel's crown: half bone, half night-black, three spikes, a cold green gem."""
     c = Canvas(32, 28)
@@ -635,7 +537,6 @@ def hels_crown_shard(spec):
     mass(c, whole - left, bk, 2)
     gem = E(16, 19, 3, 3)
     over(c, gem, T("#40e0a0"))
-    ln(c, [(3, 17), (7, 15), (6, 20), (9, 23)], OUT)
     return done(c)
 
 
@@ -651,46 +552,6 @@ def valkyrie_feather(spec):
     for p in split & vane:
         c.set(p[0], p[1], (0, 0, 0, 0))
     over(c, CAP((7, 31), (5, 34), 1.2), GOLD)
-    return done(c)
-
-
-def warg_pelt(spec):
-    """A warg's pelt: black wolf hide laid out flat, a snouted head with two ears, four legs, a long tail, a torn fur edge."""
-    c = Canvas(34, 32)
-    fur = T("#4a4e68")
-    bodyc = ER(15, 17, 9, 6.5, 0)
-    head = E(5, 14, 4.4, 4)
-    snout = P([(1, 14), (4, 12), (4, 17)]) | B(1, 14, 3, 16)
-    legs = CAP((9, 21), (6, 28), 2.2, 1.6) | CAP((14, 22), (13, 29), 2.2, 1.6) | CAP((20, 21), (22, 28), 2.2, 1.6) | CAP((24, 18), (29, 24), 2.0, 1.6)
-    tail = BEZ((23, 15), (31, 11), (30, 3), 2.8, 1.4, 20)
-    ears = P([(4, 10), (5, 4), (8, 10)]) | P([(8, 10), (10, 4), (12, 11)])
-    mass(c, tail, fur, 1)
-    mass(c, legs | bodyc, fur, 2)
-    over(c, head | snout | ears, fur, 1)
-    ln(c, [(27, 8), (29, 5)], T("#c8cce0")[0])
-    fill(c, {(2, 14), (3, 14)}, OUT)
-    c.set(5, 13, K("#e84030"))
-    ln(c, [(12, 14), (16, 13), (20, 14)], K("#8a90b0"))
-    ln(c, [(11, 18), (17, 18)], K("#8a90b0"))
-    return done(c)
-
-
-def sleipnir_hair(spec):
-    """A braid of Sleipnir's grey mane: a plait of silver strands, two red ribbons tied in bows, a frayed tip."""
-    c = Canvas(26, 38)
-    sv = T("#b8bcd0")
-    pts = bez_pts((9, 4), (18, 18), (10, 32), 14)
-    for i, (x, y) in enumerate(pts):
-        r = 3.4 - 1.2 * (i / 14)
-        seg = ER(x, y, r + 0.8, r * 0.7 + 0.6, 40 if i % 2 else -40)
-        over(c, seg, sv, 1)
-    red = T("#d83040")
-    for (x, y) in (pts[3], pts[10]):
-        band = B(int(x) - 5, int(y) - 1, int(x) + 4, int(y) + 1)
-        over(c, band, red, 1)
-    bw = P([(8, 3), (2, 0), (2, 6)]) | P([(10, 3), (16, 0), (16, 6)])
-    over(c, bw, red, 1)
-    over(c, CAP((11, 31), (9, 36), 1.6, 0.8) | CAP((12, 31), (14, 36), 1.4, 0.8), sv, 1)
     return done(c)
 
 
@@ -713,26 +574,6 @@ def ratatoskr_acorn(spec):
 
 
 # ------------------------------------------------------------------ summons
-
-
-def fenrirs_chain(spec):
-    """Gleipnir's iron cousin: a chain of heavy links on the diagonal, one link torn open, a half-link flung free."""
-    c = Canvas(40, 34)
-    ir = T("#8a94a8")
-    links = [((5, 29), -35, True), ((11, 24), 55, False), ((17, 19), -35, True), ((23, 14), 55, False)]
-    for (p, ang, face) in links:
-        if face:
-            ring = ER(p[0], p[1], 6.4, 4.4, ang)
-            hole = ER(p[0], p[1], 3.2, 1.6, ang)
-            mass(c, ring - hole, ir, 1)
-        else:
-            over(c, ER(p[0], p[1], 6.2, 2.3, ang), ir, 1)
-    op = ER(29, 9, 6.4, 4.4, -35)
-    hole = ER(29, 9, 3.2, 1.6, -35)
-    gap = B(33, 4, 35, 6)
-    over(c, op - hole - gap, ir, 1)
-    over(c, P([(32, 20), (38, 18), (38, 24), (33, 26)]) , ir, 1)
-    return done(c)
 
 
 def nidhogg_summon(spec):
@@ -880,6 +721,178 @@ def hel_bag(spec):
     fill(c, E(13, 26, 1.4, 1.5) | E(17, 26, 1.4, 1.5), OUT)
     for x in (13, 15, 17):
         c.set(x, 30, OUT)
+    return done(c)
+
+
+# ------------------------------------------------------------------ round-2 redraws
+
+
+def thunder_iron(spec):
+    """A tapered iron ingot a lightning bolt has struck: a bold forked scar of white-gold across its face, one corner broken off."""
+    c = Canvas(34, 28)
+    top = P([(3, 10), (10, 3), (32, 3), (25, 10)])
+    front = P([(3, 10), (25, 10), (23, 25), (6, 25)])
+    side = P([(25, 10), (32, 3), (30, 18), (23, 25)])
+    for p in P([(29, 3), (33, 3), (31, 8), (28, 6)]) | B(30, 3, 33, 4):
+        top.discard(p)
+        side.discard(p)
+    mass(c, front, T("#5e6a86"), 2)
+    mass(c, side, T("#434c66"), 1)
+    mass(c, top, T("#8a96b0"), 1)
+    bolt = K("#ffe86a")
+    for dx in (0, 1, 2):
+        ln(c, [(18 + dx, 10), (13 + dx, 16), (18 + dx, 16), (11 + dx, 24)], bolt)
+    ln(c, [(17, 17), (22, 19), (22, 22)], bolt)
+    fill(c, {(14, 16), (15, 16), (16, 16)}, WHITE)
+    return done(c)
+
+
+def rune_stone(spec):
+    """A crude standing stone: a leaning menhir with a chipped top and the Thurisaz rune glowing blue."""
+    c = Canvas(28, 36)
+    slab = P([(6, 6), (11, 2), (17, 4), (22, 1), (25, 8), (24, 33), (4, 34), (3, 18)])
+    mass(c, slab, T("#8a90a4"), 2)
+    ln(c, [(19, 8), (17, 14), (19, 19)], T("#5a6078")[2])
+    rune = K("#5ad0ff")
+    fill(c, B(10, 10, 11, 28), rune)
+    ln(c, [(11, 14), (17, 18), (11, 22)], rune)
+    ln(c, [(11, 15), (16, 18), (11, 21)], rune)
+    moss = T("#58a840")
+    fill(c, {(x, y) for (x, y) in slab if y >= 31}, moss[1])
+    fill(c, {(x, y) for (x, y) in slab if y == 31}, moss[0])
+    fill(c, {(x, y) for (x, y) in slab if y >= 33}, moss[2])
+    return done(c)
+
+
+def yggdrasil_sap(spec):
+    """Amber sap: a fat pointed drop gathered into a pool of the same gold."""
+    c = Canvas(24, 30)
+    pool = E(12, 26, 11, 3.2)
+    mass(c, pool, T("#e89a1c"))
+    drop = E(12, 18, 7.5, 7.5) | P([(12, 0), (15, 6), (18, 13), (6, 13), (9, 6)])
+    over(c, drop, T("#f4b830"), 2)
+    fill(c, B(8, 15, 9, 18), K("#fff0b0"))
+    return done(c)
+
+
+def wyrm_scale(spec):
+    """A wyrm's plate: a hexagonal plate of dark-green armour, three courses of overlapping scutes cut as arcs, a bright rim."""
+    c = Canvas(32, 30)
+    plate = P([(8, 2), (24, 2), (30, 15), (24, 28), (8, 28), (2, 15)])
+    g = T("#3a9a4a")
+    mass(c, plate, g, 2)
+    d = K("#17482a")
+    hl = g[0]
+    for (y, xs) in ((8, (8, 16, 24)), (15, (4, 12, 20, 28)), (22, (8, 16, 24))):
+        for x in xs:
+            for (px, py) in bez_pts((x - 4, y - 1), (x, y + 6), (x + 4, y - 1), 8):
+                if (int(px), int(py)) in plate:
+                    c.set(int(px), int(py), d)
+            for (px, py) in bez_pts((x - 3, y - 2), (x, y + 3), (x + 3, y - 2), 6):
+                if (int(px), int(py)) in plate and c.get(int(px), int(py)) != d:
+                    c.set(int(px), int(py), hl)
+    fill(c, {(15, 3), (16, 3), (15, 27), (16, 27)}, K("#c8e850"))
+    return done(c)
+
+
+def warg_pelt(spec):
+    """A warg's pelt laid out flat: black wolf hide with a snouted head and two ears, four limp legs ending in cut stumps, a long tail, a torn tufted edge."""
+    c = Canvas(36, 32)
+    fur = T("#4a4e68")
+    bodyc = ER(16, 17, 10, 7, 0)
+    tufts = P([(8, 22), (10, 26), (12, 22), (15, 25), (17, 22), (20, 26), (22, 22), (24, 25), (26, 20)]) | P([(10, 11), (12, 8), (14, 11), (17, 8), (19, 11), (22, 9), (24, 12)])
+    head = E(6, 14, 4.8, 4.4)
+    snout = P([(0, 15), (4, 11), (5, 18)]) | B(1, 14, 3, 16)
+    legs = CAP((9, 21), (6, 28), 2.4, 2.0) | CAP((14, 22), (13, 29), 2.4, 2.0) | CAP((20, 22), (22, 29), 2.4, 2.0) | CAP((25, 19), (30, 25), 2.2, 2.0)
+    tail = BEZ((24, 15), (33, 12), (31, 3), 3.0, 1.6, 20)
+    ears = P([(4, 10), (5, 3), (9, 10)]) | P([(9, 10), (11, 3), (13, 11)])
+    mass(c, tail, fur, 1)
+    mass(c, legs | bodyc | tufts, fur, 2)
+    over(c, head | snout | ears, fur, 1)
+    red = K("#a83a3a")
+    for (x, y) in ((6, 29), (13, 30), (22, 30), (30, 26)):
+        fill(c, B(x - 1, y, x + 1, y + 1), red)
+    fill(c, {(2, 14), (3, 14)}, OUT)
+    c.set(6, 13, K("#e84030"))
+    ln(c, [(13, 14), (17, 13), (21, 14)], K("#8a90b0"))
+    ln(c, [(12, 19), (19, 19)], K("#8a90b0"))
+    ln(c, [(28, 7), (30, 4)], K("#c8cce0"))
+    return done(c)
+
+
+def sleipnir_hair(spec):
+    """A braid of Sleipnir's grey mane: a fat three-strand plait of silver, two red ribbons tied in bows, a frayed tip."""
+    c = Canvas(30, 40)
+    sv = T("#b8bcd0")
+    pts = bez_pts((10, 8), (22, 20), (12, 31), 8)
+    for i, (x, y) in enumerate(pts):
+        r = 5.2 - 1.4 * (i / 8)
+        seg = ER(x, y, r + 1.6, r * 0.8 + 0.4, 38 if i % 2 else -38)
+        over(c, seg, sv, 1)
+    red = T("#d83040")
+    for (x, y) in (pts[1], pts[6]):
+        over(c, B(int(x) - 7, int(y) - 1, int(x) + 5, int(y) + 1), red, 1)
+    bw = P([(9, 5), (1, 0), (1, 8)]) | P([(11, 5), (19, 0), (19, 8)])
+    over(c, bw, red, 1)
+    over(c, CAP((10, 33), (6, 39), 2.2, 1.0) | CAP((13, 33), (17, 39), 2.0, 1.0) | CAP((11, 34), (11, 39), 1.6, 0.8), sv, 1)
+    return done(c)
+
+
+def fenrirs_chain(spec):
+    """Gleipnir's iron cousin: a chain of heavy links on the diagonal, one link torn open, a half-link flung free."""
+    c = Canvas(42, 38)
+    ir = T("#8a94a8")
+    links = [((7, 31), -35, True), ((14, 26), 55, False), ((21, 21), -35, True), ((28, 16), 55, False)]
+    for (p, ang, face) in links:
+        if face:
+            ring = ER(p[0], p[1], 7.4, 5.2, ang)
+            hole = ER(p[0], p[1], 3.6, 1.8, ang)
+            mass(c, ring - hole, ir, 1)
+        else:
+            over(c, ER(p[0], p[1], 7.2, 2.8, ang), ir, 1)
+    op = ER(35, 10, 7.0, 5.0, -35)
+    hole = ER(35, 10, 3.4, 1.8, -35)
+    over(c, op - hole - B(39, 5, 41, 8), ir, 1)
+    over(c, P([(32, 28), (40, 25), (40, 32), (34, 35)]), ir, 1)
+    return done(c)
+
+
+def serpent_scale(spec):
+    """Two scales of the World Serpent, one overlapping the other: a broad shield-shaped plate with a pointed tip, a thick rim and growth arcs, the rear one chipped."""
+    c = Canvas(34, 34)
+    back = ER(22, 12, 9, 10.5, 20) | P([(14, 14), (30, 14), (26, 27)])
+    back -= {(29, 5), (30, 6), (30, 7), (29, 6), (30, 8)}
+    mass(c, back, T("#1c8070"), 2)
+    d = K("#0e4a44")
+    for r in (3, 6):
+        lnb(c, (22 - r, 9), (22, 9 + r * 1.4), (22 + r, 9), d)
+    sc = E(13, 13, 11, 11) | P([(2, 15), (24, 15), (13, 32)])
+    over(c, sc, T("#2aa88a"), 2)
+    inner = erode(erode(sc, 1), 1)
+    fill(c, inner, T("#3ccaa0")[1])
+    fill(c, {(x, y) for (x, y) in inner if x + y >= 30}, T("#1c7c6c")[0])
+    d2 = K("#14584e")
+    for r in (3, 6, 9):
+        lnb(c, (13 - r - 1, 10), (13, 10 + r * 1.5), (13 + r + 1, 10), d2)
+    ln(c, [(13, 4), (13, 8)], d2)
+    return done(c)
+
+
+def ancient_bark(spec):
+    """A strip of bark peeled from the trunk: a furrowed strip with a ragged torn end that curls up into a tight roll showing pale wood."""
+    c = Canvas(34, 34)
+    strip = CAP((6, 29), (21, 12), 4.8, 5.2)
+    strip -= {(2, 31), (3, 33), (4, 33), (5, 33), (2, 29), (1, 28), (8, 33), (9, 32)}
+    mass(c, strip, T("#7a6a5a"), 2)
+    fur = K("#3e342c")
+    ln(c, [(5, 26), (15, 15)], fur)
+    ln(c, [(8, 28), (18, 17)], fur)
+    ln(c, [(10, 31), (21, 20)], fur)
+    roll = E(24, 9, 7.6, 7.6)
+    over(c, roll, T("#d8c08c"), 2)
+    fill(c, E(24, 9, 5, 5), K("#9a7a4c"))
+    fill(c, E(24, 9, 3, 3), K("#d8c08c"))
+    fill(c, E(24, 9, 1.2, 1.2), K("#6a4a28"))
     return done(c)
 
 

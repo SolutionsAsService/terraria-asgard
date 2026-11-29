@@ -404,5 +404,253 @@ def hels_grasp(spec):
     return finish(c)
 
 
-ITEMS = {"mjolnir": mjolnir, "gungnir": gungnir, "gjallarhorn": gjallarhorn, "freyrs_bow": freyrs_bow, "draugr_blade": draugr_blade,
-         "staff_of_storms": staff_of_storms, "laevateinn": laevateinn, "nidhogg_fang": nidhogg_fang, "valkyrie_spear": valkyrie_spear, "hels_grasp": hels_grasp}
+
+# ----------------------------------------------------------------------------------------------- accessories
+def raven_charm(spec):
+    c = Canvas(30, 34)
+    gold, pale, lea = ramp("#d8a244"), ramp("#f2d890"), ramp("#7a4a28")
+    ink = [hexc("#05050e"), hexc("#0e0e26"), hexc("#1e1e44"), hexc("#3a3e80"), hexc("#7a82d0")]
+    beak = ramp("#f0c030")
+    paint(c, PLY([(8, 12), (15, 2)], 0.9) | PLY([(22, 12), (15, 2)], 0.9), lea)
+    paint(c, D(15, 21, 11.2), gold)
+    paint(c, D(15, 21, 8.4), pale, tones=(1, 2, 4))
+    body = E(13.5, 23, 6.6, 4.8) | D(19, 17, 3.7) | D(16.5, 20, 4.2)
+    paint(c, body, ink, tones=(1, 2, 3))
+    paint(c, PG([(9, 24), (15, 25.5), (5, 32), (2, 29)]), ink, tones=(1, 2, 3))
+    paint(c, E(12.5, 23, 4.4, 2.8), ink, tones=(2, 3, 4), sb=1)
+    paint(c, PG([(21.5, 15.5), (28.5, 17.5), (21.8, 19)]), beak, tones=(1, 2, 3), sb=1)
+    c.set(19, 15, hexc("#ffe060"))
+    return finish(c)
+
+
+def bifrost_boots(spec):
+    c = Canvas(38, 32)
+    lea, sole, cream, gold = ramp("#c8905a"), ramp("#5a3a20"), ramp("#f4e8c4"), ramp("#e6b840")
+    # winged heel: four broad feathers fanned up and back, one band of the rainbow each
+    cols = ["#e8383c", "#f4d838", "#4ac85a", "#3a9af0"]
+    for k, col in enumerate(cols):
+        ang = math.radians(100 + k * 19)
+        x0, y0 = 15, 18
+        ln = 17 - k * 1.2
+        T = (x0 + ln * math.cos(ang), y0 - ln * math.sin(ang))
+        M = ((x0 + T[0]) / 2 + 1.5, (y0 + T[1]) / 2 + 0.5)
+        cells = SW(spline([(x0, y0), M, T], 8), lambda t: 0.8 + 2.3 * math.sin(math.pi * min(1, t * 0.95 + 0.05)) ** 0.8)
+        paint(c, cells, ramp(col), tones=(1, 2, 3), sb=1)
+    paint(c, PG([(8, 25), (36, 22), (37, 26), (32, 29.5), (10, 30), (7, 28)]), sole)
+    upper = PG([(9, 15), (18, 15), (20, 20), (28, 20.5), (35, 22.5), (35, 25.5), (9, 25.5)])
+    paint(c, upper, lea)
+    paint(c, Q(Fr(0, 0, 0), 9, 18.5, 15, 17.4), gold)
+    seg(c, [(13, 19), (25, 24)], cream[2], 0.6)
+    seg(c, [(25, 20.5), (16, 24.5)], cream[3], 0.6)
+    paint(c, D(20.5, 22.4, 1.8), gold)
+    return finish(c)
+
+
+def tyrs_shield(spec):
+    c = Canvas(34, 34)
+    red, iron, cream, gold = ramp("#c04838"), ramp("#6a7488"), ramp("#f4ead0"), ramp("#f0c040")
+    rim = D(17, 17, 15.2)
+    paint(c, rim, iron, tones=(1, 2, 4))
+    face = D(17, 17, 12.6)
+    paint(c, face, red)
+    for x in (9, 13, 21, 25):
+        for y in range(5, 30):
+            if (x, y) in face and (x + 1, y) in face and (x - 1, y) in face and (x, y - 1) in face and (x, y + 1) in face:
+                c.set(x, y, red[1])
+    # the sword, point down, hilt above the boss
+    paint(c, PG([(15.5, 11), (18.5, 11), (18.5, 27), (17, 30), (15.5, 27)]), cream, tones=(1, 2, 4), sb=1)
+    paint(c, PG([(11, 8), (23, 8), (23, 10.6), (11, 10.6)]), gold, sb=1)
+    paint(c, PG([(15.5, 4.5), (18.5, 4.5), (18.5, 8), (15.5, 8)]), ramp("#8a5028"), sb=1)
+    paint(c, D(17, 4.2, 1.9), gold, sb=1)
+    paint(c, D(17, 18, 4.6), iron, tones=(1, 2, 4))
+    c.set(15, 16, WHITE)
+    # Fenrir's bite out of the rim
+    cut(c, D(30.2, 25, 2.5) | D(27.5, 28.8, 2.3))
+    return finish(c)
+
+
+def heimdalls_eye(spec):
+    c = Canvas(30, 28)
+    gold, amber, sclera = ramp("#e8b83a"), ramp("#f08a10"), ramp("#f8f0d8")
+    band = ["#e8383c", "#f4a62a", "#4ac85a", "#3a8af0"]
+    cx, cy = 15, 18
+    for k, col in enumerate(band):
+        r0 = 14.2 - k * 2.3
+        for y in range(0, 28):
+            for x in range(0, 30):
+                d = math.hypot(x + 0.5 - cx, (y + 0.5 - cy) * 1.0)
+                if r0 - 2.3 <= d < r0 and y + 0.5 < cy + 1:
+                    c.set(x, y, hexc(col))
+    paint(c, PG([(1, 19), (6, 14.5), (15, 12), (24, 14.5), (29, 19), (24, 23.5), (15, 26), (6, 23.5)]), gold, tones=(1, 2, 3))
+    fill(c, PG([(5, 19), (9, 16.4), (15, 15.2), (21, 16.4), (25, 19), (21, 21.8), (15, 22.8), (9, 21.8)]), sclera[3])
+    paint(c, D(15, 19, 4.4), amber, tones=(1, 2, 3))
+    fill(c, {(14, y) for y in range(16, 23)} | {(15, y) for y in range(16, 23)}, hexc("#2a1204"))
+    c.set(12, 17, WHITE)
+    return finish(c)
+
+
+def freyrs_totem(spec):
+    c = Canvas(36, 32)
+    gold, wood, mane, tusk = ramp("#e8b23a"), ramp("#6a4426"), ramp("#a8681c"), ramp("#fff0d0")
+    paint(c, PG([(2, 26), (34, 26), (34, 31), (2, 31)]), wood)
+    # tail and mane first (behind), then body, legs, head
+    paint(c, PLY([(5, 13), (2, 10), (3.5, 7)], 1.2), gold)
+    for k in range(6):
+        x = 7 + k * 2.9
+        top = 6.5 - abs(k - 3.4) * 0.6
+        paint(c, PG([(x, 14), (x + 1.6, top), (x + 3.2, 14)]), mane, sb=1)
+    for (x0, x1) in ((6, 9.5), (11, 14.5), (19, 22.5), (24, 27.5)):
+        paint(c, PG([(x0, 20), (x1, 20), (x1, 26), (x0, 26)]), gold, sb=1)
+    paint(c, E(16, 17, 11.5, 7.2), gold)
+    paint(c, PG([(22, 10), (28, 11), (34, 18), (33, 23), (25, 24), (21, 17)]), gold)
+    paint(c, PG([(24, 10), (26.5, 5.5), (28.5, 11)]), gold, sb=1)
+    paint(c, D(33, 19.5, 1.9), ramp("#7a4a1c"), sb=1)
+    paint(c, PG([(27, 24), (30.5, 24), (32.5, 18.6), (31, 17.6), (29.6, 20.6)]), tusk, sb=1)
+    c.set(28, 15, hexc("#2a1204"))
+    return finish(c)
+
+
+def odins_mantle(spec):
+    c = Canvas(34, 36)
+    blue, gold, lin, fur = ramp("#2e4aa8"), ramp("#e6b640"), ramp("#10183a"), ramp("#d8d0c0")
+    cloak = PG([(11, 2), (23, 2), (26, 6), (30, 14), (33, 32), (28.5, 29), (24, 35), (17, 30), (10, 35), (5.5, 29), (1, 32), (4, 14), (8, 6)])
+    paint(c, cloak, blue)
+    for x0, x1 in ((9, 5.5), (25, 28.5)):
+        seg(c, [(x0, 14), ((x0 + x1) / 2, 24), (x1, 32)], blue[0], 0.8)
+    seg(c, [(12, 14), (11, 23), (9, 31)], blue[3], 0.5)
+    seg(c, [(22, 14), (23, 23), (25, 31)], blue[3], 0.5)
+    paint(c, PG([(15.5, 9), (18.5, 9), (21, 34), (13, 34)]) & cloak, lin, sb=1)
+    seg(c, [(15, 10), (12.6, 32)], gold[2], 0.6)
+    seg(c, [(19, 10), (21.4, 32)], gold[2], 0.6)
+    # fur collar and a bold clasp
+    paint(c, PG([(10, 1), (24, 1), (27, 5), (28, 8.5), (6, 8.5), (7, 5)]), fur, tones=(1, 2, 4), sb=1)
+    paint(c, D(17, 9.5, 3.4), gold)
+    c.set(17, 9, hexc("#e02838"))
+    c.set(16, 9, hexc("#e02838"))
+    return finish(c)
+
+
+def fenrirs_fetter(spec):
+    c = Canvas(34, 32)
+    silk = ramp("#cdd0f0")
+    path = spline([(4, 27), (9, 22), (14, 21), (20, 12), (26, 10), (31, 5)], 10)
+    cells = SW(path, 2.0)
+    paint(c, cells, silk, tones=(1, 2, 4), sb=1)
+    pts = resample(path, 1.0)
+    for i in range(2, len(pts) - 2, 3):
+        x, y = pts[i]
+        dx, dy = pts[i + 1][0] - x, pts[i + 1][1] - y
+        n = math.hypot(dx, dy) or 1
+        nx, ny = -dy / n, dx / n
+        for s_ in (-1, 0, 1):
+            xx, yy = int(x + nx * s_ * 1.3), int(y + ny * s_ * 1.3)
+            if (xx, yy) in cells:
+                c.set(xx, yy, silk[1])
+    knot = D(16.5, 17, 5.2)
+    paint(c, knot, silk, tones=(1, 2, 4))
+    seg(c, [(13, 13.5), (20, 20.5)], silk[0], 0.6)
+    seg(c, [(20, 13.5), (13, 20.5)], silk[1], 0.6)
+    for (x, y, dx) in ((4, 27, -1), (31, 5, 1)):
+        for k in (-1, 0, 1):
+            seg(c, [(x, y), (x + dx * 1.5 + k * 1.3, y + 3.6)], silk[2], 0.5)
+    return finish(c)
+
+
+def sleipnirs_shoe(spec):
+    c = Canvas(30, 32)
+    iron, dark, glow = ramp("#9aa4ba"), ramp("#5e6880"), hexc("#7af0ff")
+    path = spline([(7, 25), (4.5, 17), (7, 8), (15, 4), (23, 8), (25.5, 17), (23, 25)], 10)
+    paint(c, SW(path, 3.5), iron, tones=(1, 2, 4))
+    paint(c, PG([(2.5, 24), (10, 24), (10, 29), (2.5, 29)]), dark, sb=1)
+    paint(c, PG([(20, 24), (27.5, 24), (27.5, 29), (20, 29)]), dark, sb=1)
+    # eight nail holes, four a side, glowing
+    for (x, y) in ((4, 21), (4, 15), (6, 9), (10, 6), (19, 6), (23, 9), (25, 15), (25, 21)):
+        c.set(x, y, glow)
+        c.set(x, y + 1, glow)
+    return finish(c)
+
+
+def acorn_of_ratatoskr(spec):
+    c = Canvas(34, 34)
+    nut, cap, fur, ring, cream = ramp("#c88a3a"), ramp("#7a5030"), ramp("#e8741c"), ramp("#6a3418"), ramp("#f6ecd0")
+    # the tail sweeps up BEHIND the nut and curls over at the top, clear of the body
+    tail = spline([(19, 31), (26, 29), (30, 21), (29, 12), (24, 6.5), (19, 5)], 10)
+    cells = SW(tail, lambda t: 2.2 + 3.6 * math.sin(math.pi * min(1, t * 0.9 + 0.1)) ** 0.8 - 0.5 * t)
+    paint(c, cells, fur)
+    for a, b in ((0.30, 0.38), (0.55, 0.63), (0.76, 0.83)):
+        paint(c, {k for k, t in cells.items() if a <= t <= b}, ring, tones=(0, 1, 2), sb=1)
+    paint(c, {k for k, t in cells.items() if t >= 0.9}, cream, tones=(1, 2, 3), sb=1)
+    paint(c, E(11.5, 22.5, 8.2, 9), nut)
+    paint(c, PG([(8, 30), (15, 30), (11.5, 33.5)]), nut, sb=1)
+    capc = {(x, y) for (x, y) in D(11.5, 16, 9.6) if y <= 17}
+    paint(c, capc, cap)
+    for x in range(3, 21, 3):
+        c.set(x, 17, cap[0])
+        c.set(x + 1, 17, cap[0])
+    paint(c, PG([(10.5, 4), (13, 4), (13.5, 8), (10, 8)]), ramp("#5a3a1c"), sb=1)
+    c.set(7, 21, nut[4])
+    c.set(7, 22, nut[4])
+    return finish(c)
+
+
+def muspelheim_core(spec):
+    c = Canvas(34, 34)
+    crust = [hexc("#0a0608"), hexc("#241216"), hexc("#3e2224"), hexc("#6a4034"), hexc("#8a5a44")]
+    lava = [hexc("#c8280c"), hexc("#ff6a14"), hexc("#ffb02c"), hexc("#fff0a0")]
+    fl = [hexc("#e03a14"), hexc("#ff8a24"), hexc("#ffd860")]
+    flame(c, 13, 10, 13, 7, -3, fl)
+    flame(c, 22, 9, 6, 4, 2, fl)
+    rock = D(17, 19, 11.5) | D(9.5, 16, 5) | D(24.5, 14.5, 5) | D(25.5, 24, 5) | D(10, 26, 4.5)
+    paint(c, rock, crust, tones=(1, 2, 3))
+    cr = [[(12, 13), (15, 17), (14, 21), (18, 24), (21, 29)], [(15, 17), (19, 15), (24, 16)], [(18, 24), (24, 22), (28, 25)], [(14, 21), (9, 23)], [(19, 15), (20, 11)]]
+    for pl in cr:
+        fill(c, PLY(pl, 0.85) & rock, lava[1])
+    for pl in cr[:2]:
+        fill(c, PLY(pl, 0.3) & rock, lava[2])
+    return finish(c)
+
+
+def hels_gaze(spec):
+    c = Canvas(32, 32)
+    bone = ramp("#d4ccb8")
+    ring = D(16, 17, 13.4) | PG([(10, 6), (13, 0.5), (17, 4)]) | PG([(18, 5), (22, 1), (23.5, 7)])
+    paint(c, ring, bone, tones=(1, 2, 4))
+    fill(c, D(16, 17, 10.6), hexc("#140e18"))
+    eye = D(16, 17, 8.8)
+    paint(c, eye, ramp("#f0f6fa"), tones=(1, 2, 4))
+    jag = [0, 1, -1, 0, 1, 0, -1, 0, 1, 0, -1, 1, 0, 1, -1, 0, 1, 0]
+    for (x, y) in eye:
+        if x >= 17 + jag[(y - 8) % len(jag)]:
+            c.set(x, y, hexc("#05030a") if x > 20 else hexc("#1a0e14"))
+    paint(c, D(13.5, 17, 3.8), ramp("#5aa8d8"), tones=(1, 2, 3))
+    fill(c, D(14, 17, 1.7), hexc("#05050a"))
+    fill(c, {(19, 16), (20, 16), (21, 16), (20, 15), (20, 17)}, hexc("#e03a2a"))
+    c.set(12, 15, WHITE)
+    return finish(c)
+
+
+def nidhogg_heart(spec):
+    c = Canvas(34, 36)
+    heart, wood, green = [hexc("#1a0610"), hexc("#4a1230"), hexc("#7a2044"), hexc("#a83a5c"), hexc("#d05a7a")], ramp("#6a4a2a"), [hexc("#1a6a2a"), hexc("#34c84a"), hexc("#8aff8a")]
+    cells = D(11.5, 15, 7.8) | D(22.5, 15, 7.8) | PG([(4, 17), (30, 17), (17, 32)])
+    for y in range(6, 12):
+        for x in range(16, 19):
+            cells.discard((x, y))
+    paint(c, cells, heart, tones=(1, 2, 3))
+    paint(c, PLY([(11, 9), (9, 4), (12, 1.5)], 1.7) | PLY([(23, 9), (25, 5), (29, 5), (30, 8)], 1.7), wood)
+    paint(c, PLY([(4, 13), (11, 20), (22, 22), (30, 16)], 1.6) | PLY([(7, 21), (14, 26), (20, 27), (26, 23)], 1.4), wood)
+    for pl in (((9, 13), (13, 12), (16, 15)), ((25, 11), (22, 14), (24, 18))):
+        fill(c, PLY(pl, 0.55) & cells, green[1])
+    for (x, y, l) in ((17, 31, 3), (12, 27, 3)):
+        fill(c, CAP((x, y), (x, y + l), 0.9), green[1])
+        c.set(x, y + l + 1, green[2])
+    return finish(c)
+
+
+ITEMS = {
+    "mjolnir": mjolnir, "gungnir": gungnir, "gjallarhorn": gjallarhorn, "freyrs_bow": freyrs_bow, "draugr_blade": draugr_blade,
+    "staff_of_storms": staff_of_storms, "laevateinn": laevateinn, "nidhogg_fang": nidhogg_fang, "valkyrie_spear": valkyrie_spear, "hels_grasp": hels_grasp,
+    "raven_charm": raven_charm, "bifrost_boots": bifrost_boots, "tyrs_shield": tyrs_shield, "heimdalls_eye": heimdalls_eye, "freyrs_totem": freyrs_totem,
+    "odins_mantle": odins_mantle, "fenrirs_fetter": fenrirs_fetter, "sleipnirs_shoe": sleipnirs_shoe, "acorn_of_ratatoskr": acorn_of_ratatoskr,
+    "muspelheim_core": muspelheim_core, "hels_gaze": hels_gaze, "nidhogg_heart": nidhogg_heart,
+}

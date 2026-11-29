@@ -12,7 +12,7 @@ namespace Asgard.Items
         public override void SetDefaults()
         {
             Item.width = 30;
-            Item.height = 30;
+            Item.height = 28;
             Item.rare = ItemRarityID.Lime;
             Item.value = 60000;
             Item.accessory = true;

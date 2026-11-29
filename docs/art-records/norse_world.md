@@ -51,6 +51,11 @@ Rule used throughout: one silhouette per piece, five or six myth marks (L37), on
 - SurtrBag: round scorched sack with lava cracks, flame neck, iron ring tie with embers, fire rune.
 - HelBag: slumped sack split pale and black, wilted neck bending right, bone tie with long tail, skull seal.
 
+## Round 2 (bold set style)
+Whole module rewritten with one toolkit: `mass()` paints three hard bands (light upper left, base, shade lower right), `over()` cuts a 1 px halo where a layer overlaps, `done()` deletes stray pixels and draws one 1 px outline. No sparkles, no floating dots, no semi-transparent pixels, 5 to 15 colours per sprite.
+Redone from scratch on the critique: AncientBark (furrowed strip ending in a tight roll of pale wood, no bowl), WargPelt (flat wolf hide, snout, two ears, four legs with cut stumps, tail, tufted edge; troll hide is now a pegged rectangular rawhide so the two pelts differ), ThunderIron (tapered ingot, a corner broken off, bold 3 px forked bolt), SerpentScale (two overlapping shield-shaped scales with growth arcs, one chipped), WyrmScale (hex plate of three courses of overlapping scutes), MimirsPotion (round jar stopped by a skull cork), SleipnirHair (fat three-strand plait, two red ribbon bows, frayed tip), RatatoskrAcorn (acorn with the bushy tail curling behind, no bite), FenrirBag (ragged fur tufts, ears, chain, wolf-head sigil), plus RuneStone (leaning chipped menhir, no longer a gravestone), YggdrasilSap (pointed drop on a pool), FenrirsChain (larger links), NidhoggSummon.
+Ten potion vessels kept distinct (flask with horn spout, strapped vial, cone, almond eye, drinking horn, clay jar, leaf-wrapped bottle, skull-stopped jar, canteen, double gourd).
+
 ## Check
-`tmod.py . metrics`: 0 near twins of 62 items; closest of mine to anything: Trickster/AllFathersEye 72 px (threshold about 40).
-Weakest: AncientBark (reads as a bowl), WargPelt (a fan, near hand-like), ThunderIron (a bit boxy), SerpentScale (a spinning-top shape).
+`tmod.py . metrics`: 0 near twins of 62 items; every piece of mine 4 to 15 colours (FenrirsChain 4, NidhoggBag and RatatoskrAcorn 15).
+Weakest remaining: AncientBark (still reads close to a log), ThunderIron (a box with a bolt), FenrirsChain (links read as a ring row at 1x), SacredRoot (reads as a stump), WargPelt (reads a little as a cat at 1x), SleipnirHair (small and busy at 1x).

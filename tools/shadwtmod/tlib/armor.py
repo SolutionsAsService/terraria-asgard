@@ -14,7 +14,7 @@ import json
 import math
 import re
 from pathlib import Path
-from .art import ramp, lit_ellipse, lit_poly, lit_line, outline_sel
+from .art import ramp, lit_ellipse, lit_poly, lit_line, lit_cells, outline_sel
 from .psprite import Canvas, hexc
 from . import cs
 
@@ -38,53 +38,164 @@ def palette(colors):
     return {k: ramp(v) for k, v in d.items()}
 
 
+# ----------------------------------------------------------------------------------------------- shared drawing helpers
+OUT = (22, 18, 32, 255)                                    # ONE outline colour for every piece (fewer colours, a hard 1 px line)
+CLR = (0, 0, 0, 0)
+LEATHER = "#5a3e28"
+
+
+def T(r):
+    """Three hard bands (shade, base, light) from a five-tone ramp, in the 5-slot layout lit_cells expects."""
+    return [r[1], r[1], r[2], r[3], r[3]]
+
+
+def B(r):
+    """The darker three bands, for a limb behind the body."""
+    return [r[0], r[0], r[1], r[1], r[2]]
+
+
 def _outline(c):
-    outline_sel(c, 0.32)
+    src = list(c.px)
+    w, h = c.w, c.h
+    for y in range(h):
+        for x in range(w):
+            if src[y * w + x][3] == 0:
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < w and 0 <= ny < h and src[ny * w + nx][3] > 0:
+                        c.px[y * w + x] = OUT
+                        break
     return c
+
+
+def _disc_cells(pts, radii):
+    cells = set()
+    for i in range(len(pts) - 1):
+        (x0, y0), (x1, y1) = pts[i], pts[i + 1]
+        r0, r1 = radii[i], radii[i + 1]
+        n = max(2, int(math.hypot(x1 - x0, y1 - y0) * 3))
+        for k in range(n + 1):
+            t = k / n
+            x, y, r = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, r0 + (r1 - r0) * t
+            for yy in range(int(y - r - 1), int(y + r + 2)):
+                for xx in range(int(x - r - 1), int(x + r + 2)):
+                    if (xx + 0.5 - x) ** 2 + (yy + 0.5 - y) ** 2 <= r * r:
+                        cells.add((xx, yy))
+    return cells
+
+
+def tube(c, pts, radii, tones):
+    lit_cells(c, _disc_cells(pts, radii), tones)
+
+
+def erase(c, pred):
+    for y in range(c.h):
+        for x in range(c.w):
+            if pred(x, y):
+                c.px[y * c.w + x] = CLR
+
+
+def over(c, x, y, col, only=None):
+    """Set a pixel only on top of an existing opaque pixel (optionally only of given tones)."""
+    p = c.get(int(x), int(y))
+    if p[3] and (only is None or p in only):
+        c.set(int(x), int(y), col)
+
+
+def oline(c, p0, p1, col, only=None):
+    (x0, y0), (x1, y1) = p0, p1
+    n = max(1, int(max(abs(x1 - x0), abs(y1 - y0))))
+    for i in range(n + 1):
+        over(c, round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n), col, only)
+
+
+def feather(c, base, ang, length, tones, bend=0.0):
+    """One broad feather: a lit tube from `base` leaving at `ang` degrees from straight up (negative = back/left)."""
+    pts, rad = [], [1.4, 2.1, 1.6, 0.6]
+    x, y, a = base[0], base[1], math.radians(ang)
+    pts.append((x, y))
+    for i in range(3):
+        a += math.radians(bend)
+        x += math.sin(a) * length / 3.0
+        y -= math.cos(a) * length / 3.0
+        pts.append((x, y))
+    tube(c, pts, rad, tones)
 
 
 # ----------------------------------------------------------------------------------------------- heads (local canvas 28x22, face to the right)
 def draw_head(style, p, open_face=True):
     c = Canvas(28, 22)
-    m, t, a, cl, me = p["main"], p["trim"], p["accent"], p["cloth"], p["metal"]
-    if style == "spangen":                                  # a segmented dome of iron bands, brow ring, nasal bar
-        lit_ellipse(c, 14, 11, 9.5, 9, me)
-        for x in (8, 14, 20):
-            lit_line(c, (x, 3), (x + (x - 14) * 0.2, 12), 1.0, 1.0, m)
-        lit_poly(c, [(5, 11), (23, 11), (23, 14), (5, 14)], t)                           # the brow band
-        lit_poly(c, [(21, 12), (24, 12), (24, 20), (22, 20)], me)                         # the nasal bar
-        lit_poly(c, [(4, 12), (8, 12), (8, 21), (4, 18)], m)                              # the neck guard
-        c.set(13, 4, t[4]); c.set(14, 3, t[4])
-    elif style == "horned":                                 # a rounded cap, nasal, and two great curved horns
-        lit_ellipse(c, 14, 12, 9, 8, me)
-        lit_poly(c, [(5, 12), (23, 12), (23, 15), (5, 15)], m)
-        lit_poly(c, [(21, 13), (24, 13), (24, 20), (22, 20)], me)
-        lit_poly(c, [(4, 13), (8, 13), (8, 21), (4, 18)], m)
-        for sx, x0 in ((-1, 6), (1, 22)):
-            pts = [(x0, 9), (x0 + sx * 3, 5), (x0 + sx * 3.5, 1), (x0 + sx * 2, 0), (x0 + sx * 0.5, 3), (x0 - sx * 1, 7)]
-            lit_poly(c, pts, ramp("#e8e0c8"))
-        c.set(13, 5, t[4])
-    elif style == "winged":                                 # a bright cap with a pair of feathered wings
-        lit_ellipse(c, 14, 12, 8.5, 8, me)
-        lit_poly(c, [(5, 12), (23, 12), (23, 14), (5, 14)], t)
-        lit_poly(c, [(21, 13), (24, 13), (24, 19), (22, 19)], me)
-        for sx, x0 in ((-1, 6), (1, 22)):
-            for i in range(3):
-                lit_poly(c, [(x0, 10 - i), (x0 + sx * (5 + i * 2), 3 - i * 2 + (i % 2)), (x0 + sx * (3 + i * 2), 9 - i)], ramp("#f4f0e4") if i % 2 == 0 else ramp("#dcd4be"))
-    elif style == "hood":                                   # a cloth hood with the face in shadow and a pinned edge
-        lit_ellipse(c, 14, 11, 10, 10, cl)
-        lit_poly(c, [(15, 9), (24, 11), (24, 19), (15, 20)], ramp("#14141c"))             # the shadowed face opening
-        lit_poly(c, [(4, 12), (10, 14), (8, 21), (3, 18)], cl)                            # draped over the neck
-        c.set(19, 13, hexc("#7ad8ff")); c.set(21, 13, hexc("#7ad8ff"))                    # two points of light
-        lit_line(c, (14, 2), (22, 9), 1.0, 1.0, t)
-    elif style == "wolf":                                   # a wolf pelt worn as a cap, the muzzle forward, ears up
-        lit_ellipse(c, 13, 12, 9, 8, m)
-        lit_poly(c, [(15, 9), (26, 12), (26, 15), (17, 16)], m)                           # muzzle over the brow
-        lit_poly(c, [(23, 12), (27, 12), (27, 14), (24, 14)], ramp("#161618"))            # nose
-        for x in (7, 14):
-            lit_poly(c, [(x, 6), (x + 2, 0), (x + 5, 6)], m)                              # the ears
-        lit_poly(c, [(4, 12), (9, 13), (8, 20), (3, 17)], m)                              # the pelt trailing down the neck
-        c.set(17, 11, hexc("#ffd070"))
+    m, t, a, cl, me = T(p["main"]), T(p["trim"]), T(p["accent"]), T(p["cloth"]), T(p["metal"])
+    if style == "spangen":                                  # iron dome of bronze ribs, brow band, nose bar, mail aventail behind
+        lit_poly(c, [(2, 12), (10, 12), (10, 15), (9, 19.8), (6, 20.2), (3, 18.5), (2, 15)], me)       # aventail
+        for y in (15, 18):
+            oline(c, (3, y), (10, y), p["metal"][0], me)
+        lit_ellipse(c, 13.5, 11.5, 9.5, 10, me)
+        erase(c, lambda x, y: y >= 13)
+        for u in (-0.74, 0, 0.74):                                                      # the three ribs curve over the dome
+            for i in range(0, 31):
+                ph = math.pi / 2 * i / 30
+                over(c, round(13.5 + 9.5 * u * math.sin(ph)), round(11.5 - 10 * math.cos(ph)), p["trim"][2])
+        lit_poly(c, [(4, 10), (23, 10), (24, 11), (24, 13), (3, 13), (3, 11)], t)         # the brow band
+        lit_poly(c, [(21, 13), (24, 13), (24, 17), (23, 19), (22, 19), (21, 17)], me)               # the nose guard
+        c.set(13, 1, p["trim"][3]); c.set(14, 1, p["trim"][3])                         # finial
+    elif style == "horned":                                 # steel cap, gold band, nose and cheek guards, two curved horns
+        ivory = T(ramp("#e8e0c8"))
+        for sx in (0, 1):
+            f = (lambda x: x) if sx == 0 else (lambda x: 27 - x)
+            tube(c, [(f(5.5), 10), (f(3), 8), (f(2), 5.5), (f(2.6), 3), (f(4.4), 1.6)], [2.4, 2.1, 1.7, 1.1, 0.5], ivory)
+        lit_ellipse(c, 13.5, 10.5, 9, 8.5, me)
+        erase(c, lambda x, y: y >= 12)
+        lit_poly(c, [(4, 9), (23, 9), (24, 10), (24, 12.5), (3, 12.5), (3, 10)], m)
+        lit_poly(c, [(3, 8), (6, 8), (6, 13), (3, 13)], t)                              # horn sockets
+        lit_poly(c, [(21, 8), (24, 8), (24, 13), (21, 13)], t)
+        lit_poly(c, [(21, 12.5), (24, 12.5), (24, 17), (22.5, 18.5), (21, 17)], me)    # nose / cheek guard
+        lit_poly(c, [(4, 12), (9, 12), (9, 17), (6, 19.5), (4, 17)], me)              # neck guard
+        c.set(13, 10, p["trim"][4]); c.set(14, 10, p["trim"][4])
+    elif style == "winged":                                 # white cap, gold crest and band, a fan of feathers each side
+        cream, blue = T(ramp("#f0ecdc")), T(ramp("#a8c4ec"))
+        for i, (ang, ln) in enumerate([(-50, 7.5), (-32, 8.8), (-14, 9.2), (4, 8)]):
+            feather(c, (8, 10), ang, ln, cream if i % 2 else blue, bend=-1)
+        for i, (ang, ln) in enumerate([(58, 6.5), (36, 8.6), (14, 8.4)]):
+            feather(c, (20, 10), ang, ln, cream if i % 2 else blue, bend=1)
+        lit_ellipse(c, 13.5, 11, 7.8, 7.4, me)
+        erase(c, lambda x, y: y >= 12)
+        for i in range(0, 28):                                                          # a gold crest ridge over the dome
+            ph = math.pi * (0.12 + 0.76 * i / 27)
+            over(c, round(13.5 - 6.4 * math.cos(ph)), round(11 - 6.6 * math.sin(ph)), p["trim"][2])
+        lit_poly(c, [(5, 10), (22, 10), (23, 11), (23, 12.5), (4, 12.5), (4, 11)], t)
+        lit_poly(c, [(20.5, 12.5), (23, 12.5), (23, 16.5), (22, 18.5), (21, 18.5), (20.5, 16.5)], me)
+        lit_poly(c, [(4.5, 12.5), (8, 12.5), (8, 16), (5.5, 17.5), (4.5, 15)], me)
+        c.rect(17, 10, 18, 11, p["accent"][2]); c.set(17, 10, p["accent"][4])          # a gem on the band
+    elif style == "hood":                                   # a drawn cowl, the face left open in its shadow, a bright lining, a drooping point
+        tube(c, [(9, 4), (5, 2.6), (2.6, 5)], [3.4, 2.4, 1.2], cl)
+        lit_ellipse(c, 12.5, 10.5, 10.5, 9.5, cl)
+        lit_poly(c, [(2, 13), (11, 13), (11, 17), (9.5, 19.8), (5, 19), (2, 16)], T(p["main"]))      # the mantle over the neck
+        cut = lambda x, y: x >= 13 and ((x + 0.5 - 21.5) / 8.2) ** 2 + ((y + 0.5 - 15.8) / 7.4) ** 2 < 1
+        erase(c, cut)
+        for y in range(c.h):                                                           # a lit lining along the opening
+            for x in range(c.w):
+                if c.get(x, y)[3] and any(cut(x + dx, y + dy) for dx, dy in ((1, 0), (0, 1), (1, 1))):
+                    c.set(x, y, p["trim"][3])
+        oline(c, (6, 5), (4, 13), p["cloth"][0], cl)                                    # folds
+        oline(c, (10, 3), (8, 13), p["cloth"][0], cl)
+        for y in range(12, 20):
+            over(c, 11, y, p["main"][0], T(p["main"]))
+    elif style == "wolf":                                   # a wolf pelt worn as a cap: ears, brow, long muzzle over the face, fangs, pelt down the neck
+        fur, lt = m, me
+        lit_poly(c, [(2, 10), (9, 9), (9.5, 14), (7.5, 15.5), (8.5, 17.5), (6, 17.5), (6.5, 20), (4, 18.5), (2.5, 19.8), (2, 15)], fur)   # pelt
+        lit_poly(c, [(5.5, 7), (6.5, 1.6), (11.5, 6)], fur)                                 # far ear
+        lit_poly(c, [(11.5, 6), (14.5, 1.4), (18.5, 7)], fur)                               # near ear
+        lit_poly(c, [(7.6, 6), (7.8, 3.6), (10, 6)], lt)
+        lit_poly(c, [(13.2, 6), (14.6, 3.4), (16.6, 6.4)], lt)
+        lit_ellipse(c, 12.5, 10, 8.5, 6.8, fur)
+        erase(c, lambda x, y: y >= 13 and x >= 10)
+        lit_poly(c, [(15, 6), (22, 7), (26, 9.2), (26, 12.5), (16, 12.5)], lt)          # the muzzle
+        c.rect(24, 9, 25, 10, p["main"][0])                                            # nose
+        lit_poly(c, [(21, 12), (23.4, 12), (22.2, 15)], T(ramp("#f4f0e4")))            # fangs
+        lit_poly(c, [(18, 12.2), (19.6, 12.2), (18.8, 14.4)], T(ramp("#f4f0e4")))
+        c.rect(17, 8, 18, 8, hexc("#ffd070"))                                          # the eye
+        oline(c, (15, 6), (19, 7), p["main"][0], fur)                                   # the brow
     else:
         raise ArmorError(f"unknown head style {style}")
     return _outline(c)
@@ -93,30 +204,73 @@ def draw_head(style, p, open_face=True):
 # ----------------------------------------------------------------------------------------------- body
 def draw_torso(style, p, w=20, h=20):
     c = Canvas(w, h)
-    m, t, a, cl, me = p["main"], p["trim"], p["accent"], p["cloth"], p["metal"]
-    body = {"mail": me, "plate": m, "fur": ramp("#6a5238"), "robe": cl}[style]
-    lit_poly(c, [(2, 1), (w - 2, 1), (w - 1, h - 2), (1, h - 2)], body)
-    if style == "mail":                                      # rows of rings
-        for y in range(3, h - 3, 2):
-            for x in range(3 + (y % 4 == 3), w - 3, 3):
-                c.set(x, y, me[0])
-    elif style == "plate":                                   # a breastplate of lames with rivets
-        for y in (6, 11):
-            lit_line(c, (3, y), (w - 3, y), 0.6, 0.6, ramp("#101018"))
-        for x in (5, w - 6):
-            c.set(x, 4, t[4]); c.set(x, 9, t[4])
-        lit_poly(c, [(w // 2 - 2, 2), (w // 2 + 2, 2), (w // 2 + 1, 9), (w // 2 - 1, 9)], t)
-    elif style == "fur":                                     # a pelt mantle over a leather jerkin, crossed strap
-        lit_ellipse(c, w // 2, 2, w // 2 - 1, 3, ramp("#8a7050"))
-        lit_line(c, (3, 4), (w - 4, h - 4), 1.2, 1.2, ramp("#3a2a1c"))
-        c.set(w // 2, h // 2, t[4])
-    elif style == "robe":                                    # a cloth robe with a trim at the neck and hem
-        lit_line(c, (w // 2, 1), (w // 2, h - 2), 1.0, 1.0, t)
-        lit_poly(c, [(1, h - 4), (w - 1, h - 4), (w - 1, h - 2), (1, h - 2)], t)
+    pm, pt, pa, pc, pe = p["main"], p["trim"], p["accent"], p["cloth"], p["metal"]
+    m, t, a, cl, me = T(pm), T(pt), T(pa), T(pc), T(pe)
+    leather, fur = T(ramp(LEATHER)), T(ramp("#6a5238"))
+    cx = w // 2
+    by = h - 6                                                  # the belt row
+    body = {"mail": me, "plate": m, "fur": fur, "robe": cl}[style]
+    hemt = {"mail": me, "plate": m, "fur": T(pe), "robe": cl}[style]
+    # tapered chest, flared hem
+    lit_poly(c, [(2, 1.5), (w - 2, 1.5), (w - 2, 4), (w - 4, by), (4, by)], body)
+    if style == "fur":
+        zz = [(2, by + 2), (w - 2, by + 2)]
+        bot = [(x, (h - 1) if i % 2 == 0 else (h - 3)) for i, x in enumerate(range(w - 2, 1, -2))]
+        lit_poly(c, zz + bot, hemt)
+    else:
+        lit_poly(c, [(3, by + 2), (w - 3, by + 2), (w - 1, h - 1), (1, h - 1)] if style == "robe" else [(3, by + 2), (w - 3, by + 2), (w - 1.5, h - 1), (1.5, h - 1)], hemt)
+    if style == "mail":                                          # bands of rings: a dark seam, then a row of linked light pairs, offset each band
+        for y in range(3, h - 2, 3):
+            for x in range(w):
+                if c.get(x, y) in body:
+                    c.set(x, y, pe[1])
+                if c.get(x, y + 1) in body and ((x + (y // 3) * 2) % 4) < 2:
+                    c.set(x, y + 1, pe[3])
+        for sx in (3.8, w - 3.8):
+            lit_ellipse(c, sx, 3.6, 3.2, 2.8, m)
+            c.set(int(sx), 3, pt[3])
+        lit_poly(c, [(cx - 3.5, 1.5), (cx + 3.5, 1.5), (cx, 6)], cl)                    # an open collar with a bronze edge
+        oline(c, (cx - 3, 2), (cx, 6), pt[3]); oline(c, (cx + 3, 2), (cx, 6), pt[3])
+    elif style == "plate":                                       # gorget, sternum ridge, pectoral and abdominal lames, trimmed pauldrons
+        for y in (by - 4, by - 2):
+            oline(c, (4, y), (w - 5, y), OUT, body)
+        for x0, x1 in ((5, cx - 2), (cx + 2, w - 6)):
+            oline(c, (x0, 8), (x1, 8), pm[1], body)
+        for y in range(4, by - 4):
+            over(c, cx, y, pm[4], body)
+        for xx in (cx - 4, cx, cx + 4):
+            oline(c, (xx, by + 2), (xx, h - 2), OUT, hemt)
+        lit_poly(c, [(cx - 4.5, 1.5), (cx + 4.5, 1.5), (cx + 3, 3.6), (cx - 3, 3.6)], t)
+        c.rect(cx - 1, 5, cx, 6, pa[2]); c.set(cx - 1, 5, pa[4])
+        for sx in (3.8, w - 3.8):
+            lit_ellipse(c, sx, 3.6, 3.2, 2.8, t)
+            lit_ellipse(c, sx + 0.2, 3.8, 2.1, 1.7, m)
+    elif style == "fur":                                         # leather jerkin, bone-buckled strap, a ragged pelt mantle
+        oline(c, (5, 6), (w - 6, by - 1), pc[0], body); oline(c, (6, 6), (w - 5, by - 1), pc[0], body)
+        oline(c, (5, 7), (w - 6, by), pc[1], body)
+        pts = [(1.5, 1.5), (w - 1.5, 1.5), (w - 1, 5)]
+        pts += [(x, 8 if i % 2 == 0 else 5.6) for i, x in enumerate(range(w - 2, 1, -3))]
+        lit_poly(c, pts, T(pe))
+        c.rect(cx - 1, 5, cx, 6, pt[3])
+    elif style == "robe":                                        # robe with a shoulder cape, a bright centre band, a hem band and a sash
+        lit_poly(c, [(1.5, 1.5), (w - 1.5, 1.5), (w - 1, 6), (w * 0.7, 8.5), (w * 0.3, 8.5), (1, 6)], m)
+        oline(c, (1, 6), (int(w * 0.3), 8), pt[2]); oline(c, (int(w * 0.3), 8), (int(w * 0.7), 8), pt[2]); oline(c, (int(w * 0.7), 8), (w - 2, 6), pt[2])
+        for y in range(8, h - 2):
+            over(c, cx - 1, y, pt[2], cl); over(c, cx, y, pt[3], cl)
+        for y in (h - 4, h - 3):
+            for x in range(w):
+                over(c, x, y, pt[2], cl)
+        lit_poly(c, [(cx + 2, by + 2), (cx + 4.5, by + 2), (cx + 4.5, by + 7), (cx + 3, by + 6), (cx + 2, by + 7)], a)
     else:
         raise ArmorError(f"unknown body style {style}")
-    lit_poly(c, [(1, h - 5), (w - 1, h - 5), (w - 1, h - 3), (1, h - 3)], ramp("#3a2a1c") if style != "robe" else cl)      # the belt
-    c.set(w // 2, h - 4, t[4])
+    belt = a if style == "robe" else leather
+    lit_poly(c, [(3, by), (w - 3, by), (w - 3, by + 2), (3, by + 2)], belt)
+    if style != "robe":
+        c.rect(cx - 1, by, cx + 1, by + 1, pt[3])
+        c.set(cx, by, pt[4])
+    if style == "robe":
+        for x in range(2, w - 2, 3):                                                   # a tattered hem
+            c.px[(h - 2) * w + x] = CLR
     return _outline(c)
 
 
@@ -128,29 +282,45 @@ def draw_sleeve(style, p):
 
 # ----------------------------------------------------------------------------------------------- legs
 def draw_legs_cell(style, p, box):
-    """One 40x56 cell of the legs sheet: hips and two legs inside the measured box (x0, y0, x1, y1)."""
+    """One 40x56 cell of the legs sheet: hips, two legs, knees and chunky boots with cuffs inside the measured box (x0, y0, x1, y1)."""
     c = Canvas(CW, CH)
     x0, y0, x1, y1 = box
-    x0, y0, x1, y1 = x0 + 1, y0 + 1, x1 - 1, y1 - 1                                  # the outline adds a pixel, so draw one inside the measured box
-    m, t, a, cl, me = p["main"], p["trim"], p["accent"], p["cloth"], p["metal"]
-    body = {"greaves": m, "wraps": ramp("#6a5238"), "kilt": cl}[style]
+    x0, y0, x1 = x0 + 1, y0 + 1, x1 - 1                                              # the outline adds a pixel, so draw one inside the measured box
+    yb = y1                                                                          # one past the last boot row
+    pm, pt, pc, pe = p["main"], p["trim"], p["cloth"], p["metal"]
+    leather = ramp(LEATHER)
+    legr = {"greaves": pm, "wraps": pc, "kilt": pm}[style]
+    bootr = {"greaves": pe, "wraps": ramp("#3a2a1c"), "kilt": pe}[style]
+    cuffr = {"greaves": pt, "wraps": ramp("#c8b890") if style != "wraps" else pt, "kilt": pt}[style]
     cx = (x0 + x1) // 2
-    hw = max(3, min(7, (x1 - x0) // 2))
-    lit_poly(c, [(cx - hw, y0), (cx + hw, y0), (cx + hw - 1, y0 + 5), (cx - hw + 1, y0 + 5)], body)          # hips
-    for foot, back in ((x0 + 3, True), (x1 - 4, False)):
-        r = ramp("#2a2a34") if back else body
-        lit_line(c, (cx + (-3 if back else 3), y0 + 3), (foot, y1 - 3), 3.2, 2.6, r)
-        lit_poly(c, [(foot - 3, y1 - 5), (foot + 3, y1 - 5), (foot + 3, y1 - 1), (foot - 3, y1 - 1)], ramp("#3a2a1c") if style != "greaves" else me)   # boot
+    hw = max(5, min(7, (x1 - x0) // 2))
+    for back in (True, False):
+        foot = x0 + 3 if back else x1 - 4
+        hx = cx + (-2 if back else 2)
+        lt, bt, ct = (B(legr), B(bootr), B(cuffr)) if back else (T(legr), T(bootr), T(cuffr))
+        tube(c, [(hx, y0 + 3), (foot, yb - 6)], [3.0, 2.6], lt)
         if style == "greaves":
-            lit_poly(c, [(foot - 3, y1 - 9), (foot + 3, y1 - 9), (foot + 3, y1 - 5), (foot - 3, y1 - 5)], t)   # a cuff
+            lit_poly(c, [(foot - 1.5, y0 + 6), (foot + 2.5, y0 + 6), (foot + 2, yb - 6), (foot - 1, yb - 6)], B(pe) if back else T(pe))
+            lit_ellipse(c, hx + (foot - hx) * 0.45, y0 + 5, 2.7, 1.9, ct)           # the knee cop
         if style == "wraps":
-            for k in range(0, 5):
-                c.line(foot - 3, y1 - 9 + k * 2, foot + 3, y1 - 9 + k * 2 - 1, ramp("#c8b890")[2])
+            for k, yy in enumerate((yb - 8, yb - 10)):
+                oline(c, (foot - 2, yy + 1), (foot + 2, yy - 1), (B(cuffr) if back else T(cuffr))[3], lt)
+        lit_poly(c, [(foot - 3, yb - 5), (foot + 2.5, yb - 5), (foot + 2.5, yb - 3), (foot + 5, yb - 3), (foot + 5, yb), (foot - 3, yb)], bt)   # the boot, toe to the right
+        for x in range(foot - 3, foot + 5):
+            over(c, x, yb - 1, bootr[0])                                              # the sole
+        lit_poly(c, [(foot - 3.5, yb - 7), (foot + 3, yb - 7), (foot + 3, yb - 5), (foot - 3.5, yb - 5)], ct)   # the cuff
+    belt = T(leather)
+    lit_poly(c, [(cx - hw, y0), (cx + hw, y0), (cx + hw - 1, y0 + 4), (cx - hw + 1, y0 + 4)], T(legr))
+    lit_poly(c, [(cx - hw, y0), (cx + hw, y0), (cx + hw, y0 + 2), (cx - hw, y0 + 2)], belt)
+    c.rect(cx + 1, y0, cx + 2, y0 + 1, pt[3])
     if style == "kilt":
-        kw = max(4, min(8, (x1 - x0) // 2))
-        lit_poly(c, [(cx - kw, y0), (cx + kw, y0), (cx + kw, y0 + 9), (cx - kw, y0 + 9)], cl)
-        for k in range(-kw + 2, kw, 4):
-            c.line(cx + k, y0 + 2, cx + k, y0 + 8, cl[0])
+        kw = max(5, min(8, (x1 - x0) // 2))
+        lit_poly(c, [(cx - kw, y0 + 2), (cx + kw, y0 + 2), (cx + kw + 1, y0 + 8), (cx - kw - 1, y0 + 8)], T(pc))
+        for k in range(-kw + 2, kw, 3):
+            oline(c, (cx + k, y0 + 3), (cx + k, y0 + 7), pc[0], T(pc))
+        for x in range(cx - kw - 1, cx + kw + 2):
+            over(c, x, y0 + 7, pt[2]); over(c, x, y0 + 8, pt[1]) if False else None
+        lit_poly(c, [(cx - kw, y0), (cx + kw, y0), (cx + kw, y0 + 2), (cx - kw, y0 + 2)], belt)
     return _outline(c)
 
 
@@ -175,7 +345,8 @@ def body_sheet(style, p):
 
 def arms_sheet(style, p):
     sheet = Canvas(CW * 9, CH * 4)
-    body, cuff = draw_sleeve(style, p)
+    bodyr, cuffr = draw_sleeve(style, p)
+    body, cuff = T(bodyr), T(cuffr)
     t = draw_torso(style, p, 18, 16)
     for r in range(4):
         for col in range(9):
@@ -188,6 +359,7 @@ def arms_sheet(style, p):
                 cell.paste(t, x0, y0)
             elif col < 2:                                                                  # the small shoulder cells
                 lit_ellipse(cell, (x0 + x1) / 2, (y0 + y1) / 2, max(1.5, (x1 - x0) / 2), max(1.5, (y1 - y0) / 2), body)
+                _outline(cell)
             else:
                 w, h = x1 - x0, y1 - y0
                 rad = max(2.2, min(3.6, min(w, h) / 2.0 - 0.6))
@@ -196,9 +368,14 @@ def arms_sheet(style, p):
                 sy = min(max(ay, y0 + rad), y1 - rad)
                 corners = [(x0 + rad, y0 + rad), (x1 - rad, y0 + rad), (x0 + rad, y1 - rad), (x1 - rad, y1 - rad)]
                 ex, ey = max(corners, key=lambda q: (q[0] - sx) ** 2 + (q[1] - sy) ** 2)
-                lit_line(cell, (sx, sy), (ex, ey), rad, rad * 0.85, body)
+                tube(cell, [(sx, sy), (ex, ey)], [rad, rad * 0.85], body)
+                mx, my = sx + (ex - sx) * 0.5, sy + (ey - sy) * 0.5                         # a dark band at the elbow
+                dx, dy = ex - sx, ey - sy
+                ln = math.hypot(dx, dy) or 1.0
+                nx, ny = -dy / ln, dx / ln
+                oline(cell, (mx + nx * rad, my + ny * rad), (mx - nx * rad, my - ny * rad), body[0], body)
                 lit_ellipse(cell, ex, ey, rad * 0.95, rad * 0.95, cuff)
-            _outline(cell)
+                _outline(cell)
             sheet.paste(cell, col * CW, r * CH)
     return sheet
 
@@ -220,11 +397,13 @@ def icon(piece, style, p, open_face=True):
     if piece == "body":
         t = draw_torso(style, p, 22, 22)
         c = Canvas(34, 26)
-        body, cuff = draw_sleeve(style, p)
-        lit_line(c, (6, 5), (3, 18), 3.6, 3.0, body); lit_ellipse(c, 3, 19, 3.2, 3.2, cuff)
-        lit_line(c, (28, 5), (31, 18), 3.6, 3.0, body); lit_ellipse(c, 31, 19, 3.2, 3.2, cuff)
+        bodyr, cuffr = draw_sleeve(style, p)
+        body, cuff = T(bodyr), T(cuffr)
+        tube(c, [(6, 5), (3, 18)], [3.6, 3.0], body); lit_ellipse(c, 3, 19, 3.2, 3.2, cuff)
+        tube(c, [(28, 5), (31, 18)], [3.6, 3.0], body); lit_ellipse(c, 31, 19, 3.2, 3.2, cuff)
+        _outline(c)
         c.paste(t, 6, 2)
-        return _outline(c)
+        return c
     cell = draw_legs_cell(style, p, [8, 2, 32, 28])
     c = Canvas(26, 28)
     for y in range(28):
