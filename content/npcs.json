@@ -2,7 +2,7 @@
  {
   "id": "Draugr",
   "name": "Draugr",
-  "sprite": "hoplite",
+  "sprite": "draugr",
   "ai": "fighter",
   "size": [
    36,
@@ -47,7 +47,7 @@
  {
   "id": "Troll",
   "name": "Troll",
-  "sprite": "cyclops",
+  "sprite": "troll",
   "ai": "fighter",
   "size": [
    40,
@@ -87,7 +87,7 @@
  {
   "id": "Jotunn",
   "name": "Jötunn",
-  "sprite": "guardian",
+  "sprite": "jotunn",
   "ai": "fighter",
   "size": [
    40,
@@ -127,7 +127,7 @@
  {
   "id": "OdinsRaven",
   "name": "Odin's Raven",
-  "sprite": "bird",
+  "sprite": "odins_raven",
   "ai": "bat",
   "size": [
    34,
@@ -162,7 +162,7 @@
   "id": "Fenrir",
   "name": "Fenrir, the Bound Wolf",
   "boss": true,
-  "sprite": "boss:cerberus",
+  "sprite": "boss:fenrir",
   "size": [
    110,
    80
@@ -302,7 +302,7 @@
  {
   "id": "Ratatoskr",
   "name": "Ratatoskr",
-  "sprite": "squirrel",
+  "sprite": "ratatoskr",
   "ai": "critter",
   "size": [
    26,

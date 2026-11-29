@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from tlib import art, cs, guild, norse, psprite as ps, pyramid, sprites2 as s2, structs  # noqa: E402
+from tlib import art, cs, guild, metrics as metrics_, norse, norse_reg, psprite as ps, pyramid, sprites2 as s2, structs  # noqa: E402
 
 KNOWN = {  # vanilla names the generator relies on and is confident exist; anything else is reported as unverified
     "ItemID": {"BottledWater", "StoneBlock", "Obsidian", "Leather", "Feather", "Cobweb", "Gel", "Lens", "GoldBar", "IronBar", "Silk", "Cactus", "SandBlock", "Sandstone", "Bone", "LifeCrystal", "HealingPotion", "GreaterHealingPotion", "LesserHealingPotion", "SoulofFlight", "SoulofNight", "SoulofLight",
@@ -241,7 +241,7 @@ def lint(m):
             if a.get("summon"):
                 npc_ref(a["summon"]["npc"], w)
     for t in m.tiles:
-        if t.get("pattern") not in ("brick", "golden", "hieroglyph", "lapis", "marble", "blackmarble", "meander", "bronze", "timber", "shingle", "moss", "weathered"):
+        if not str(t.get("pattern")).startswith("n:") and t.get("pattern") not in ("brick", "golden", "hieroglyph", "lapis", "marble", "blackmarble", "meander", "bronze", "timber", "shingle", "moss", "weathered"):
             errors.append(f"tile {t['id']}: unknown pattern {t.get('pattern')}")
     errors += lint_guild(m, items, npcs)
     # structures: every room reachable, chests placed, tiles and spawn areas exist
@@ -281,11 +281,24 @@ def lint(m):
 
 
 # ---------------------------------------------------------------- sprites
+def snake(name):
+    """MjolnirHammer -> mjolnir_hammer: the registry key a Norse sprite is found under when the content says n:auto."""
+    return re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()
+
+
 def item_sprite(it):
     """Items are drawn by tlib/sprites2 (lit primitives, one light, five-tone ramps)."""
     p = it.get("palette", "gold")
     a = it.get("accent", "gold")
     sp = it.get("sprite")
+    if sp == "n:auto":
+        sp = "n:" + snake(it["id"])
+    if isinstance(sp, str) and sp.startswith("n:") and sp[2:] not in norse_reg.ITEMS and it.get("sprite_v1"):
+        sp = it["sprite_v1"]                                 # not redrawn yet: the first-pass sprite
+    if isinstance(sp, str) and sp.startswith("n:"):
+        if sp[2:] not in norse_reg.ITEMS:
+            raise SpecError(f"item {it.get('id')}: unknown Norse sprite {sp}")
+        return norse_reg.ITEMS[sp[2:]](it)
     table = {
         "khopesh": lambda: s2.w_khopesh(p), "staff": lambda: s2.w_staff(it.get("palette", "wood"), it.get("accent", "sun")), "ankh": lambda: s2.a_ankh(p),
         "charm": lambda: s2.a_charm(p, a), "shard": lambda: s2.mat_shard(p), "cartouche": lambda: s2.s_cartouche(p, a), "bag": lambda: s2.s_bag(p, a),
@@ -304,6 +317,14 @@ def item_sprite(it):
 def tile_canvas(t):
     pat = t["pattern"]
     base = t.get("palette", "sand")
+    if pat == "n:auto":
+        pat = "n:" + snake(t["id"])
+    if pat.startswith("n:") and pat[2:] not in norse_reg.TILES and t.get("pattern_v1"):
+        pat = t["pattern_v1"]
+    if pat.startswith("n:"):
+        if pat[2:] not in norse_reg.TILES:
+            raise SpecError(f"tile {t.get('id')}: unknown Norse tile {pat}")
+        return norse_reg.TILES[pat[2:]]()
     table = {"brick": lambda: s2.tile_brick(base), "golden": s2.tile_golden, "hieroglyph": s2.tile_hieroglyph, "lapis": s2.tile_lapis,
              "timber": s2.tile_timber, "shingle": s2.tile_shingle, "moss": s2.tile_moss, "weathered": s2.tile_weathered,
              "marble": lambda: s2.tile_marble(False), "blackmarble": lambda: s2.tile_marble(True), "meander": s2.tile_meander, "bronze": s2.tile_bronze}
@@ -318,30 +339,52 @@ ENEMY_FRAMES = {"cobra": (s2.enemy_cobra, 3), "guardian": (s2.enemy_guardian, 3)
 BOSS_FNS = {"forgotten": s2.boss_forgotten, "anubis": s2.boss_anubis, "sun": s2.boss_sun, "minotaur": s2.boss_minotaur, "medusa": s2.boss_medusa, "zeus": s2.boss_zeus, "cerberus": s2.boss_cerberus, "hydra": s2.boss_hydra, "nidhogg": norse.boss_nidhogg, "surtr": norse.boss_surtr, "hel": norse.boss_hel}
 
 
+def nframes(n):
+    """Frames in an enemy's sheet."""
+    sp = n["sprite"]
+    if sp in norse_reg.ENEMIES:
+        return norse_reg.ENEMIES[sp][1]
+    if n.get("boss"):
+        return 4
+    return 4 if sp in ("scarab", "bird", "valkyrie") else (7 if n.get("ai") == "critter" else 3)
+
+
 def npc_sheet(n):
     sp = n["sprite"]
+    if sp in norse_reg.ENEMIES:
+        fn, k = norse_reg.ENEMIES[sp]
+        return ps.sheet([fn(i) for i in range(k)])
+    if sp.startswith("boss:") and sp.split(":")[1] in norse_reg.BOSSES:
+        return ps.sheet([norse_reg.BOSSES[sp.split(":")[1]](i, *n["size"]) for i in range(4)])
     if sp in ENEMY_FRAMES:
         fn, k = ENEMY_FRAMES[sp]
         return ps.sheet([fn(i) for i in range(k)])
     if sp.startswith("boss:"):
         kind = sp.split(":")[1]
-        if kind not in BOSS_FNS:
+        if kind not in BOSS_FNS and kind not in norse_reg.BOSSES:
             raise SpecError(f"npc {n['id']}: unknown boss sprite {sp}")
         return ps.sheet([BOSS_FNS[kind](i, *n["size"]) for i in range(4)])
     raise SpecError(f"npc {n['id']}: unknown sprite {sp}")
 
 
 def boss_frame(kind, i, w, h):
-    return BOSS_FNS[kind](i, w, h)
+    return (norse_reg.BOSSES.get(kind) or BOSS_FNS[kind])(i, w, h)
 
 
 def boss_head(kind):
-    return s2.boss_head(kind, lambda i: BOSS_FNS[kind](i))
+    fn = norse_reg.BOSSES.get(kind) or BOSS_FNS[kind]
+    return s2.boss_head(kind, lambda i: fn(i))
 
 
 def proj_sprite(p):
     pa = p.get("palette", "sun")
     sp = p.get("sprite")
+    if sp == "n:auto":
+        sp = "n:" + snake(p["id"])
+    if isinstance(sp, str) and sp.startswith("n:") and sp[2:] not in norse_reg.PROJ and p.get("sprite_v1"):
+        sp = p["sprite_v1"]
+    if isinstance(sp, str) and sp.startswith("n:"):
+        return norse_reg.PROJ[sp[2:]](p)
     if sp == "ray":
         return s2.proj_ray(pa)
     if sp == "bolt":
@@ -355,9 +398,23 @@ def buff_sprite(b):
     return s2.buff(b.get("palette", "gold"), b.get("glyph", "heart"))
 
 
+def autosize(m):
+    """A Norse sprite decides its own size: the item or enemy hitbox follows the drawn canvas."""
+    for it in m.all_items():
+        if str(it.get("sprite", "")).startswith("n:") and it["kind"] != "tile" and "n:" + snake(it["id"]) in ["n:" + k for k in norse_reg.ITEMS]:
+            c = item_sprite(it)
+            it["size"] = [c.w, c.h]
+    for n in m.npcs:
+        if n["sprite"] in norse_reg.ENEMIES:
+            fn, _ = norse_reg.ENEMIES[n["sprite"]]
+            c = fn(0)
+            n["size"] = [c.w, c.h]
+
+
 def gen(m):
     out = m.out
     ns = m.name
+    autosize(m)
     if out.exists():
         for sub in ("Items", "Tiles", "NPCs", "Projectiles", "Systems", "Localization", "Buffs"):
             shutil.rmtree(out / sub, ignore_errors=True)
@@ -460,7 +517,7 @@ def preview(m):
     cells = []
     for n in m.enemies():
         sh = npc_sheet(n)
-        nf = 4 if n["sprite"] in ("scarab", "bird", "valkyrie") else (7 if n.get("ai") == "critter" else 3)
+        nf = nframes(n)
         fh = sh.h // nf
         for i in range(nf):
             f = ps.Canvas(sh.w, fh)
@@ -481,7 +538,7 @@ def preview(m):
     first = []
     for n in m.enemies() + m.bosses():
         sh = npc_sheet(n)
-        nf = 4 if n["sprite"] in ("scarab", "bird", "valkyrie") or n.get("boss") else (7 if n.get("ai") == "critter" else 3)
+        nf = nframes(n)
         fh = sh.h // nf
         f = ps.Canvas(sh.w, fh)
         for y in range(fh):
@@ -513,6 +570,29 @@ def preview(m):
 
 
 # ---------------------------------------------------------------- the compile check
+def metrics(m):
+    autosize(m)
+    groups = {"items": [(i["id"], item_sprite(i)) for i in m.all_items() if i["kind"] != "tile"], "tiles": [(t["id"], tile_canvas(t)) for t in m.tiles],
+              "enemies": [(n["id"], ps.Canvas(1, 1)) for n in m.enemies()], "bosses": []}
+    en = []
+    for n in m.enemies():
+        sh = npc_sheet(n)
+        nf = nframes(n)
+        fh = sh.h // nf
+        f = ps.Canvas(sh.w, fh)
+        for y in range(fh):
+            for x in range(sh.w):
+                f.px[y * sh.w + x] = sh.px[y * sh.w + x]
+        en.append((n["id"], f))
+    groups["enemies"] = en
+    groups["bosses"] = [(n["id"], boss_frame(n["sprite"].split(":")[1], 0, *n["size"])) for n in m.bosses()]
+    text = metrics_.report(groups)
+    pv = m.root / "preview"
+    pv.mkdir(exist_ok=True)
+    (pv / "metrics.txt").write_text(text + "\n")
+    return text
+
+
 def scan_ids(out):
     names = {}
     for p in out.rglob("*.cs"):
@@ -599,6 +679,9 @@ def main(argv):
                 print("  -", e)
             print(f"{m.name}: content lint {'FAILED' if errors else 'ok'}")
             return 1 if errors else 0
+        if cmd == "metrics":
+            print(metrics(m))
+            return 0
         if cmd == "preview":
             print("wrote", preview(m))
             return 0

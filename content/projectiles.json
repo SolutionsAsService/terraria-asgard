@@ -3,7 +3,7 @@
   "id": "ThorBolt",
   "name": "Thor's Bolt",
   "hostile": false,
-  "sprite": "bolt",
+  "sprite": "n:auto",
   "palette": "duat",
   "dust": "Electric",
   "light": [
@@ -14,13 +14,14 @@
   "size": [
    14,
    14
-  ]
+  ],
+  "sprite_v1": "bolt"
  },
  {
   "id": "FenrirHowl",
   "name": "Fenrir's Howl",
   "hostile": true,
-  "sprite": "orb",
+  "sprite": "n:auto",
   "palette": "scarab",
   "dust": "Shadowflame",
   "light": [
@@ -31,13 +32,14 @@
   "size": [
    20,
    20
-  ]
+  ],
+  "sprite_v1": "orb"
  },
  {
   "id": "FrostShard",
   "name": "Frost Shard",
   "hostile": true,
-  "sprite": "rock",
+  "sprite": "n:auto",
   "palette": "duat",
   "dust": "Ice",
   "light": [
@@ -54,13 +56,14 @@
   "on_hit_buff": {
    "buff": "Chilled",
    "seconds": 4
-  }
+  },
+  "sprite_v1": "rock"
  },
  {
   "id": "NidhoggVenom",
   "name": "Wyrm Venom",
   "hostile": true,
-  "sprite": "orb",
+  "sprite": "n:auto",
   "palette": "turquoise",
   "dust": "GreenTorch",
   "light": [
@@ -75,13 +78,14 @@
   "on_hit_buff": {
    "buff": "Venom",
    "seconds": 4
-  }
+  },
+  "sprite_v1": "orb"
  },
  {
   "id": "SurtrFlame",
   "name": "Muspel Flame",
   "hostile": true,
-  "sprite": "orb",
+  "sprite": "n:auto",
   "palette": "flame",
   "dust": "Torch",
   "light": [
@@ -96,13 +100,14 @@
   "on_hit_buff": {
    "buff": "OnFire",
    "seconds": 5
-  }
+  },
+  "sprite_v1": "orb"
  },
  {
   "id": "HelWisp",
   "name": "Wisp of Niflheim",
   "hostile": true,
-  "sprite": "orb",
+  "sprite": "n:auto",
   "palette": "duat",
   "dust": "Ice",
   "light": [
@@ -117,13 +122,14 @@
   "on_hit_buff": {
    "buff": "Chilled",
    "seconds": 3
-  }
+  },
+  "sprite_v1": "orb"
  },
  {
   "id": "FenrirRock",
   "name": "Thrown Stone",
   "hostile": true,
-  "sprite": "rock",
+  "sprite": "n:auto",
   "palette": "basalt",
   "dust": "Stone",
   "light": [
@@ -136,6 +142,7 @@
   "size": [
    18,
    18
-  ]
+  ],
+  "sprite_v1": "rock"
  }
 ]

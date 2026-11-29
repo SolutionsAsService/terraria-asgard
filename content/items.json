@@ -4,7 +4,7 @@
   "name": "Mjölnir",
   "tooltip": "Thor's hammer. Strikes hard; slays frost giants and the dead.",
   "kind": "sword",
-  "sprite": "labrys",
+  "sprite": "n:auto",
   "palette": "basalt",
   "accent": "wood",
   "damage": 62,
@@ -36,14 +36,15 @@
     ]
    ],
    "station": "vanilla:MythrilAnvil"
-  }
+  },
+  "sprite_v1": "labrys"
  },
  {
   "id": "Gungnir",
   "name": "Gungnir",
   "tooltip": "Odin's spear. It never misses its mark.",
   "kind": "sword",
-  "sprite": "trident",
+  "sprite": "n:auto",
   "palette": "gold",
   "damage": 54,
   "use_time": 22,
@@ -74,14 +75,15 @@
     ]
    ],
    "station": "vanilla:MythrilAnvil"
-  }
+  },
+  "sprite_v1": "trident"
  },
  {
   "id": "Gjallarhorn",
   "name": "Gjallarhorn",
   "tooltip": "Heimdall's horn. Quickens your step and steadies your strikes.",
   "kind": "accessory",
-  "sprite": "horn",
+  "sprite": "n:auto",
   "palette": "gold",
   "effects": {
    "speed": 0.2,
@@ -110,14 +112,15 @@
     ]
    ],
    "station": "vanilla:Anvils"
-  }
+  },
+  "sprite_v1": "horn"
  },
  {
   "id": "FreyrsBow",
   "name": "Skadi's Hunting Bow",
   "tooltip": "A winter huntress's bow. Fast and light.",
   "kind": "bow",
-  "sprite": "bow",
+  "sprite": "n:auto",
   "palette": "wood",
   "damage": 34,
   "use_time": 17,
@@ -140,14 +143,15 @@
     ]
    ],
    "station": "vanilla:Anvils"
-  }
+  },
+  "sprite_v1": "bow"
  },
  {
   "id": "DraugrBlade",
   "name": "Draugr Blade",
   "tooltip": "A barrow-blade, nicked and rusted but still sharp.",
   "kind": "sword",
-  "sprite": "xiphos",
+  "sprite": "n:auto",
   "palette": "basalt",
   "damage": 24,
   "use_time": 25,
@@ -170,14 +174,15 @@
     ]
    ],
    "station": "vanilla:Anvils"
-  }
+  },
+  "sprite_v1": "xiphos"
  },
  {
   "id": "StaffOfStorms",
   "name": "Staff of Storms",
   "tooltip": "Thor's lightning at your call.",
   "kind": "staff",
-  "sprite": "staff",
+  "sprite": "n:auto",
   "palette": "wood",
   "accent": "duat",
   "damage": 40,
@@ -208,14 +213,15 @@
     ]
    ],
    "station": "vanilla:MythrilAnvil"
-  }
+  },
+  "sprite_v1": "staff"
  },
  {
   "id": "RavenCharm",
   "name": "Odin's Raven Charm",
   "tooltip": "Huginn and Muninn tell you where to strike.",
   "kind": "accessory",
-  "sprite": "charm",
+  "sprite": "n:auto",
   "palette": "basalt",
   "accent": "gold",
   "effects": {
@@ -240,14 +246,15 @@
     ]
    ],
    "station": "vanilla:Anvils"
-  }
+  },
+  "sprite_v1": "charm"
  },
  {
   "id": "BifrostBoots",
   "name": "Bifrost Sandals",
   "tooltip": "Walk the rainbow bridge.",
   "kind": "accessory",
-  "sprite": "sandals",
+  "sprite": "n:auto",
   "palette": "duat",
   "accent": "gold",
   "effects": {
@@ -273,14 +280,15 @@
     ]
    ],
    "station": "vanilla:Anvils"
-  }
+  },
+  "sprite_v1": "sandals"
  },
  {
   "id": "TyrsShield",
   "name": "Tyr's Oathshield",
   "tooltip": "He gave his hand for an oath. You take no knockback.",
   "kind": "accessory",
-  "sprite": "shield",
+  "sprite": "n:auto",
   "palette": "bone",
   "accent": "blood",
   "effects": {
@@ -305,14 +313,15 @@
     ]
    ],
    "station": "vanilla:Anvils"
-  }
+  },
+  "sprite_v1": "shield"
  },
  {
   "id": "HeimdallsEye",
   "name": "Heimdall's Eye",
   "tooltip": "He hears the grass grow. Critical strikes and a longer stride.",
   "kind": "accessory",
-  "sprite": "eye",
+  "sprite": "n:auto",
   "palette": "gold",
   "accent": "duat",
   "effects": {
@@ -337,14 +346,15 @@
     ]
    ],
    "station": "vanilla:Anvils"
-  }
+  },
+  "sprite_v1": "eye"
  },
  {
   "id": "FreyrsTotem",
   "name": "Freyr's Totem",
   "tooltip": "A golden harvest-idol. More life, regenerating.",
   "kind": "accessory",
-  "sprite": "idol",
+  "sprite": "n:auto",
   "palette": "gold",
   "effects": {
    "life": 40,
@@ -368,14 +378,15 @@
     ]
    ],
    "station": "vanilla:Anvils"
-  }
+  },
+  "sprite_v1": "idol"
  },
  {
   "id": "OdinsMantle",
   "name": "Odin's Mantle",
   "tooltip": "A wanderer's cloak. More damage, more mana.",
   "kind": "accessory",
-  "sprite": "cloak",
+  "sprite": "n:auto",
   "palette": "lapis",
   "effects": {
    "damage": 0.08,
@@ -403,14 +414,15 @@
     ]
    ],
    "station": "vanilla:Anvils"
-  }
+  },
+  "sprite_v1": "cloak"
  },
  {
   "id": "FenrirsFetter",
   "name": "Gleipnir Fragment",
   "tooltip": "A sliver of the unbreakable ribbon. Grants minions and resolve.",
   "kind": "accessory",
-  "sprite": "relic",
+  "sprite": "n:auto",
   "palette": "bone",
   "accent": "blood",
   "effects": {
@@ -423,7 +435,8 @@
    30
   ],
   "rarity": "Yellow",
-  "value": 120000
+  "value": 120000,
+  "sprite_v1": "relic"
  },
  {
   "id": "ThorsValorPotion",
@@ -432,7 +445,7 @@
   "kind": "potion",
   "buff": "ThorsValor",
   "seconds": 600,
-  "sprite": "potion",
+  "sprite": "n:auto",
   "palette": "sun",
   "rarity": "Green",
   "value": 2000,
@@ -448,7 +461,8 @@
     ]
    ],
    "station": "vanilla:Bottles"
-  }
+  },
+  "sprite_v1": "potion"
  },
  {
   "id": "AegisPotion",
@@ -457,7 +471,7 @@
   "kind": "potion",
   "buff": "AegisOfFrigg",
   "seconds": 600,
-  "sprite": "potion",
+  "sprite": "n:auto",
   "palette": "linen",
   "rarity": "Green",
   "value": 2000,
@@ -473,7 +487,8 @@
     ]
    ],
    "station": "vanilla:Bottles"
-  }
+  },
+  "sprite_v1": "potion"
  },
  {
   "id": "BifrostPotion",
@@ -482,7 +497,7 @@
   "kind": "potion",
   "buff": "BifrostSpark",
   "seconds": 480,
-  "sprite": "potion",
+  "sprite": "n:auto",
   "palette": "duat",
   "rarity": "Green",
   "value": 2000,
@@ -498,7 +513,8 @@
     ]
    ],
    "station": "vanilla:Bottles"
-  }
+  },
+  "sprite_v1": "potion"
  },
  {
   "id": "AllFathersEyePotion",
@@ -507,7 +523,7 @@
   "kind": "potion",
   "buff": "AllFathersEye",
   "seconds": 600,
-  "sprite": "potion",
+  "sprite": "n:auto",
   "palette": "lapis",
   "rarity": "Green",
   "value": 2000,
@@ -523,7 +539,8 @@
     ]
    ],
    "station": "vanilla:Bottles"
-  }
+  },
+  "sprite_v1": "potion"
  },
  {
   "id": "HallMeadPotion",
@@ -532,7 +549,7 @@
   "kind": "potion",
   "buff": "HallMead",
   "seconds": 300,
-  "sprite": "potion",
+  "sprite": "n:auto",
   "palette": "gold",
   "rarity": "Green",
   "value": 2000,
@@ -548,7 +565,8 @@
     ]
    ],
    "station": "vanilla:Bottles"
-  }
+  },
+  "sprite_v1": "potion"
  },
  {
   "id": "TricksterPotion",
@@ -557,7 +575,7 @@
   "kind": "potion",
   "buff": "TricksterDraught",
   "seconds": 480,
-  "sprite": "potion",
+  "sprite": "n:auto",
   "palette": "scarab",
   "rarity": "Green",
   "value": 2000,
@@ -573,7 +591,8 @@
     ]
    ],
    "station": "vanilla:Bottles"
-  }
+  },
+  "sprite_v1": "potion"
  },
  {
   "id": "BlessingPotion",
@@ -582,7 +601,7 @@
   "kind": "potion",
   "buff": "YggdrasilBlessing",
   "seconds": 600,
-  "sprite": "potion",
+  "sprite": "n:auto",
   "palette": "turquoise",
   "rarity": "Green",
   "value": 2000,
@@ -598,7 +617,8 @@
     ]
    ],
    "station": "vanilla:Bottles"
-  }
+  },
+  "sprite_v1": "potion"
  },
  {
   "id": "MimirsPotion",
@@ -607,7 +627,7 @@
   "kind": "potion",
   "buff": "MimirsKnowledge",
   "seconds": 600,
-  "sprite": "potion",
+  "sprite": "n:auto",
   "palette": "duat",
   "rarity": "Green",
   "value": 2000,
@@ -627,7 +647,8 @@
     ]
    ],
    "station": "vanilla:Bottles"
-  }
+  },
+  "sprite_v1": "potion"
  },
  {
   "id": "TyrsPotion",
@@ -636,7 +657,7 @@
   "kind": "potion",
   "buff": "TyrsCourage",
   "seconds": 600,
-  "sprite": "potion",
+  "sprite": "n:auto",
   "palette": "blood",
   "rarity": "Green",
   "value": 2000,
@@ -656,7 +677,8 @@
     ]
    ],
    "station": "vanilla:Bottles"
-  }
+  },
+  "sprite_v1": "potion"
  },
  {
   "id": "FreyrsPotion",
@@ -665,7 +687,7 @@
   "kind": "potion",
   "buff": "FreyrsBlessing",
   "seconds": 600,
-  "sprite": "potion",
+  "sprite": "n:auto",
   "palette": "sun",
   "rarity": "Green",
   "value": 2000,
@@ -685,217 +707,233 @@
     ]
    ],
    "station": "vanilla:Bottles"
-  }
+  },
+  "sprite_v1": "potion"
  },
  {
   "id": "ThunderIron",
   "name": "Thunder Iron",
   "tooltip": "Iron struck by lightning. Thor's metal.",
   "kind": "material",
-  "sprite": "bar",
+  "sprite": "n:auto",
   "palette": "basalt",
   "rarity": "Green",
   "value": 3000,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "bar"
  },
  {
   "id": "SpindleThread",
   "name": "Spindle Thread",
   "tooltip": "Frigg's weaving.",
   "kind": "material",
-  "sprite": "scroll",
+  "sprite": "n:auto",
   "palette": "linen",
   "rarity": "Green",
   "value": 1500,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "scroll"
  },
  {
   "id": "RainbowShard",
   "name": "Rainbow Shard",
   "tooltip": "A splinter of the Bifrost.",
   "kind": "material",
-  "sprite": "shard",
+  "sprite": "n:auto",
   "palette": "duat",
   "rarity": "Green",
   "value": 2500,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "shard"
  },
  {
   "id": "MimirGlass",
   "name": "Mimir Glass",
   "tooltip": "From the well of wisdom.",
   "kind": "material",
-  "sprite": "lens",
+  "sprite": "n:auto",
   "palette": "duat",
   "rarity": "Green",
   "value": 2500,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "lens"
  },
  {
   "id": "ValhallaHoney",
   "name": "Valhalla Honey",
   "tooltip": "The honey of the hall.",
   "kind": "material",
-  "sprite": "flower",
+  "sprite": "n:auto",
   "palette": "gold",
   "rarity": "Green",
   "value": 1500,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "flower"
  },
  {
   "id": "SerpentScale",
   "name": "Serpent Scale",
   "tooltip": "Loki's trickery, in a scale.",
   "kind": "material",
-  "sprite": "scale",
+  "sprite": "n:auto",
   "palette": "scarab",
   "rarity": "Green",
   "value": 1500,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "scale"
  },
  {
   "id": "RuneStone",
   "name": "Rune Stone",
   "tooltip": "Cut with the old letters.",
   "kind": "material",
-  "sprite": "tablet",
+  "sprite": "n:auto",
   "palette": "basalt",
   "rarity": "Blue",
   "value": 1000,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "tablet"
  },
  {
   "id": "YggdrasilSap",
   "name": "Yggdrasil Sap",
   "tooltip": "Sweet and faintly golden.",
   "kind": "material",
-  "sprite": "flower",
+  "sprite": "n:auto",
   "palette": "turquoise",
   "rarity": "Green",
   "value": 1500,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "flower"
  },
  {
   "id": "SacredRoot",
   "name": "Sacred Root",
   "tooltip": "A root of the world tree.",
   "kind": "material",
-  "sprite": "shard",
+  "sprite": "n:auto",
   "palette": "wood",
   "rarity": "Green",
   "value": 1500,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "shard"
  },
  {
   "id": "Heartwood",
   "name": "Heartwood",
   "tooltip": "Wood from deep in the world tree.",
   "kind": "material",
-  "sprite": "bar",
+  "sprite": "n:auto",
   "palette": "wood",
   "rarity": "Green",
   "value": 800,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "bar"
  },
  {
   "id": "AncientBark",
   "name": "Ancient Bark",
   "tooltip": "Bark older than the gods.",
   "kind": "material",
-  "sprite": "bar",
+  "sprite": "n:auto",
   "palette": "sand",
   "rarity": "Green",
   "value": 500,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "bar"
  },
  {
   "id": "WorldTreeLeaf",
   "name": "World Tree Leaf",
   "tooltip": "A golden leaf of Yggdrasil.",
   "kind": "material",
-  "sprite": "flower",
+  "sprite": "n:auto",
   "palette": "gold",
   "rarity": "Green",
   "value": 1500,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "flower"
  },
  {
   "id": "YggdrasilFruit",
   "name": "Yggdrasil Fruit",
   "tooltip": "A fruit of the world tree.",
   "kind": "material",
-  "sprite": "flower",
+  "sprite": "n:auto",
   "palette": "flame",
   "rarity": "Green",
   "value": 2000,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "flower"
  },
  {
   "id": "TrollHide",
   "name": "Troll Hide",
   "tooltip": "Tough as stone.",
   "kind": "material",
-  "sprite": "scale",
+  "sprite": "n:auto",
   "palette": "basalt",
   "rarity": "Green",
   "value": 1200,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "scale"
  },
  {
   "id": "FrostGiantTear",
   "name": "Frost Giant Tear",
   "tooltip": "Cold forever.",
   "kind": "material",
-  "sprite": "shard",
+  "sprite": "n:auto",
   "palette": "duat",
   "rarity": "Blue",
   "value": 2000,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "shard"
  },
  {
   "id": "FenrirsChain",
@@ -903,7 +941,7 @@
   "tooltip": "Summons Fenrir, the Bound Wolf. Use anywhere.",
   "kind": "summon",
   "boss": "Fenrir",
-  "sprite": "relic",
+  "sprite": "n:auto",
   "palette": "basalt",
   "accent": "bone",
   "rarity": "Blue",
@@ -928,7 +966,8 @@
     ]
    ],
    "station": "vanilla:Anvils"
-  }
+  },
+  "sprite_v1": "relic"
  },
  {
   "id": "FenrirBag",
@@ -936,7 +975,7 @@
   "tooltip": "Right-click to open",
   "kind": "bag",
   "boss": "Fenrir",
-  "sprite": "bag",
+  "sprite": "n:auto",
   "palette": "basalt",
   "accent": "gold",
   "rarity": "Expert",
@@ -960,14 +999,15 @@
     "min": 8,
     "max": 15
    }
-  ]
+  ],
+  "sprite_v1": "bag"
  },
  {
   "id": "Laevateinn",
   "name": "Laevateinn",
   "tooltip": "Surtr's flaming sword, tempered in Muspelheim.",
   "kind": "sword",
-  "sprite": "khopesh",
+  "sprite": "n:auto",
   "palette": "flame",
   "damage": 78,
   "use_time": 26,
@@ -994,14 +1034,15 @@
     ]
    ],
    "station": "vanilla:MythrilAnvil"
-  }
+  },
+  "sprite_v1": "khopesh"
  },
  {
   "id": "NidhoggFang",
   "name": "Nidhögg's Fang",
   "tooltip": "It gnaws the root. It gnaws what it strikes.",
   "kind": "sword",
-  "sprite": "xiphos",
+  "sprite": "n:auto",
   "palette": "scarab",
   "damage": 70,
   "use_time": 20,
@@ -1024,14 +1065,15 @@
     ]
    ],
    "station": "vanilla:MythrilAnvil"
-  }
+  },
+  "sprite_v1": "xiphos"
  },
  {
   "id": "ValkyrieSpear",
   "name": "Valkyrie's Spear",
   "tooltip": "Chooses the slain. Strikes fast.",
   "kind": "sword",
-  "sprite": "trident",
+  "sprite": "n:auto",
   "palette": "bone",
   "damage": 46,
   "use_time": 17,
@@ -1058,14 +1100,15 @@
     ]
    ],
    "station": "vanilla:Anvils"
-  }
+  },
+  "sprite_v1": "trident"
  },
  {
   "id": "HelsGrasp",
   "name": "Hel's Grasp",
   "tooltip": "A pale lantern that bites. Fires wisps of the dead.",
   "kind": "staff",
-  "sprite": "staff",
+  "sprite": "n:auto",
   "palette": "bone",
   "accent": "duat",
   "damage": 66,
@@ -1096,14 +1139,15 @@
     ]
    ],
    "station": "vanilla:MythrilAnvil"
-  }
+  },
+  "sprite_v1": "staff"
  },
  {
   "id": "SleipnirsShoe",
   "name": "Sleipnir's Horseshoe",
   "tooltip": "Eight legs. Run faster and jump higher.",
   "kind": "accessory",
-  "sprite": "sandals",
+  "sprite": "n:auto",
   "palette": "bone",
   "accent": "gold",
   "effects": {
@@ -1134,14 +1178,15 @@
     ]
    ],
    "station": "vanilla:Anvils"
-  }
+  },
+  "sprite_v1": "sandals"
  },
  {
   "id": "AcornOfRatatoskr",
   "name": "Ratatoskr's Acorn",
   "tooltip": "The messenger sees all rumour. Increases critical chance and life.",
   "kind": "accessory",
-  "sprite": "flower",
+  "sprite": "n:auto",
   "palette": "wood",
   "effects": {
    "crit": 6,
@@ -1165,14 +1210,15 @@
     ]
    ],
    "station": "vanilla:Anvils"
-  }
+  },
+  "sprite_v1": "flower"
  },
  {
   "id": "MuspelheimCore",
   "name": "Muspelheim Core",
   "tooltip": "A coal that was a world. Fire damage and defense.",
   "kind": "accessory",
-  "sprite": "disc",
+  "sprite": "n:auto",
   "palette": "flame",
   "effects": {
    "damage": 0.12,
@@ -1184,14 +1230,15 @@
    28
   ],
   "rarity": "Red",
-  "value": 150000
+  "value": 150000,
+  "sprite_v1": "disc"
  },
  {
   "id": "HelsGaze",
   "name": "Hel's Gaze",
   "tooltip": "Half the living, half the dead. Minions and mana.",
   "kind": "accessory",
-  "sprite": "eye",
+  "sprite": "n:auto",
   "palette": "bone",
   "accent": "blood",
   "effects": {
@@ -1204,14 +1251,15 @@
    30
   ],
   "rarity": "Red",
-  "value": 150000
+  "value": 150000,
+  "sprite_v1": "eye"
  },
  {
   "id": "NidhoggHeart",
   "name": "Heart of the Wyrm",
   "tooltip": "Gnawing hunger. Regeneration and crit.",
   "kind": "accessory",
-  "sprite": "relic",
+  "sprite": "n:auto",
   "palette": "scarab",
   "accent": "blood",
   "effects": {
@@ -1224,105 +1272,113 @@
    30
   ],
   "rarity": "Red",
-  "value": 150000
+  "value": 150000,
+  "sprite_v1": "relic"
  },
  {
   "id": "EmberOfMuspelheim",
   "name": "Ember of Muspelheim",
   "tooltip": "Still burning.",
   "kind": "material",
-  "sprite": "shard",
+  "sprite": "n:auto",
   "palette": "flame",
   "rarity": "Lime",
   "value": 8000,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "shard"
  },
  {
   "id": "WyrmScale",
   "name": "Wyrm Scale",
   "tooltip": "From beneath the roots.",
   "kind": "material",
-  "sprite": "scale",
+  "sprite": "n:auto",
   "palette": "scarab",
   "rarity": "Lime",
   "value": 8000,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "scale"
  },
  {
   "id": "HelsCrownShard",
   "name": "Shard of Hel's Crown",
   "tooltip": "Cold bone.",
   "kind": "material",
-  "sprite": "shard",
+  "sprite": "n:auto",
   "palette": "bone",
   "rarity": "Lime",
   "value": 8000,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "shard"
  },
  {
   "id": "ValkyrieFeather",
   "name": "Valkyrie Feather",
   "tooltip": "White and light as snow.",
   "kind": "material",
-  "sprite": "scroll",
+  "sprite": "n:auto",
   "palette": "linen",
   "rarity": "Green",
   "value": 2500,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "scroll"
  },
  {
   "id": "WargPelt",
   "name": "Warg Pelt",
   "tooltip": "Coarse and black.",
   "kind": "material",
-  "sprite": "scale",
+  "sprite": "n:auto",
   "palette": "basalt",
   "rarity": "Green",
   "value": 1500,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "scale"
  },
  {
   "id": "SleipnirHair",
   "name": "Sleipnir's Mane",
   "tooltip": "Grey as the sea.",
   "kind": "material",
-  "sprite": "scroll",
+  "sprite": "n:auto",
   "palette": "bone",
   "rarity": "Green",
   "value": 3000,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "scroll"
  },
  {
   "id": "RatatoskrAcorn",
   "name": "Rat's Acorn",
   "tooltip": "Carried between the eagle and the wyrm.",
   "kind": "material",
-  "sprite": "flower",
+  "sprite": "n:auto",
   "palette": "wood",
   "rarity": "Green",
   "value": 1500,
   "size": [
    24,
    24
-  ]
+  ],
+  "sprite_v1": "flower"
  },
  {
   "id": "NidhoggSummon",
@@ -1330,7 +1386,7 @@
   "tooltip": "Summons Nidhögg. Use near Yggdrasil's roots.",
   "kind": "summon",
   "boss": "Nidhogg",
-  "sprite": "relic",
+  "sprite": "n:auto",
   "palette": "scarab",
   "accent": "bone",
   "rarity": "Lime",
@@ -1355,7 +1411,8 @@
     ]
    ],
    "station": "vanilla:Anvils"
-  }
+  },
+  "sprite_v1": "relic"
  },
  {
   "id": "SurtrSummon",
@@ -1363,7 +1420,7 @@
   "tooltip": "Summons Surtr, lord of fire.",
   "kind": "summon",
   "boss": "Surtr",
-  "sprite": "relic",
+  "sprite": "n:auto",
   "palette": "flame",
   "accent": "gold",
   "rarity": "Lime",
@@ -1388,7 +1445,8 @@
     ]
    ],
    "station": "vanilla:Anvils"
-  }
+  },
+  "sprite_v1": "relic"
  },
  {
   "id": "HelSummon",
@@ -1396,7 +1454,7 @@
   "tooltip": "Summons Hel, queen of Niflheim.",
   "kind": "summon",
   "boss": "Hel",
-  "sprite": "relic",
+  "sprite": "n:auto",
   "palette": "bone",
   "accent": "duat",
   "rarity": "Lime",
@@ -1421,7 +1479,8 @@
     ]
    ],
    "station": "vanilla:Anvils"
-  }
+  },
+  "sprite_v1": "relic"
  },
  {
   "id": "NidhoggBag",
@@ -1429,7 +1488,7 @@
   "tooltip": "Right-click to open",
   "kind": "bag",
   "boss": "Nidhogg",
-  "sprite": "bag",
+  "sprite": "n:auto",
   "palette": "scarab",
   "accent": "gold",
   "rarity": "Expert",
@@ -1453,7 +1512,8 @@
     "min": 10,
     "max": 20
    }
-  ]
+  ],
+  "sprite_v1": "bag"
  },
  {
   "id": "SurtrBag",
@@ -1461,7 +1521,7 @@
   "tooltip": "Right-click to open",
   "kind": "bag",
   "boss": "Surtr",
-  "sprite": "bag",
+  "sprite": "n:auto",
   "palette": "flame",
   "accent": "gold",
   "rarity": "Expert",
@@ -1485,7 +1545,8 @@
     "min": 12,
     "max": 25
    }
-  ]
+  ],
+  "sprite_v1": "bag"
  },
  {
   "id": "HelBag",
@@ -1493,7 +1554,7 @@
   "tooltip": "Right-click to open",
   "kind": "bag",
   "boss": "Hel",
-  "sprite": "bag",
+  "sprite": "n:auto",
   "palette": "bone",
   "accent": "gold",
   "rarity": "Expert",
@@ -1517,6 +1578,7 @@
     "min": 15,
     "max": 30
    }
-  ]
+  ],
+  "sprite_v1": "bag"
  }
 ]
