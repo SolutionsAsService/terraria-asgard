@@ -17,7 +17,7 @@ namespace Asgard.Items
         public override void SetDefaults()
         {
             Item.width = 24;
-            Item.height = 24;
+            Item.height = 28;
             Item.rare = ItemRarityID.Green;
             Item.value = 1500;
             Item.maxStack = Item.CommonMaxStack;

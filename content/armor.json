@@ -1,0 +1,499 @@
+[
+ {
+  "id": "DraugrArmor",
+  "name": "Draugr Armor",
+  "rarity": "Green",
+  "colors": {
+   "main": "#6a5e58",
+   "trim": "#8a6a3a",
+   "accent": "#3a6aa8",
+   "cloth": "#4a4a58",
+   "metal": "#7a7e88"
+  },
+  "set_bonus": "+6% damage and +4 life regeneration while undead blood is on your hands",
+  "set_effects": {
+   "damage": 0.06,
+   "regen": 2
+  },
+  "pieces": {
+   "head": {
+    "id": "DraugrHelm",
+    "name": "Draugr Helm",
+    "style": "spangen",
+    "defense": 5,
+    "value": 12000,
+    "effects": {
+     "crit": 3
+    },
+    "tooltip": "+3% critical chance",
+    "recipe": {
+     "ingredients": [
+      [
+       "mod:RuneStone",
+       8
+      ],
+      [
+       "vanilla:IronBar",
+       10
+      ],
+      [
+       "vanilla:Bone",
+       8
+      ]
+     ],
+     "station": "vanilla:Anvils"
+    }
+   },
+   "body": {
+    "id": "DraugrMail",
+    "name": "Draugr Mail",
+    "style": "mail",
+    "defense": 6,
+    "value": 16000,
+    "effects": {
+     "life": 20
+    },
+    "tooltip": "+20 maximum life",
+    "recipe": {
+     "ingredients": [
+      [
+       "mod:RuneStone",
+       10
+      ],
+      [
+       "vanilla:IronBar",
+       16
+      ],
+      [
+       "vanilla:Bone",
+       12
+      ]
+     ],
+     "station": "vanilla:Anvils"
+    }
+   },
+   "legs": {
+    "id": "DraugrGreaves",
+    "name": "Draugr Greaves",
+    "style": "greaves",
+    "defense": 4,
+    "value": 10000,
+    "effects": {
+     "speed": 0.05
+    },
+    "tooltip": "+5% movement speed",
+    "recipe": {
+     "ingredients": [
+      [
+       "mod:RuneStone",
+       6
+      ],
+      [
+       "vanilla:IronBar",
+       12
+      ],
+      [
+       "vanilla:Bone",
+       8
+      ]
+     ],
+     "station": "vanilla:Anvils"
+    }
+   }
+  }
+ },
+ {
+  "id": "WargArmor",
+  "name": "Warg Hunter's Armor",
+  "rarity": "Green",
+  "colors": {
+   "main": "#3c3c48",
+   "trim": "#c8b890",
+   "accent": "#a03030",
+   "cloth": "#6a5238",
+   "metal": "#7a7a88"
+  },
+  "set_bonus": "+12% critical chance and you take no knockback from beasts",
+  "set_effects": {
+   "crit": 12,
+   "no_knockback": true
+  },
+  "pieces": {
+   "head": {
+    "id": "WargHood",
+    "name": "Warg Pelt Cap",
+    "style": "wolf",
+    "defense": 4,
+    "value": 12000,
+    "effects": {
+     "crit": 4
+    },
+    "tooltip": "+4% critical chance",
+    "recipe": {
+     "ingredients": [
+      [
+       "mod:WargPelt",
+       8
+      ],
+      [
+       "mod:Heartwood",
+       4
+      ]
+     ],
+     "station": "vanilla:Anvils"
+    }
+   },
+   "body": {
+    "id": "WargJerkin",
+    "name": "Warg Pelt Mantle",
+    "style": "fur",
+    "defense": 5,
+    "value": 15000,
+    "effects": {
+     "speed": 0.06
+    },
+    "tooltip": "+6% movement speed",
+    "recipe": {
+     "ingredients": [
+      [
+       "mod:WargPelt",
+       12
+      ],
+      [
+       "vanilla:Leather",
+       6
+      ]
+     ],
+     "station": "vanilla:Anvils"
+    }
+   },
+   "legs": {
+    "id": "WargWraps",
+    "name": "Warg Leg Wraps",
+    "style": "wraps",
+    "defense": 3,
+    "value": 9000,
+    "effects": {
+     "jump": 1.0
+    },
+    "tooltip": "Increased jump height",
+    "recipe": {
+     "ingredients": [
+      [
+       "mod:WargPelt",
+       8
+      ],
+      [
+       "vanilla:Leather",
+       4
+      ]
+     ],
+     "station": "vanilla:Anvils"
+    }
+   }
+  }
+ },
+ {
+  "id": "EinherjarArmor",
+  "name": "Einherjar Armor",
+  "rarity": "Pink",
+  "colors": {
+   "main": "#c8a038",
+   "trim": "#fff0a0",
+   "accent": "#b02828",
+   "cloth": "#2a3a78",
+   "metal": "#a8aeb8"
+  },
+  "set_bonus": "+14% damage, +40 life: the chosen of Valhalla fight on",
+  "set_effects": {
+   "damage": 0.14,
+   "life": 40
+  },
+  "pieces": {
+   "head": {
+    "id": "EinherjarHelm",
+    "name": "Einherjar Helm",
+    "style": "horned",
+    "defense": 14,
+    "value": 60000,
+    "effects": {
+     "damage": 0.05
+    },
+    "tooltip": "+5% damage",
+    "recipe": {
+     "ingredients": [
+      [
+       "mod:ThunderIron",
+       10
+      ],
+      [
+       "mod:RuneStone",
+       8
+      ],
+      [
+       "vanilla:HallowedBar",
+       8
+      ]
+     ],
+     "station": "vanilla:MythrilAnvil"
+    }
+   },
+   "body": {
+    "id": "EinherjarPlate",
+    "name": "Einherjar Breastplate",
+    "style": "plate",
+    "defense": 18,
+    "value": 80000,
+    "effects": {
+     "life": 30
+    },
+    "tooltip": "+30 maximum life",
+    "recipe": {
+     "ingredients": [
+      [
+       "mod:ThunderIron",
+       14
+      ],
+      [
+       "mod:RuneStone",
+       10
+      ],
+      [
+       "vanilla:HallowedBar",
+       12
+      ]
+     ],
+     "station": "vanilla:MythrilAnvil"
+    }
+   },
+   "legs": {
+    "id": "EinherjarGreaves",
+    "name": "Einherjar Greaves",
+    "style": "greaves",
+    "defense": 12,
+    "value": 50000,
+    "effects": {
+     "speed": 0.08
+    },
+    "tooltip": "+8% movement speed",
+    "recipe": {
+     "ingredients": [
+      [
+       "mod:ThunderIron",
+       8
+      ],
+      [
+       "mod:RuneStone",
+       6
+      ],
+      [
+       "vanilla:HallowedBar",
+       6
+      ]
+     ],
+     "station": "vanilla:MythrilAnvil"
+    }
+   }
+  }
+ },
+ {
+  "id": "ValkyrieArmor",
+  "name": "Valkyrie Armor",
+  "rarity": "Lime",
+  "colors": {
+   "main": "#e8e4d8",
+   "trim": "#e8c850",
+   "accent": "#4a88d8",
+   "cloth": "#3a60b8",
+   "metal": "#f4f2ea"
+  },
+  "set_bonus": "+1 minion, +60 mana: the Valkyries answer",
+  "set_effects": {
+   "minions": 1,
+   "mana": 60
+  },
+  "pieces": {
+   "head": {
+    "id": "ValkyrieHelm",
+    "name": "Valkyrie Winged Helm",
+    "style": "winged",
+    "defense": 10,
+    "value": 70000,
+    "effects": {
+     "mana": 40,
+     "no_fall": true
+    },
+    "tooltip": "+40 maximum mana, no fall damage",
+    "recipe": {
+     "ingredients": [
+      [
+       "mod:ValkyrieFeather",
+       10
+      ],
+      [
+       "vanilla:SilverBar",
+       10
+      ],
+      [
+       "mod:RuneStone",
+       6
+      ]
+     ],
+     "station": "vanilla:Anvils"
+    }
+   },
+   "body": {
+    "id": "ValkyrieCuirass",
+    "name": "Valkyrie Cuirass",
+    "style": "plate",
+    "defense": 13,
+    "value": 90000,
+    "effects": {
+     "damage": 0.06
+    },
+    "tooltip": "+6% damage",
+    "recipe": {
+     "ingredients": [
+      [
+       "mod:ValkyrieFeather",
+       14
+      ],
+      [
+       "vanilla:SilverBar",
+       14
+      ],
+      [
+       "mod:RuneStone",
+       8
+      ]
+     ],
+     "station": "vanilla:Anvils"
+    }
+   },
+   "legs": {
+    "id": "ValkyrieSkirt",
+    "name": "Valkyrie Tassets",
+    "style": "kilt",
+    "defense": 9,
+    "value": 50000,
+    "effects": {
+     "speed": 0.1
+    },
+    "tooltip": "+10% movement speed",
+    "recipe": {
+     "ingredients": [
+      [
+       "mod:ValkyrieFeather",
+       8
+      ],
+      [
+       "vanilla:SilverBar",
+       8
+      ]
+     ],
+     "station": "vanilla:Anvils"
+    }
+   }
+  }
+ },
+ {
+  "id": "HelArmor",
+  "name": "Helheim Shroud",
+  "rarity": "Red",
+  "colors": {
+   "main": "#2a2a38",
+   "trim": "#9ad8ff",
+   "accent": "#e8e8f0",
+   "cloth": "#3a3e60",
+   "metal": "#d8d8e8"
+  },
+  "set_bonus": "+2 minions and +100 mana; the dead walk beside you",
+  "set_effects": {
+   "minions": 2,
+   "mana": 100,
+   "damage": 0.1
+  },
+  "pieces": {
+   "head": {
+    "id": "HelCowl",
+    "name": "Helheim Cowl",
+    "style": "hood",
+    "defense": 12,
+    "value": 120000,
+    "effects": {
+     "mana": 60
+    },
+    "tooltip": "+60 maximum mana",
+    "recipe": {
+     "ingredients": [
+      [
+       "mod:HelsCrownShard",
+       6
+      ],
+      [
+       "mod:FrostGiantTear",
+       3
+      ],
+      [
+       "vanilla:Silk",
+       8
+      ]
+     ],
+     "station": "vanilla:MythrilAnvil"
+    }
+   },
+   "body": {
+    "id": "HelShroud",
+    "name": "Helheim Shroud",
+    "style": "robe",
+    "defense": 14,
+    "value": 140000,
+    "effects": {
+     "damage": 0.08
+    },
+    "tooltip": "+8% damage",
+    "recipe": {
+     "ingredients": [
+      [
+       "mod:HelsCrownShard",
+       8
+      ],
+      [
+       "mod:FrostGiantTear",
+       4
+      ],
+      [
+       "vanilla:Silk",
+       12
+      ]
+     ],
+     "station": "vanilla:MythrilAnvil"
+    }
+   },
+   "legs": {
+    "id": "HelWraps",
+    "name": "Helheim Wraps",
+    "style": "wraps",
+    "defense": 10,
+    "value": 90000,
+    "effects": {
+     "speed": 0.1
+    },
+    "tooltip": "+10% movement speed",
+    "recipe": {
+     "ingredients": [
+      [
+       "mod:HelsCrownShard",
+       5
+      ],
+      [
+       "vanilla:Silk",
+       8
+      ]
+     ],
+     "station": "vanilla:MythrilAnvil"
+    }
+   }
+  }
+ }
+]

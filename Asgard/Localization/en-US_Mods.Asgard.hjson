@@ -1,6 +1,66 @@
 Mods: {
 	Asgard: {
 		Items: {
+			DraugrHelm: {
+				DisplayName: '''Draugr Helm'''
+				Tooltip: '''+3% critical chance'''
+			}
+			DraugrMail: {
+				DisplayName: '''Draugr Mail'''
+				Tooltip: '''+20 maximum life'''
+			}
+			DraugrGreaves: {
+				DisplayName: '''Draugr Greaves'''
+				Tooltip: '''+5% movement speed'''
+			}
+			WargHood: {
+				DisplayName: '''Warg Pelt Cap'''
+				Tooltip: '''+4% critical chance'''
+			}
+			WargJerkin: {
+				DisplayName: '''Warg Pelt Mantle'''
+				Tooltip: '''+6% movement speed'''
+			}
+			WargWraps: {
+				DisplayName: '''Warg Leg Wraps'''
+				Tooltip: '''Increased jump height'''
+			}
+			EinherjarHelm: {
+				DisplayName: '''Einherjar Helm'''
+				Tooltip: '''+5% damage'''
+			}
+			EinherjarPlate: {
+				DisplayName: '''Einherjar Breastplate'''
+				Tooltip: '''+30 maximum life'''
+			}
+			EinherjarGreaves: {
+				DisplayName: '''Einherjar Greaves'''
+				Tooltip: '''+8% movement speed'''
+			}
+			ValkyrieHelm: {
+				DisplayName: '''Valkyrie Winged Helm'''
+				Tooltip: '''+40 maximum mana, no fall damage'''
+			}
+			ValkyrieCuirass: {
+				DisplayName: '''Valkyrie Cuirass'''
+				Tooltip: '''+6% damage'''
+			}
+			ValkyrieSkirt: {
+				DisplayName: '''Valkyrie Tassets'''
+				Tooltip: '''+10% movement speed'''
+			}
+			HelCowl: {
+				DisplayName: '''Helheim Cowl'''
+				Tooltip: '''+60 maximum mana'''
+			}
+			HelShroud: {
+				DisplayName: '''Helheim Shroud'''
+				Tooltip: '''+8% damage'''
+			}
+			HelWraps: {
+				DisplayName: '''Helheim Wraps'''
+				Tooltip: '''+10% movement speed'''
+			}
 			Mjolnir: {
 				DisplayName: '''Mjölnir'''
 				Tooltip: '''Thor's hammer. Strikes hard; slays frost giants and the dead.'''
@@ -424,6 +484,13 @@ Mods: {
 				DisplayName: '''Freyr's Blessing'''
 				Description: '''A good harvest: regeneration and speed'''
 			}
+		}
+		SetBonus: {
+			DraugrArmor: '''+6% damage and +4 life regeneration while undead blood is on your hands'''
+			WargArmor: '''+12% critical chance and you take no knockback from beasts'''
+			EinherjarArmor: '''+14% damage, +40 life: the chosen of Valhalla fight on'''
+			ValkyrieArmor: '''+1 minion, +60 mana: the Valkyries answer'''
+			HelArmor: '''+2 minions and +100 mana; the dead walk beside you'''
 		}
 	}
 }

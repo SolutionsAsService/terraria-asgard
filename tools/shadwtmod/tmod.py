@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from tlib import art, cs, guild, metrics as metrics_, norse, norse_reg, psprite as ps, pyramid, sprites2 as s2, structs  # noqa: E402
+from tlib import armor as armor_, art, cs, guild, metrics as metrics_, norse, norse_reg, psprite as ps, pyramid, sprites2 as s2, structs  # noqa: E402
 
 KNOWN = {  # vanilla names the generator relies on and is confident exist; anything else is reported as unverified
     "ItemID": {"BottledWater", "StoneBlock", "Obsidian", "Leather", "Feather", "Cobweb", "Gel", "Lens", "GoldBar", "IronBar", "Silk", "Cactus", "SandBlock", "Sandstone", "Bone", "LifeCrystal", "HealingPotion", "GreaterHealingPotion", "LesserHealingPotion", "SoulofFlight", "SoulofNight", "SoulofLight",
@@ -72,6 +72,7 @@ class Mod:
         self.buffs = jread(c / "buffs.json") or []
         self.guild = jread(c / "guild.json")
         self.townnpcs = jread(c / "townnpcs.json") or []
+        self.armor = jread(c / "armor.json") or []
         self.out = self.root / self.name
 
     # all the items a tile contributes (the placeable block) join the item list
@@ -243,6 +244,7 @@ def lint(m):
     for t in m.tiles:
         if not str(t.get("pattern")).startswith("n:") and t.get("pattern") not in ("brick", "golden", "hieroglyph", "lapis", "marble", "blackmarble", "meander", "bronze", "timber", "shingle", "moss", "weathered"):
             errors.append(f"tile {t['id']}: unknown pattern {t.get('pattern')}")
+    errors += armor_.lint(m.armor, items)
     errors += lint_guild(m, items, npcs)
     # structures: every room reachable, chests placed, tiles and spawn areas exist
     sids = {x["id"] for x in m.structs}
@@ -404,6 +406,10 @@ def autosize(m):
         if str(it.get("sprite", "")).startswith("n:") and it["kind"] != "tile" and "n:" + snake(it["id"]) in ["n:" + k for k in norse_reg.ITEMS]:
             c = item_sprite(it)
             it["size"] = [c.w, c.h]
+    for pr in m.projs:
+        if pr.get("sprite") == "n:auto" and snake(pr["id"]) in norse_reg.PROJ:
+            c = proj_sprite(pr)
+            pr["size"] = [c.w, c.h]
     for n in m.npcs:
         if n["sprite"] in norse_reg.ENEMIES:
             fn, _ = norse_reg.ENEMIES[n["sprite"]]
@@ -442,8 +448,21 @@ def gen(m):
         files[f"Systems/{st['id']}GenSystem.cs"] = cs.structure_gen_cs(st, bp, before)
     for bf in m.buffs:
         files[f"Buffs/{bf['id']}.cs"] = cs.buff_cs(bf)
+    for st in m.armor:
+        for piece in ("head", "body", "legs"):
+            files[f"Items/{st['pieces'][piece]['id']}.cs"] = armor_.piece_cs(m.name, piece, st["pieces"][piece], st)
     files["KhemetMod.cs"] = cs.mod_cs()
     files["Localization/en-US_Mods.Khemet.hjson"] = cs.hjson(m.all_items(), m.tiles, m.npcs + m.townnpcs, m.projs, m.buffs)
+    if m.armor:
+        hj = files["Localization/en-US_Mods.Khemet.hjson"]
+        ents = "\n".join(armor_.hjson_entries(st) for st in m.armor)
+        hj = hj.replace("\t\tItems: {\n", "\t\tItems: {\n" + ents + "\n", 1)
+        hj = hj.rstrip()
+        assert hj.endswith("}\n\t}\n}") or hj.endswith("}\n}") or True
+        # SetBonus section goes inside the mod block: before its closing braces
+        idx = hj.rfind("\t}\n}")
+        hj = hj[:idx] + armor_.hjson_setbonus(m.armor) + "\n" + hj[idx:] + "\n"
+        files["Localization/en-US_Mods.Khemet.hjson"] = hj
     meta = m.meta
     files["build.txt"] = f"displayName = {meta.get('display', ns)}\nauthor = {meta.get('author', 'SolutionsAsService')}\nversion = {meta.get('version', '0.1.0')}\nbuildIgnore = *.csproj, *.user, obj\\*, bin\\*, .vs\\*\n"
     files["description.txt"] = meta.get("description", ns) + "\n"
@@ -484,6 +503,8 @@ def gen(m):
             boss_head(n["sprite"].split(":")[1]).save(out / f"NPCs/{n['id']}_Head_Boss.png")
     for bf in m.buffs:
         buff_sprite(bf).save(out / f"Buffs/{bf['id']}.png")
+    for rel, canvas in armor_.generate(m.armor, out).items():
+        canvas.save(out / rel)
     ps.item_ankh(ps.pal("gold"), 80, 80).save(out / "icon.png")
     return len(files)
 
@@ -593,6 +614,55 @@ def metrics(m):
     return text
 
 
+def armor_preview(m):
+    """preview/armor.png: each set's three icons, then the worn figure from the equip sheets (a grey mannequin under them) at frames 0 (stand), 8 (walk) and 5 (jump), 4x."""
+    pv = m.root / "preview"
+    pv.mkdir(exist_ok=True)
+    sheets = armor_.generate(m.armor, None)
+    k = 4
+    rows = []
+    for st in m.armor:
+        h, b, l = (st["pieces"][p]["id"] for p in ("head", "body", "legs"))
+        cells = [sheets[f"Items/{h}.png"], sheets[f"Items/{b}.png"], sheets[f"Items/{l}.png"]]
+        for frame in (0, 8, 5):
+            fig = ps.Canvas(armor_.CW, armor_.CH)
+            man = ps.hexc("#b08a6a")
+            for yy in range(30, 44):                                       # a mannequin torso and legs, for scale only
+                for xx in range(16, 24):
+                    fig.set(xx, yy, man)
+            for yy in range(44, 54):
+                for xx in (17, 18, 21, 22):
+                    fig.set(xx, yy, man)
+            for xx in range(15, 25):
+                for yy in range(16, 28):
+                    fig.set(xx, yy, ps.hexc("#c89a78"))
+            for name, key in ((l, "_Legs"), (b, "_Body"), (h, "_Head")):
+                sh = sheets[f"Items/{name}{key}.png"]
+                for yy in range(armor_.CH):
+                    for xx in range(armor_.CW):
+                        px = sh.px[(frame * armor_.CH + yy) * sh.w + xx]
+                        if px[3]:
+                            fig.set(xx, yy, px)
+            cells.append(fig)
+        rows.append(cells)
+    pad = 8
+    W = max(sum(c.w * k + pad for c in r) for r in rows) + pad
+    H = sum(max(c.h for c in r) * k + pad for r in rows) + pad
+    canvas = ps.Canvas(W, H)
+    for i in range(W * H):
+        canvas.px[i] = (44, 52, 90, 255)
+    y = pad
+    for r in rows:
+        x = pad
+        for c in r:
+            canvas.paste(c.scaled(k), x, y)
+            x += c.w * k + pad
+        y += max(c.h for c in r) * k + pad
+    path = pv / "armor.png"
+    canvas.save(path)
+    return path
+
+
 def scan_ids(out):
     names = {}
     for p in out.rglob("*.cs"):
@@ -679,6 +749,25 @@ def main(argv):
                 print("  -", e)
             print(f"{m.name}: content lint {'FAILED' if errors else 'ok'}")
             return 1 if errors else 0
+        if cmd == "armor":
+            sub = argv[2] if len(argv) > 2 else "list"
+            if sub == "list":
+                for st in m.armor:
+                    print(f"{st['id']}: " + ", ".join(f"{st['pieces'][k]['id']} ({st['pieces'][k]['style']}, def {st['pieces'][k].get('defense', 0)})" for k in ('head', 'body', 'legs')))
+                return 0
+            if sub == "check":
+                errs, notes = armor_.check(m.armor)
+                for n_ in notes:
+                    print("  ok:", n_)
+                for e in errs:
+                    print("  -", e)
+                print(f"{m.name}: armor check {'FAILED' if errs else 'ok'} ({len(m.armor)} sets)")
+                return 1 if errs else 0
+            if sub == "preview":
+                print("wrote", armor_preview(m))
+                return 0
+            print("usage: content <mod> armor list|check|preview")
+            return 1
         if cmd == "metrics":
             print(metrics(m))
             return 0

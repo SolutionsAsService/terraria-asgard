@@ -11,8 +11,8 @@ namespace Asgard.Projectiles
     {
         public override void SetDefaults()
         {
-            Projectile.width = 14;
-            Projectile.height = 14;
+            Projectile.width = 36;
+            Projectile.height = 20;
             Projectile.friendly = true;
             Projectile.hostile = false;
             Projectile.DamageType = DamageClass.Magic;

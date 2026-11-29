@@ -11,8 +11,8 @@ namespace Asgard.Projectiles
     {
         public override void SetDefaults()
         {
-            Projectile.width = 22;
-            Projectile.height = 22;
+            Projectile.width = 38;
+            Projectile.height = 24;
             Projectile.hostile = true;
             Projectile.friendly = false;
             Projectile.penetrate = -1;
