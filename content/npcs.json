@@ -164,8 +164,8 @@
   "boss": true,
   "sprite": "boss:fenrir",
   "size": [
-   110,
-   80
+   160,
+   112
   ],
   "life": 5200,
   "damage": 70,
@@ -349,8 +349,8 @@
   "boss": true,
   "sprite": "boss:nidhogg",
   "size": [
-   140,
-   96
+   160,
+   110
   ],
   "life": 9500,
   "damage": 80,
@@ -416,8 +416,8 @@
   "boss": true,
   "sprite": "boss:surtr",
   "size": [
-   84,
-   116
+   100,
+   140
   ],
   "life": 12500,
   "damage": 95,
@@ -472,8 +472,8 @@
   "boss": true,
   "sprite": "boss:hel",
   "size": [
-   84,
-   112
+   100,
+   130
   ],
   "life": 15000,
   "damage": 85,
