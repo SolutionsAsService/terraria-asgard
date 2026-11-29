@@ -1,66 +1,66 @@
 == items (62 sprites)
-  Mjolnir                44x44  area   550  fill  30%  gaps    6  colours  32  nearest DraugrBlade            390 
-  Gungnir                52x52  area   537  fill  22%  gaps    0  colours  22  nearest Laevateinn             417 
-  Gjallarhorn            46x40  area   744  fill  44%  gaps    1  colours  23  nearest AncientBark            630 
-  FreyrsBow              32x54  area   511  fill  47%  gaps   38  colours  40  nearest SurtrSummon            331 
-  DraugrBlade            46x44  area   446  fill  33%  gaps    0  colours  30  nearest FenrirsChain           213 
-  StaffOfStorms          44x54  area   718  fill  40%  gaps    1  colours  29  nearest HelsGrasp              673 
-  RavenCharm             32x34  area   574  fill  56%  gaps    0  colours  36  nearest HelBag                 192 
-  BifrostBoots           38x32  area   542  fill  48%  gaps    1  colours  57  nearest HallMeadPotion         269 
-  TyrsShield             34x34  area   827  fill  76%  gaps    0  colours  27  nearest AcornOfRatatoskr       153 
-  HeimdallsEye           30x30  area   549  fill  65%  gaps   20  colours  31  nearest HelsGaze               181 
-  FreyrsTotem            34x34  area   702  fill  76%  gaps    9  colours  37  nearest WyrmScale              190 
-  OdinsMantle            38x38  area  1008  fill  78%  gaps    0  colours  44  nearest TyrsShield             241 
+  Mjolnir                44x44  area   550  fill  30%  gaps    6  colours  14  nearest DraugrBlade            390 
+  Gungnir                52x52  area   537  fill  22%  gaps    0  colours  13  nearest Laevateinn             417 
+  Gjallarhorn            46x40  area   744  fill  44%  gaps    1  colours  15  nearest AncientBark            630 
+  FreyrsBow              32x54  area   511  fill  47%  gaps   38  colours  15  nearest SurtrSummon            331 
+  DraugrBlade            46x44  area   446  fill  33%  gaps    0  colours  15  nearest FenrirsChain           213 
+  StaffOfStorms          44x54  area   718  fill  40%  gaps    1  colours  15  nearest HelsGrasp              673 
+  RavenCharm             32x34  area   574  fill  56%  gaps    0  colours  15  nearest HelBag                 192 
+  BifrostBoots           38x32  area   542  fill  48%  gaps    1  colours  16  nearest HallMeadPotion         269 
+  TyrsShield             34x34  area   827  fill  76%  gaps    0  colours  15  nearest AcornOfRatatoskr       153 
+  HeimdallsEye           30x30  area   549  fill  65%  gaps   20  colours  15  nearest HelsGaze               181 
+  FreyrsTotem            34x34  area   702  fill  76%  gaps    9  colours  16  nearest WyrmScale              190 
+  OdinsMantle            38x38  area  1008  fill  78%  gaps    0  colours  16  nearest TyrsShield             241 
   FenrirsFetter          34x32  area   454  fill  47%  gaps  118  colours  16  nearest HeimdallsEye           339 
   ThorsValorPotion       26x30  area   408  fill  59%  gaps    0  colours  16  nearest FrostGiantTear         155 
-  AegisPotion            16x32  area   332  fill  76%  gaps    0  colours  20  nearest BifrostPotion          139 
-  BifrostPotion          26x30  area   379  fill  55%  gaps    0  colours  18  nearest YggdrasilSap            97 
-  AllFathersEyePotion    30x30  area   464  fill  59%  gaps    0  colours  22  nearest TricksterPotion         72 
-  HallMeadPotion         32x30  area   385  fill  49%  gaps    0  colours  21  nearest BlessingPotion         244 
-  TricksterPotion        24x28  area   400  fill  67%  gaps    0  colours  21  nearest AllFathersEyePotion     72 
-  BlessingPotion         28x32  area   425  fill  58%  gaps    0  colours  25  nearest SerpentScale           137 
-  MimirsPotion           26x32  area   479  fill  70%  gaps    0  colours  21  nearest TricksterPotion        109 
-  TyrsPotion             28x32  area   568  fill  68%  gaps    2  colours  22  nearest HelSummon               80 
-  FreyrsPotion           26x34  area   437  fill  56%  gaps    0  colours  21  nearest FrostGiantTear         138 
-  ThunderIron            32x24  area   468  fill  72%  gaps    0  colours  19  nearest AncientBark            114 
+  AegisPotion            16x32  area   332  fill  76%  gaps    0  colours  14  nearest BifrostPotion          139 
+  BifrostPotion          26x30  area   379  fill  55%  gaps    0  colours  13  nearest YggdrasilSap            97 
+  AllFathersEyePotion    30x30  area   464  fill  59%  gaps    0  colours  14  nearest TricksterPotion         72 
+  HallMeadPotion         32x30  area   385  fill  49%  gaps    0  colours  15  nearest BlessingPotion         244 
+  TricksterPotion        24x28  area   400  fill  67%  gaps    0  colours  13  nearest AllFathersEyePotion     72 
+  BlessingPotion         28x32  area   425  fill  58%  gaps    0  colours  15  nearest SerpentScale           137 
+  MimirsPotion           26x32  area   479  fill  70%  gaps    0  colours  13  nearest TricksterPotion        109 
+  TyrsPotion             28x32  area   568  fill  68%  gaps    2  colours  13  nearest HelSummon               80 
+  FreyrsPotion           26x34  area   437  fill  56%  gaps    0  colours  12  nearest FrostGiantTear         138 
+  ThunderIron            32x24  area   468  fill  72%  gaps    0  colours  13  nearest AncientBark            114 
   SpindleThread          32x32  area   357  fill  38%  gaps    1  colours  16  nearest YggdrasilSap           237 
   RainbowShard           22x32  area   393  fill  60%  gaps    3  colours  12  nearest YggdrasilSap           143 
-  MimirGlass             32x32  area   679  fill  66%  gaps    0  colours  21  nearest AcornOfRatatoskr       211 
-  ValhallaHoney          30x34  area   625  fill  73%  gaps    4  colours  23  nearest RuneStone              231 
+  MimirGlass             32x32  area   679  fill  66%  gaps    0  colours  14  nearest AcornOfRatatoskr       211 
+  ValhallaHoney          30x34  area   625  fill  73%  gaps    4  colours  12  nearest RuneStone              231 
   SerpentScale           28x26  area   488  fill  72%  gaps    0  colours   9  nearest TyrsPotion              96 
   RuneStone              26x32  area   582  fill  89%  gaps    0  colours  16  nearest MimirsPotion           125 
-  YggdrasilSap           26x30  area   412  fill  59%  gaps    0  colours  17  nearest TricksterPotion         96 
+  YggdrasilSap           26x30  area   412  fill  59%  gaps    0  colours  12  nearest TricksterPotion         96 
   SacredRoot             32x32  area   442  fill  46%  gaps    0  colours  14  nearest SpindleThread          291 
-  Heartwood              34x26  area   552  fill  86%  gaps    0  colours  18  nearest AncientBark             82 
+  Heartwood              34x26  area   552  fill  86%  gaps    0  colours  13  nearest AncientBark             82 
   AncientBark            34x26  area   538  fill  84%  gaps    0  colours  15  nearest Heartwood               82 
   WorldTreeLeaf          26x32  area   440  fill  59%  gaps    0  colours  13  nearest RatatoskrAcorn         133 
-  YggdrasilFruit         26x28  area   460  fill  74%  gaps    2  colours  25  nearest SerpentScale           134 
+  YggdrasilFruit         26x28  area   460  fill  74%  gaps    2  colours  14  nearest SerpentScale           134 
   TrollHide              34x32  area   702  fill  65%  gaps    0  colours  14  nearest MimirGlass             249 
   FrostGiantTear         22x34  area   405  fill  58%  gaps    0  colours  12  nearest TricksterPotion        123 
   FenrirsChain           38x34  area   419  fill  32%  gaps   16  colours  13  nearest DraugrBlade            213 
-  FenrirBag              34x36  area   715  fill  66%  gaps    0  colours  22  nearest SurtrBag               136 
-  Laevateinn             52x52  area   594  fill  26%  gaps    0  colours  37  nearest Gungnir                417 
-  NidhoggFang            44x46  area   619  fill  38%  gaps    1  colours  24  nearest Laevateinn             519 
-  ValkyrieSpear          52x56  area   808  fill  46%  gaps    1  colours  28  nearest Mjolnir                586 
-  HelsGrasp              46x58  area   841  fill  42%  gaps   10  colours  28  nearest SleipnirHair           588 
-  SleipnirsShoe          30x32  area   569  fill  63%  gaps    1  colours  21  nearest AcornOfRatatoskr       319 
-  AcornOfRatatoskr       32x34  area   786  fill  80%  gaps    9  colours  47  nearest TyrsShield             153 
-  MuspelheimCore         36x36  area   455  fill  63%  gaps   33  colours  17  nearest TricksterPotion        165 
-  HelsGaze               32x32  area   680  fill  66%  gaps    0  colours  23  nearest HeimdallsEye           181 
-  NidhoggHeart           34x36  area   680  fill  59%  gaps    1  colours  25  nearest ValhallaHoney          273 
-  EmberOfMuspelheim      28x32  area   461  fill  66%  gaps    0  colours  21  nearest TricksterPotion         79 
+  FenrirBag              34x36  area   715  fill  66%  gaps    0  colours  15  nearest SurtrBag               136 
+  Laevateinn             52x52  area   594  fill  26%  gaps    0  colours  16  nearest Gungnir                417 
+  NidhoggFang            44x46  area   619  fill  38%  gaps    1  colours  15  nearest Laevateinn             519 
+  ValkyrieSpear          52x56  area   808  fill  46%  gaps    1  colours  14  nearest Mjolnir                586 
+  HelsGrasp              46x58  area   841  fill  42%  gaps   10  colours  15  nearest SleipnirHair           588 
+  SleipnirsShoe          30x32  area   569  fill  63%  gaps    1  colours  13  nearest AcornOfRatatoskr       319 
+  AcornOfRatatoskr       32x34  area   786  fill  80%  gaps    9  colours  16  nearest TyrsShield             153 
+  MuspelheimCore         36x36  area   455  fill  63%  gaps   33  colours  14  nearest TricksterPotion        165 
+  HelsGaze               32x32  area   680  fill  66%  gaps    0  colours  14  nearest HeimdallsEye           181 
+  NidhoggHeart           34x36  area   680  fill  59%  gaps    1  colours  15  nearest ValhallaHoney          273 
+  EmberOfMuspelheim      28x32  area   461  fill  66%  gaps    0  colours  13  nearest TricksterPotion         79 
   WyrmScale              34x30  area   600  fill  67%  gaps    0  colours  10  nearest SerpentScale           126 
-  HelsCrownShard         34x28  area   389  fill  53%  gaps    0  colours  21  nearest ThunderIron            205 
-  ValkyrieFeather        24x36  area   348  fill  46%  gaps    0  colours  18  nearest RainbowShard           205 
-  WargPelt               34x34  area   493  fill  50%  gaps    2  colours  19  nearest RavenCharm             245 
+  HelsCrownShard         34x28  area   389  fill  53%  gaps    0  colours  15  nearest ThunderIron            205 
+  ValkyrieFeather        24x36  area   348  fill  46%  gaps    0  colours  13  nearest RainbowShard           205 
+  WargPelt               34x34  area   493  fill  50%  gaps    2  colours  12  nearest RavenCharm             245 
   SleipnirHair           22x40  area   463  fill  61%  gaps    5  colours  15  nearest AegisPotion            227 
-  RatatoskrAcorn         24x28  area   385  fill  62%  gaps    0  colours  19  nearest EmberOfMuspelheim      128 
-  NidhoggSummon          38x30  area   519  fill  46%  gaps    2  colours  22  nearest SerpentScale           367 
-  SurtrSummon            26x38  area   364  fill  42%  gaps    0  colours  28  nearest SleipnirHair           271 
-  HelSummon              28x32  area   544  fill  67%  gaps   20  colours  21  nearest TyrsPotion              80 
-  NidhoggBag             30x40  area   648  fill  68%  gaps    1  colours  21  nearest TyrsPotion             184 
-  SurtrBag               34x36  area   693  fill  62%  gaps    0  colours  20  nearest FenrirBag              136 
-  HelBag                 34x38  area   620  fill  65%  gaps    0  colours  28  nearest RuneStone              174 
+  RatatoskrAcorn         24x28  area   385  fill  62%  gaps    0  colours  13  nearest EmberOfMuspelheim      128 
+  NidhoggSummon          38x30  area   519  fill  46%  gaps    2  colours  15  nearest SerpentScale           367 
+  SurtrSummon            26x38  area   364  fill  42%  gaps    0  colours  16  nearest SleipnirHair           271 
+  HelSummon              28x32  area   544  fill  67%  gaps   20  colours  13  nearest TyrsPotion              80 
+  NidhoggBag             30x40  area   648  fill  68%  gaps    1  colours  13  nearest TyrsPotion             184 
+  SurtrBag               34x36  area   693  fill  62%  gaps    0  colours  14  nearest FenrirBag              136 
+  HelBag                 34x38  area   620  fill  65%  gaps    0  colours  15  nearest RuneStone              174 
   near twins: 0 of 62
 == tiles (9 sprites)
   RuneStoneBrick         16x16  area   256  fill 100%  gaps    0  colours   7  nearest ValhallaGold             0 NEAR-TWIN
@@ -74,14 +74,14 @@
   HelStone               16x16  area   256  fill 100%  gaps    0  colours   5  nearest RuneStoneBrick           0 NEAR-TWIN
   near twins: 9 of 9
 == enemies (8 sprites)
-  Draugr                 36x52  area  1064  fill  61%  gaps   10  colours  24  nearest Valkyrie               618 
-  Troll                  44x58  area  1665  fill  69%  gaps   11  colours  24  nearest Valkyrie               817 
-  Jotunn                 48x68  area  2098  fill  64%  gaps    0  colours  24  nearest Troll                 1121 
-  OdinsRaven             34x30  area   447  fill  49%  gaps    0  colours  16  nearest Ratatoskr              287 
-  Warg                   52x34  area  1048  fill  59%  gaps    1  colours  24  nearest Sleipnir               482 
-  Valkyrie               44x46  area   968  fill  49%  gaps    5  colours  24  nearest Draugr                 618 
-  Ratatoskr              26x20  area   364  fill  70%  gaps    0  colours  16  nearest OdinsRaven             287 
-  Sleipnir               48x40  area  1122  fill  60%  gaps    0  colours  24  nearest Warg                   482 
+  Draugr                 36x52  area  1064  fill  61%  gaps   10  colours  18  nearest Valkyrie               618 
+  Troll                  44x58  area  1665  fill  69%  gaps   11  colours  17  nearest Valkyrie               817 
+  Jotunn                 48x68  area  2098  fill  64%  gaps    0  colours  16  nearest Troll                 1121 
+  OdinsRaven             34x30  area   447  fill  49%  gaps    0  colours  15  nearest Ratatoskr              287 
+  Warg                   52x34  area  1048  fill  59%  gaps    1  colours  18  nearest Sleipnir               482 
+  Valkyrie               44x46  area   968  fill  49%  gaps    5  colours  19  nearest Draugr                 618 
+  Ratatoskr              26x20  area   364  fill  70%  gaps    0  colours  15  nearest OdinsRaven             287 
+  Sleipnir               48x40  area  1122  fill  60%  gaps    0  colours  19  nearest Warg                   482 
   near twins: 0 of 8
 == bosses (4 sprites)
   Fenrir                 160x112  area  8824  fill  49%  gaps   15  colours  32  nearest Nidhogg               6419 

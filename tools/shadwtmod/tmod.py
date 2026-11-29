@@ -300,7 +300,9 @@ def item_sprite(it):
     if isinstance(sp, str) and sp.startswith("n:"):
         if sp[2:] not in norse_reg.ITEMS:
             raise SpecError(f"item {it.get('id')}: unknown Norse sprite {sp}")
-        return norse_reg.ITEMS[sp[2:]](it)
+        c = norse_reg.ITEMS[sp[2:]](it)
+        art.quantize(c, 16)                       # one tight palette per item (Calamity's median is 11 to 14; gdada L33)
+        return c
     table = {
         "khopesh": lambda: s2.w_khopesh(p), "staff": lambda: s2.w_staff(it.get("palette", "wood"), it.get("accent", "sun")), "ankh": lambda: s2.a_ankh(p),
         "charm": lambda: s2.a_charm(p, a), "shard": lambda: s2.mat_shard(p), "cartouche": lambda: s2.s_cartouche(p, a), "bag": lambda: s2.s_bag(p, a),
@@ -355,9 +357,13 @@ def npc_sheet(n):
     sp = n["sprite"]
     if sp in norse_reg.ENEMIES:
         fn, k = norse_reg.ENEMIES[sp]
-        return ps.sheet([fn(i) for i in range(k)])
+        sh = ps.sheet([fn(i) for i in range(k)])
+        art.quantize(sh, 20)                      # one palette for the whole sheet, so frames never differ in colour
+        return sh
     if sp.startswith("boss:") and sp.split(":")[1] in norse_reg.BOSSES:
-        return ps.sheet([norse_reg.BOSSES[sp.split(":")[1]](i, *n["size"]) for i in range(4)])
+        sh = ps.sheet([norse_reg.BOSSES[sp.split(":")[1]](i, *n["size"]) for i in range(4)])
+        art.quantize(sh, 28)
+        return sh
     if sp in ENEMY_FRAMES:
         fn, k = ENEMY_FRAMES[sp]
         return ps.sheet([fn(i) for i in range(k)])
