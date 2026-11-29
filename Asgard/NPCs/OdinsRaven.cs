@@ -16,8 +16,8 @@ namespace Asgard.NPCs
 
         public override void SetDefaults()
         {
-            NPC.width = 34;
-            NPC.height = 30;
+            NPC.width = 40;
+            NPC.height = 34;
             NPC.damage = 20;
             NPC.defense = 2;
             NPC.lifeMax = 40;

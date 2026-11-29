@@ -74,18 +74,18 @@
   HelStone               16x16  area   256  fill 100%  gaps    0  colours   5  nearest RuneStoneBrick           0 NEAR-TWIN
   near twins: 9 of 9
 == enemies (8 sprites)
-  Draugr                 36x52  area  1064  fill  61%  gaps   10  colours  18  nearest Valkyrie               618 
-  Troll                  44x58  area  1665  fill  69%  gaps   11  colours  17  nearest Valkyrie               817 
-  Jotunn                 48x68  area  2098  fill  64%  gaps    0  colours  16  nearest Troll                 1121 
-  OdinsRaven             34x30  area   447  fill  49%  gaps    0  colours  15  nearest Ratatoskr              287 
-  Warg                   52x34  area  1048  fill  59%  gaps    1  colours  18  nearest Sleipnir               482 
-  Valkyrie               44x46  area   968  fill  49%  gaps    5  colours  19  nearest Draugr                 618 
-  Ratatoskr              26x20  area   364  fill  70%  gaps    0  colours  15  nearest OdinsRaven             287 
-  Sleipnir               48x40  area  1122  fill  60%  gaps    0  colours  19  nearest Warg                   482 
+  Draugr                 40x56  area  1347  fill  62%  gaps    7  colours  19  nearest Valkyrie               797 
+  Troll                  44x58  area  1669  fill  69%  gaps   11  colours  18  nearest Valkyrie               753 
+  Jotunn                 48x68  area  2103  fill  64%  gaps    0  colours  18  nearest Troll                 1124 
+  OdinsRaven             40x34  area   568  fill  48%  gaps    0  colours  14  nearest Ratatoskr              390 
+  Warg                   52x34  area  1054  fill  60%  gaps    1  colours  17  nearest OdinsRaven             736 
+  Valkyrie               48x50  area  1146  fill  53%  gaps    4  colours  17  nearest Troll                  753 
+  Ratatoskr              26x20  area   364  fill  70%  gaps    0  colours  17  nearest OdinsRaven             390 
+  Sleipnir               64x46  area  1486  fill  53%  gaps   10  colours  14  nearest Warg                   744 
   near twins: 0 of 8
 == bosses (4 sprites)
   Fenrir                 160x112  area  8824  fill  49%  gaps   15  colours  32  nearest Nidhogg               6419 
-  Nidhogg                160x110  area  6703  fill  48%  gaps 1039  colours  32  nearest Hel                   5998 
-  Surtr                  100x140  area  6973  fill  56%  gaps   10  colours  13  nearest Hel                   4460 
-  Hel                    100x130  area  6127  fill  53%  gaps  104  colours  26  nearest Surtr                 4460 
+  Nidhogg                160x110  area  6703  fill  48%  gaps 1039  colours  32  nearest Hel                   5717 
+  Surtr                  120x150  area  9441  fill  56%  gaps    6  colours  13  nearest Hel                   6507 
+  Hel                    104x128  area  6556  fill  55%  gaps  286  colours  26  nearest Nidhogg               5717 
   near twins: 0 of 4

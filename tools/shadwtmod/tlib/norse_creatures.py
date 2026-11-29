@@ -4,11 +4,17 @@ draugr, troll, jotunn (3-frame walkers), odins_raven, valkyrie (flyers), warg (3
 Everything faces RIGHT, one light from the upper left, drawn from primitives (art.py), finished by sprites2.finish. Marks per creature: docs/art-records/norse_creatures.md.
 """
 import math
-from .art import ramp, lit_ellipse, lit_poly, lit_line, specular
+from .art import ramp as _ramp5, lit_ellipse, lit_poly, lit_line, specular, quantize
 from .psprite import Canvas, hexc
-from .sprites2 import finish
 
 W = (255, 255, 255, 255)
+OUTLINE = (18, 14, 26, 255)
+
+
+def ramp(base):
+    """Three flat bands (shade, base, light) from one colour: hard cel bands, never a smooth gradient (brief R2)."""
+    r = _ramp5(base)
+    return [r[1], r[1], r[2], r[3], r[3]]
 
 
 def _p(c, pts, r, **k):
@@ -26,66 +32,102 @@ def _px(c, pts, col):
         c.set(x, y, col)
 
 
+def _clean(c):
+    """Delete isolated pixels (no opaque neighbour in 8 directions), then draw ONE flat 1 px outline."""
+    src = list(c.px)
+    for y in range(c.h):
+        for x in range(c.w):
+            if src[y * c.w + x][3]:
+                n = sum(1 for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (dx or dy) and 0 <= x + dx < c.w and 0 <= y + dy < c.h and src[(y + dy) * c.w + x + dx][3])
+                if n == 0:
+                    c.px[y * c.w + x] = (0, 0, 0, 0)
+    src = list(c.px)
+    for y in range(c.h):
+        for x in range(c.w):
+            if src[y * c.w + x][3] == 0:
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < c.w and 0 <= ny < c.h and src[ny * c.w + nx][3]:
+                        c.px[y * c.w + x] = OUTLINE
+                        break
+    return c
+
+
+def _unify(raw, frames, n=19):
+    """One palette per creature, shared by every frame (no flicker): clean + outline each frame, median-cut the union to n colours."""
+    cache = {}
+
+    def fn(frame):
+        if not cache:
+            cs = [_clean(raw(i)) for i in range(frames)]
+            big = Canvas(cs[0].w, cs[0].h * frames)
+            for i, c in enumerate(cs):
+                big.paste(c, 0, i * c.h)
+            quantize(big, n)
+            for i, c in enumerate(cs):
+                o = Canvas(c.w, c.h)
+                o.px = big.px[i * c.w * c.h:(i + 1) * c.w * c.h]
+                cache[i] = o
+        return cache[frame % frames]
+    fn.__doc__ = raw.__doc__
+    return fn
+
+
 # ============================================================================ DRAUGR
-def enemy_draugr(frame, w=36, h=52):
-    """The restless dead of a barrow: horned rusted helm with a nasal bar, round shield with an iron boss, tattered fur and rotten mail, ribs showing, a notched axe."""
+def enemy_draugr(frame, w=40, h=56):
+    """The restless dead of a barrow: a big rusted horned helm over a pale dead face with one glowing eye, bare ribs under rotten mail, a round plank shield, a notched axe held high."""
     c = Canvas(w, h)
-    skin, dk = ramp("#6c88a4"), ramp("#34465a")
-    rust, mail = ramp("#8c4e2a"), ramp("#58626c")
-    wood, fur = ramp("#6e4c2c"), ramp("#5e4c40")
-    bone, iron = ramp("#cfd6cc"), ramp("#7c8894")
+    skin, cloth = ramp("#8fa8b8"), ramp("#454a5e")
+    rust, iron = ramp("#9a5028"), ramp("#6e7886")
+    wood, bone = ramp("#74502c"), ramp("#d4d8c8")
     sw = [0, 3, -3][frame % 3]
     bob = [0, 1, 1][frame % 3]
-    cx = 17
-    # notched axe held up behind (breaks the outline over the head)
-    hx = 6
-    lit_line(c, (hx, 4), (hx + 1, 42), 1.3, 1.3, wood)
-    _p(c, [(hx, 2), (hx - 5, 3), (hx - 6, 12), (hx - 4, 15), (hx, 13)], iron)
-    _p(c, [(hx - 6, 7), (hx - 3, 8), (hx - 6, 10)], dk, flat=True)                                  # the notches
-    c.set(hx - 4, 4, W)
-    # legs: ragged wrappings over bone shins
-    for sgn, col, hipx in ((-1, dk, cx - 4), (1, skin, cx + 3)):
+    cx = 20
+    # axe held up behind: haft + a broad notched bearded head (outline-breaker)
+    hx = 8
+    lit_line(c, (hx, 5), (hx, 47), 1.2, 1.2, wood)
+    _p(c, [(hx, 2), (hx - 6, 3), (hx - 7, 13), (hx - 4, 17), (hx, 13)], iron)
+    _p(c, [(hx - 7, 7), (hx - 4, 8), (hx - 7, 10)], cloth, flat=True)                      # a notch bitten out
+    # legs: wrapped cloth shins, boots pointing right
+    for sgn, hipx in ((-1, cx - 4), (1, cx + 4)):
         s = sw * sgn
-        _limb(c, [(hipx, 37 + bob), (hipx + s * 0.5, 44), (hipx + s, h - 4)], [2.6, 2.2, 1.9], dk if sgn < 0 else ramp("#45586c"))
-        _p(c, [(hipx + s - 2, h - 5), (hipx + s + 5, h - 5), (hipx + s + 5, h - 2), (hipx + s - 3, h - 2)], fur if sgn > 0 else dk)
-        c.line(hipx + s * 0.5 - 2, 44, hipx + s * 0.5 + 2, 44, bone[3])
-    # rotten tattered hem under the mail
-    for i, x in enumerate(range(cx - 6, cx + 6, 4)):
-        _p(c, [(x, 36 + bob), (x + 4, 36 + bob), (x + 2, 43 + bob + (i % 2) * 2)], fur, flat=True)
-    # torso: rusted mail above, bare ribs below
-    _p(c, [(cx - 6, 19 + bob), (cx + 6, 19 + bob), (cx + 5, 37 + bob), (cx - 5, 37 + bob)], dk)
-    _p(c, [(cx - 6, 19 + bob), (cx + 6, 19 + bob), (cx + 5, 28 + bob), (cx - 5, 28 + bob)], mail)
-    for i in range(4):
-        c.line(cx - 6 + i * 3, 21 + bob, cx - 6 + i * 3 + 1, 27 + bob, rust[1 + (i % 2)])           # rust streaks
-    c.line(cx - 1, 29 + bob, cx - 1, 36 + bob, bone[1])                                              # spine, then curved ribs
-    for y in (30, 32, 34):
-        c.line(cx - 4, y + bob, cx - 2, y + 1 + bob, bone[3]); c.line(cx + 1, y + 1 + bob, cx + 4, y + bob, bone[2])
-    c.line(cx - 7, 37 + bob, cx + 7, 37 + bob, rust[2])                                               # belt
-    # fur mantle, torn
-    lit_ellipse(c, cx, 19 + bob, 8, 3.6, fur)
-    for i, x in enumerate((cx - 7, cx - 3, cx + 1, cx + 5)):
-        _p(c, [(x - 1, 20 + bob), (x + 3, 20 + bob), (x + 1, 25 + bob + (i % 2) * 2)], fur, flat=True)
-    # the free arm swings, hand on the axe
-    _limb(c, [(cx - 5, 21 + bob), (cx - 8, 27 + bob), (hx + 2, 30 + bob)], [2.2, 2.0, 1.9], skin)
-    # head, rusted horned helm with a nasal bar
-    lit_ellipse(c, cx + 3, 13 + bob, 5.2, 5.4, skin)
-    _p(c, [(cx - 3, 13 + bob), (cx - 2, 7 + bob), (cx + 4, 5 + bob), (cx + 9, 8 + bob), (cx + 9, 11 + bob), (cx - 3, 11 + bob)], rust)
-    c.line(cx - 3, 11 + bob, cx + 9, 11 + bob, rust[4])
-    _p(c, [(cx + 6, 10 + bob), (cx + 8, 10 + bob), (cx + 8, 17 + bob), (cx + 6, 17 + bob)], rust)      # nasal
-    _p(c, [(cx - 2, 8 + bob), (cx - 7, 5 + bob), (cx - 7, 1 + bob), (cx - 4, 4 + bob), (cx - 1, 6 + bob)], bone)     # horn behind
-    _p(c, [(cx + 6, 6 + bob), (cx + 9, 3 + bob), (cx + 10, 6 + bob)], bone, flat=True)                 # the other horn is snapped
-    _px(c, [(cx + 4, 13 + bob), (cx + 5, 13 + bob)], hexc("#c8f4ff"))                                  # glowing pale eye
-    c.set(cx + 3, 13 + bob, hexc("#1a2a3c")); c.set(cx + 4, 14 + bob, hexc("#1a2a3c"))
-    c.line(cx + 3, 16 + bob, cx + 6, 16 + bob, dk[0])
-    # round shield, iron rim and boss, planks, held out in front
-    sx, sy = cx + 10, 31 + bob
-    lit_ellipse(c, sx, sy, 6.6, 6.6, iron)
-    lit_ellipse(c, sx, sy, 5.2, 5.2, wood)
-    c.line(sx, sy - 4, sx, sy + 4, wood[0])
-    lit_ellipse(c, sx, sy, 2.2, 2.2, iron)
-    specular(c, int(sx) - 1, int(sy) - 1)
-    c.line(sx + 1, sy - 5, sx + 4, sy - 1, dk[0])                                                      # a cleaving crack
-    return finish(c)
+        _limb(c, [(hipx, 38 + bob), (hipx + s * 0.5, 45), (hipx + s, 51)], [3.0, 2.6, 2.3], cloth)
+        _p(c, [(hipx + s - 3, 50), (hipx + s + 2, 50), (hipx + s + 3, 52), (hipx + s + 7, 53), (hipx + s + 7, 55), (hipx + s - 3, 55)], rust)
+    # torso: iron mail on top, bare ribs below, rust belt, torn hem
+    _p(c, [(cx - 8, 21 + bob), (cx + 8, 21 + bob), (cx + 6, 39 + bob), (cx - 6, 39 + bob)], cloth)
+    _p(c, [(cx - 8, 21 + bob), (cx + 8, 21 + bob), (cx + 7, 30 + bob), (cx - 7, 30 + bob)], iron)
+    _p(c, [(cx - 5, 22 + bob), (cx - 2, 22 + bob), (cx - 3, 28 + bob), (cx - 6, 28 + bob)], rust, flat=True)      # a rust patch
+    for y in (31, 34):                                                                          # two clean rib arcs round a spine
+        c.line(cx - 5, y + bob, cx - 2, y + 1 + bob, bone[3]); c.line(cx + 1, y + 1 + bob, cx + 4, y + bob, bone[3])
+    c.line(cx - 1, 31 + bob, cx - 1, 37 + bob, bone[1])
+    c.line(cx - 7, 39 + bob, cx + 7, 39 + bob, rust[2]); c.line(cx - 7, 40 + bob, cx + 7, 40 + bob, rust[1])
+    for i, x in enumerate((cx - 6, cx - 1, cx + 4)):
+        _p(c, [(x - 1, 41 + bob), (x + 4, 41 + bob), (x + 1, 45 + bob + (i % 2) * 2)], cloth, flat=True)
+    # neck, tattered mantle
+    c.rect(cx - 1, 18 + bob, cx + 4, 22 + bob, skin[1])
+    lit_ellipse(c, cx, 22 + bob, 9, 3.4, cloth)
+    # far arm to the axe
+    _limb(c, [(cx - 7, 24 + bob), (cx - 11, 29 + bob), (hx + 1, 31 + bob)], [2.3, 2.1, 2.0], skin)
+    # head: a big domed helm, a pale face under it, one horn snapped
+    hcx, hcy = cx + 2, 13 + bob
+    lit_ellipse(c, hcx, hcy - 2, 8.0, 7.0, rust)
+    _p(c, [(hcx - 6, hcy + 1), (hcx + 8, hcy + 1), (hcx + 8, hcy + 5), (hcx + 6, hcy + 9), (hcx, hcy + 9), (hcx - 4, hcy + 5)], skin)
+    c.line(hcx - 6, hcy, hcx + 8, hcy, rust[0]); c.line(hcx - 6, hcy - 1, hcx + 8, hcy - 1, rust[3])     # brim
+    _p(c, [(hcx + 7, hcy - 6), (hcx + 9, hcy - 6), (hcx + 9, hcy + 6), (hcx + 7, hcy + 6)], rust)       # nasal bar
+    c.rect(hcx + 3, hcy + 2, hcx + 6, hcy + 3, OUTLINE)                                                  # eye socket
+    c.set(hcx + 5, hcy + 3, bone[3])                                                                     # the one glowing eye
+    c.rect(hcx + 1, hcy + 7, hcx + 6, hcy + 7, OUTLINE)                                                  # grim mouth
+    c.set(hcx + 2, hcy + 6, bone[3]); c.set(hcx + 4, hcy + 6, bone[3])
+    _p(c, [(hcx - 5, hcy - 5), (hcx - 11, hcy - 6), (hcx - 13, hcy - 12), (hcx - 9, hcy - 9), (hcx - 4, hcy - 8)], bone)   # horn
+    _p(c, [(hcx + 6, hcy - 7), (hcx + 8, hcy - 11), (hcx + 9, hcy - 7)], bone, flat=True)               # the broken horn
+    # round plank shield in front: iron rim, planks, a boss
+    sx, sy = cx + 11, 33 + bob
+    lit_ellipse(c, sx, sy, 7.4, 7.4, iron)
+    lit_ellipse(c, sx, sy, 5.6, 5.6, wood)
+    c.line(sx, sy - 5, sx, sy + 5, wood[0])
+    lit_ellipse(c, sx, sy, 2.4, 2.4, iron)
+    c.line(sx + 1, sy - 5, sx + 4, sy - 1, OUTLINE)                                                      # a cleaving crack
+    return c
 
 
 # ============================================================================ TROLL
@@ -141,7 +183,7 @@ def enemy_troll(frame, w=44, h=58):
     _limb(c, [(19, 29 + bob), (27, 40), (cxh - 2, 44)], [4.0, 3.4, 3.0], skin)
     lit_ellipse(c, cxh - 1, 44, 3.8, 3.4, skin)
     c.line(cxh - 4, 44, cxh + 2, 44, dk[1])
-    return finish(c)
+    return c
 
 
 # ============================================================================ JOTUNN
@@ -205,40 +247,36 @@ def enemy_jotunn(frame, w=48, h=68):
     lit_ellipse(c, mx - 1, 38 + bob, 3.4, 3.0, ice)
     c.line(mx - 4, 38 + bob, mx + 2, 38 + bob, ice[1])
     c.line(cx + 14, 33 + bob, cx + 16, 33 + bob, rune); c.line(cx + 15, 31 + bob, cx + 15, 35 + bob, rune)
-    return finish(c)
+    return c
 
 
 # ============================================================================ ODIN'S RAVEN
-def enemy_raven(frame, w=34, h=30):
-    """One of Odin's ravens: black feathers with a blue-green sheen, a strong beak, a single glinting eye, a real flap cycle."""
+def enemy_raven(frame, w=40, h=34):
+    """One of Odin's ravens: a deep blue-black bird, a heavy pale beak, a forked tail, a big wing with fingered tips that sweeps up, back, down and level."""
     c = Canvas(w, h)
-    rv = [(6, 8, 14, 255), (14, 20, 32, 255), (24, 34, 50, 255), (40, 88, 100, 255), (92, 170, 172, 255)]
-    base = [rv[0], rv[1], rv[2], rv[2], rv[3]]
-    beak = ramp("#5a6070")
-    ang = [-112, -150, 125, -170][frame % 4]
+    bl, beak = ramp("#222a44"), ramp("#a8aab8")
+    ang = [-100, -150, 118, -172][frame % 4]
     bob = [0, -1, 1, 0][frame % 4]
-    rx, ry = 14, 15 + bob
+    rx, ry = 17, 21 + bob
 
-    def wing(ox, oy, sc, tone):
-        a = math.radians(ang)
+    def wing(ox, oy, a_deg, tone, k):
+        a = math.radians(a_deg)
         ca, sa = math.cos(a), math.sin(a)
-        loc = [(0, -3.5), (7, -4.5), (14, -2.5), (19, 0.5), (16, 2.5), (13, 1.2), (10, 4.2), (7, 2.8), (4, 5.2), (0, 3.5)]
-        pts = [(ox + (x * ca - y * sa) * sc, oy + (x * sa + y * ca) * sc) for x, y in loc]
+        loc = [(0, 3), (7, 5), (14, 5), (20, 2), (24, -1), (20, -2), (21, -6), (16, -4), (14, -9), (10, -5), (7, -8), (4, -4), (0, -3)]
+        pts = [(ox + (x * ca - y * sa) * k, oy + (x * sa + y * ca) * k) for x, y in loc]
         _p(c, pts, tone)
-        for k in (7, 11, 15):                                                                          # feather lines
-            c.line(ox + k * 0.7 * ca * sc, oy + k * 0.7 * sa * sc, ox + (k + 3) * ca * sc, oy + (k + 3) * sa * sc, tone[0])
-    wing(rx - 2, ry - 2, 0.85, [rv[0], rv[0], rv[1], rv[1], rv[2]])
-    _p(c, [(rx - 6, ry + 1), (rx - 15, ry + 3 - bob), (rx - 14, ry + 6), (rx - 11, ry + 5), (rx - 9, ry + 7), (rx - 5, ry + 5)], base)
-    lit_ellipse(c, rx, ry + 3, 8.5, 5.2, base)
-    lit_ellipse(c, rx + 6, ry + 1, 4.4, 4.2, base)
-    lit_ellipse(c, rx + 9, ry - 2, 4.2, 3.8, base)
-    _p(c, [(rx + 11, ry - 5), (rx + 19, ry - 1), (rx + 18, ry + 1), (rx + 11, ry + 1)], beak)
-    c.line(rx + 12, ry - 4, rx + 18, ry - 1, beak[4]); c.line(rx + 12, ry, rx + 17, ry + 1, beak[0])
-    c.set(rx + 10, ry - 3, hexc("#fff0a8")); c.set(rx + 10, ry - 2, hexc("#3a3010"))
-    c.line(rx - 1, ry + 8, rx - 1, ry + 10, beak[2]); c.line(rx + 3, ry + 8, rx + 4, ry + 10, beak[2])
-    c.line(rx - 5, ry, rx + 3, ry - 2, rv[3])                                                           # sheen on the back
-    wing(rx, ry - 1, 1.0, [rv[1], rv[2], rv[3], rv[3], rv[4]])
-    return finish(c, 0.45)
+    if ang < 0:                                                                                           # far wing, only when it is up
+        wing(rx - 1, ry - 4, ang + 22, ramp("#161a2c"), 0.8)
+    _p(c, [(rx - 6, ry - 1), (rx - 17, ry + 1), (rx - 14, ry + 3), (rx - 17, ry + 6), (rx - 5, ry + 4)], bl)       # forked tail
+    lit_ellipse(c, rx, ry + 1, 9, 5.2, bl)
+    lit_ellipse(c, rx + 8, ry - 3, 5.0, 4.6, bl)
+    _p(c, [(rx + 11, ry - 6), (rx + 20, ry - 2), (rx + 19, ry + 0), (rx + 11, ry + 0)], beak)               # beak
+    c.line(rx + 12, ry - 1, rx + 18, ry - 1, beak[0])
+    c.set(rx + 9, ry - 4, hexc("#f4e49a"))                                                                # the eye
+    c.set(rx - 3, ry - 3, bl[3]); c.set(rx - 2, ry - 3, bl[3])                                              # blue sheen, two pixels
+    c.line(rx - 1, ry + 6, rx - 1, ry + 8, beak[0]); c.line(rx + 3, ry + 6, rx + 4, ry + 8, beak[0])
+    wing(rx + 1, ry - 2, ang, ramp("#4a5c94"), 0.95)
+    return c
 
 
 # ============================================================================ WARG
@@ -287,60 +325,50 @@ def enemy_warg(frame, w=52, h=34):
     # near legs (lighter, in front)
     _qleg(c, (35, 21 + b), (36 + st[0], 31), 2, 2.6, fur)
     _qleg(c, (19, 21 + b), (18 + st[1], 31), -3, 2.8, fur)
-    return finish(c, 0.4)
+    return c
 
 
 # ============================================================================ VALKYRIE
-def enemy_valkyrie(frame, w=44, h=46):
-    """A shield-maiden of Odin: a winged helm, round shield and spear, white and gold with a blue cloak, wings beating."""
+def enemy_valkyrie(frame, w=48, h=50):
+    """A shield-maiden of Odin: a big face under a gold winged helm, a gold breastplate and round shield, a blue cloak, a spear, two scalloped white wings beating."""
     c = Canvas(w, h)
-    white, gold = ramp("#f2f4f8"), ramp("#e0a828")
+    white, gold = ramp("#eef0f6"), ramp("#e0a828")
     blue, skin = ramp("#3a62b8"), ramp("#f0c8a0")
-    hair, steel = ramp("#e4c070"), ramp("#c8d4e4")
-    pale = ramp("#a8b8d8")
-    flap = [-8, -2, 7, 1][frame % 4]
+    wood, far = ramp("#7a5632"), ramp("#a8b8dc")
+    a = [232, 205, 160, 205][frame % 4]
     bob = [0, -1, 0, 1][frame % 4]
-    # wings: separate feathers fanning from the shoulder, a gap between each
-    for off, tone, sc in ((-2, pale, 0.88), (0, white, 1.0)):
-        for i in range(6):
-            a = math.radians(-168 + i * 19 + flap * 2.0)
-            ln = (20 - i * 1.3) * sc
-            sx, sy = 17 + off, 23 + bob
-            tx, ty = sx + math.cos(a) * ln, sy + math.sin(a) * ln
-            nx, ny = -math.sin(a) * 1.5, math.cos(a) * 1.5
-            _p(c, [(sx + nx, sy + ny), (tx, ty), (sx - nx, sy - ny)], tone)
-    # cloak streaming back
-    _p(c, [(16, 22 + bob), (21, 22 + bob), (18, 36 + bob), (9, 44), (4, 39 + bob)], blue)
-    c.line(14, 26 + bob, 8, 40 + bob, blue[4]); c.line(17, 28 + bob, 13, 40 + bob, blue[1])
-    # trailing legs
-    _limb(c, [(19, 37 + bob), (16, 41), (12, 45)], [1.8, 1.6, 1.4], skin)
-    _limb(c, [(23, 37 + bob), (21, 41), (18, 45)], [1.8, 1.6, 1.4], skin)
-    c.line(11, 45, 14, 45, gold[2]); c.line(17, 45, 20, 45, gold[2])
-    # tunic and gilded breastplate
-    _p(c, [(17, 29 + bob), (25, 29 + bob), (26, 38 + bob), (16, 38 + bob)], white)
-    c.line(15, 37 + bob, 27, 37 + bob, gold[2])
-    _p(c, [(16, 21 + bob), (25, 21 + bob), (24, 30 + bob), (17, 30 + bob)], gold)
-    c.line(17, 25 + bob, 24, 25 + bob, gold[4]); c.line(20, 22 + bob, 20, 29 + bob, gold[1])
-    # spear across, breaking the outline
-    lit_line(c, (8, 41 + bob), (40, 13 + bob), 0.9, 0.9, ramp("#7a5632"))
-    _p(c, [(39, 15 + bob), (43, 8 + bob), (42, 16 + bob)], steel)
-    c.set(42, 9 + bob, W)
-    # head, winged helm (gold wings), braid
-    lit_ellipse(c, 21, 14 + bob, 4.2, 4.8, skin)
-    _p(c, [(17, 13 + bob), (17, 8 + bob), (21, 6 + bob), (25, 9 + bob), (25, 11 + bob), (17, 11 + bob)], gold)
-    c.line(17, 11 + bob, 25, 11 + bob, gold[4])
-    _p(c, [(18, 9 + bob), (13, 4 + bob - (flap < 0)), (8, 2 + bob), (10, 5 + bob), (6, 6 + bob), (12, 8 + bob), (9, 10 + bob), (17, 11 + bob)], gold)
-    c.set(8, 2 + bob, gold[4])
-    _p(c, [(17, 13 + bob), (14, 22 + bob), (17, 26 + bob), (18, 17 + bob)], hair)
-    c.set(23, 14 + bob, hexc("#1a3a90")); c.set(24, 14 + bob, hexc("#1a3a90")); c.set(24, 17 + bob, hexc("#c06a60"))
-    # arm and round shield in front
-    _limb(c, [(22, 23 + bob), (26, 26 + bob), (26, 29 + bob)], [1.9, 1.7, 1.6], skin)
-    sx, sy = 29, 29 + bob
-    lit_ellipse(c, sx, sy, 5.4, 5.4, gold)
-    lit_ellipse(c, sx, sy, 3.9, 3.9, white)
+    sx0, sy0 = 21, 24 + bob
+
+    def wing(ox, oy, a_deg, tone, k):
+        r = math.radians(a_deg)
+        ca, sa = math.cos(r), math.sin(r)
+        loc = [(0, 2), (6, 5), (13, 6), (20, 4), (25, 0), (22, -3), (21, -6), (17, -4), (15, -9), (11, -6), (8, -10), (5, -6), (2, -7), (0, -3)]
+        _p(c, [(ox + (x * ca - y * sa) * k, oy + (x * sa + y * ca) * k) for x, y in loc], tone)
+    wing(sx0 - 1, sy0 - 2, a + 16, far, 0.85)                                                           # far wing, pale blue
+    wing(sx0, sy0, a, white, 1.0)
+    _p(c, [(19, 22 + bob), (25, 22 + bob), (23, 36 + bob), (13, 44), (9, 39 + bob)], blue)             # cloak streaming back
+    _limb(c, [(21, 37 + bob), (19, 42), (16, 46)], [2.0, 1.8, 1.6], skin)                              # legs hang, one trailing
+    _limb(c, [(25, 37 + bob), (25, 42), (23, 46)], [2.0, 1.8, 1.6], skin)
+    lit_ellipse(c, 15.5, 47, 2.6, 1.4, gold); lit_ellipse(c, 23, 47, 2.6, 1.4, gold)
+    _p(c, [(18, 32 + bob), (28, 32 + bob), (30, 40 + bob), (16, 40 + bob)], white)                      # skirt
+    c.line(17, 39 + bob, 29, 39 + bob, gold[2])
+    _p(c, [(17, 22 + bob), (28, 22 + bob), (27, 33 + bob), (18, 33 + bob)], gold)                       # breastplate
+    c.line(18, 28 + bob, 27, 28 + bob, gold[0])
+    lit_line(c, (8, 31 + bob), (41, 20 + bob), 0.9, 0.9, wood)                                          # spear thrust forward
+    _p(c, [(40, 23 + bob), (47, 19 + bob), (40, 17 + bob)], white)
+    _limb(c, [(25, 25 + bob), (30, 25 + bob), (34, 22 + bob)], [2.0, 1.8, 1.8], skin)                    # arm to the spear
+    hx, hy = 24, 14 + bob
+    _p(c, [(hx - 5, hy), (hx - 6, hy + 8), (hx - 8, hy + 17), (hx - 5, hy + 19), (hx - 3, hy + 9)], gold)  # braid
+    lit_ellipse(c, hx, hy, 6.4, 6.8, skin)
+    _p(c, [(hx - 7, hy), (hx - 6, hy - 5), (hx, hy - 8), (hx + 6, hy - 5), (hx + 7, hy - 1), (hx + 2, hy - 2), (hx - 4, hy - 1)], gold)   # helm cap
+    _p(c, [(hx - 3, hy - 7), (hx - 8, hy - 11), (hx - 9, hy - 15), (hx - 4, hy - 12), (hx - 1, hy - 9)], white)   # one winged helm feather, upright
+    c.rect(hx + 3, hy + 1, hx + 4, hy + 2, OUTLINE)                                                      # eye
+    c.set(hx + 5, hy + 5, blue[1])                                                                       # mouth
+    sx, sy = 31, 31 + bob                                                                                # round shield, held low in front
+    lit_ellipse(c, sx, sy, 6.0, 6.0, gold)
+    lit_ellipse(c, sx, sy, 4.2, 4.2, white)
     lit_ellipse(c, sx, sy, 2.0, 2.0, blue)
-    specular(c, sx - 1, sy - 1)
-    return finish(c, 0.38)
+    return c
 
 
 # ============================================================================ RATATOSKR
@@ -381,60 +409,53 @@ def critter_ratatoskr(frame, w=26, h=20):
     c.line(ax, ay, ax, ay + 3, hexc("#3a2410")); c.line(ax, ay + 1, ax + 1, ay + 2, hexc("#3a2410"))
     c.set(ax - 1, ay + 1, nut[4])
     _limb(c, [(17, 12 + y), (19, 14 + y)], [1.4, 1.3], fur)
-    return finish(c, 0.36)
+    return c
 
 
 # ============================================================================ SLEIPNIR
-def critter_sleipnir(frame, w=48, h=40):
-    """Sleipnir, Odin's grey horse: EIGHT legs (a second set offset behind), a pale mane, rune marks on the flank and a clean horse head."""
+def critter_sleipnir(frame, w=64, h=46):
+    """Sleipnir, Odin's grey horse: a warm grey body, EIGHT legs (a darker far set offset behind the near set), a pale mane and tail, a long clear head with a muzzle and one pointed ear, blue rune marks on the flank."""
     c = Canvas(w, h)
-    grey, dk = ramp("#8f97a8"), ramp("#5a6070")
-    mane, hoof = ramp("#e8ecf6"), ramp("#34343e")
-    rune = hexc("#34478a")
+    grey, dk = ramp("#aaa49e"), ramp("#6a6670")
+    mane, hoof = ramp("#eef0fc"), ramp("#32303c")
+    rune = hexc("#3c52a0")
     walk = frame % 7
-    by = 19
+    by = 26
+    F = 6                                                                                                # the forehand sits F px right of the hindquarters
 
-    def leg(x, phase, col, kdir):
-        sw = 0 if walk == 0 else [-3, -2, 0, 3, 2, 0][(walk - 1 + phase) % 6]
-        lift = 1 if (walk and sw < 0) else 0
-        hip = (x, by + 3)
-        foot = (x + sw * 0.7, 37 - lift)
-        mid = (x + sw * 0.3 + kdir, 29 - lift)
-        _limb(c, [hip, mid, foot], [2.0, 1.2, 1.1], col)
-        lit_poly(c, [(foot[0] - 1.5, foot[1] - 1), (foot[0] + 1.8, foot[1] - 1), (foot[0] + 2.2, foot[1] + 1.8), (foot[0] - 1.8, foot[1] + 1.8)], hoof, flat=True)
-    for i, x in enumerate((9, 16, 31, 38)):                                  # the far set, darker
-        leg(x, i + 2, dk, 1 if x < 25 else -1)
-    # tail, long and pale
-    _p(c, [(10, by - 3), (4, by + 1), (2, by + 9), (4, by + 15), (7, by + 9), (9, by + 3)], mane)
-    c.line(5, by + 3, 4, by + 11, mane[2])
-    # barrel, chest, haunch
-    lit_ellipse(c, 24, by, 13.5, 6.0, grey)
-    lit_ellipse(c, 34, by - 1, 6.5, 6.5, grey)
-    lit_ellipse(c, 13, by, 6.0, 6.0, grey)
-    for i, x in enumerate((12, 19, 28, 35)):                                  # the near set, lighter
-        leg(x, i, grey, 1 if x < 25 else -1)
-    # neck: arched up to the head
-    _p(c, [(32, by - 6), (37, by - 14), (43, by - 14), (41, by - 3), (36, by + 2), (31, by)], grey)
-    # pale mane flowing down the crest
-    _p(c, [(31, by - 6), (35, by - 15), (38, by - 16), (36, by - 9), (34, by - 2)], mane)
-    for k in range(3):
-        _p(c, [(33 - k * 2, by - 6 + k * 2), (30 - k * 2, by - 3 + k * 2), (34 - k * 2, by - 2 + k * 2)], mane, flat=True)
-    # horse head: a long wedge, refined muzzle, small pointed ear
-    _p(c, [(38, by - 17), (43, by - 18), (47, by - 8), (47, by - 5), (43, by - 3), (39, by - 9)], grey)
-    _p(c, [(45, by - 9), (48, by - 7), (48, by - 4), (45, by - 4)], ramp("#cdd1dc"))
-    c.set(47, by - 6, hexc("#2a2a34"))
-    c.line(44, by - 4, 47, by - 3, dk[0])
-    _p(c, [(39, by - 17), (39, by - 22), (42, by - 18)], grey)
-    c.set(40, by - 19, mane[4])
-    c.set(43, by - 13, hexc("#1a1a24")); c.set(43, by - 14, W)
-    # rune marks on the flank
-    c.line(21, by - 3, 21, by + 2, rune); c.line(21, by - 3, 23, by - 1, rune); c.line(23, by - 1, 21, by, rune)
-    c.line(27, by - 2, 29, by + 2, rune); c.line(29, by - 2, 27, by + 2, rune)
-    c.line(14, by - 1, 14, by + 3, rune); c.line(12, by, 16, by, rune)
-    return finish(c, 0.34)
+    def leg(x, phase, col, front, wd):
+        t = 0 if walk == 0 else (walk - 1 + phase) / 6.0
+        sw = 0 if walk == 0 else 3.5 * math.sin(2 * math.pi * t)
+        lift = 0 if walk == 0 else max(0.0, math.cos(2 * math.pi * t)) * 3.0
+        foot = (x + sw, 41 - lift)
+        mid = (x + sw * 0.4 + (1.5 if front else -1.5), 34 - lift * 0.6)
+        _limb(c, [(x, by + 3), mid, foot], [wd, wd * 0.62, wd * 0.55], col)
+        lit_poly(c, [(foot[0] - 1.5, foot[1] - 1), (foot[0] + 1.5, foot[1] - 1), (foot[0] + 2.2, foot[1] + 2), (foot[0] - 1.5, foot[1] + 2)], hoof, flat=True)
+    for i, x in enumerate((13, 21, 41 + F, 49 + F)):                                                     # far set: darker, shifted right, other phase
+        leg(x, i * 2 + 3, dk, x > 30, 1.9)
+    _p(c, [(9, by - 4), (3, by + 1), (1, by + 11), (4, by + 16), (7, by + 10), (10, by + 2)], mane)       # tail
+    c.line(4, by + 4, 4, by + 12, mane[0])
+    lit_ellipse(c, 29, by, 17.0, 7.0, grey)
+    lit_ellipse(c, 43 + F - 3, by - 1, 7.5, 7.5, grey)
+    lit_ellipse(c, 15, by, 7.0, 7.0, grey)
+    for i, x in enumerate((8, 16, 36 + F, 44 + F)):                                                      # near set
+        leg(x, i * 2, grey, x > 30, 2.4)
+    _p(c, [(36 + F, by - 8), (41 + F, by - 18), (48 + F, by - 19), (48 + F, by - 6), (43 + F, by + 2), (36 + F, by + 3)], grey)   # neck
+    _p(c, [(36 + F, by - 9), (40 + F, by - 20), (45 + F, by - 22), (44 + F, by - 15), (41 + F, by - 6), (38 + F, by - 2)], mane)  # crest mane
+    _p(c, [(36 + F, by - 4), (33 + F, by - 1), (36 + F, by + 2)], mane, flat=True)
+    _p(c, [(45 + F, by - 21), (51 + F, by - 22), (57 + F, by - 9), (57 + F, by - 5), (52 + F, by - 3), (47 + F, by - 9)], grey)   # head
+    _p(c, [(53 + F, by - 11), (57 + F, by - 9), (57 + F, by - 5), (53 + F, by - 4)], mane)               # pale muzzle
+    c.set(56 + F, by - 8, OUTLINE)                                                                       # nostril
+    c.line(53 + F, by - 4, 56 + F, by - 4, dk[0])                                                        # mouth
+    _p(c, [(46 + F, by - 21), (46 + F, by - 26), (49 + F, by - 22)], grey)                               # ear
+    c.set(50 + F, by - 15, OUTLINE)                                                                      # eye
+    c.line(22, by - 3, 22, by + 2, rune); c.line(22, by - 3, 24, by - 1, rune); c.line(24, by - 1, 22, by, rune)
+    c.line(29, by - 3, 31, by + 1, rune); c.line(31, by - 3, 29, by + 1, rune)
+    return c
 
 
 ENEMIES = {
-    "draugr": (enemy_draugr, 3), "troll": (enemy_troll, 3), "jotunn": (enemy_jotunn, 3), "odins_raven": (enemy_raven, 4),
-    "warg": (enemy_warg, 3), "valkyrie": (enemy_valkyrie, 4), "ratatoskr": (critter_ratatoskr, 7), "sleipnir": (critter_sleipnir, 7),
+    "draugr": (_unify(enemy_draugr, 3), 3), "troll": (_unify(enemy_troll, 3), 3), "jotunn": (_unify(enemy_jotunn, 3), 3),
+    "odins_raven": (_unify(enemy_raven, 4), 4), "warg": (_unify(enemy_warg, 3), 3), "valkyrie": (_unify(enemy_valkyrie, 4), 4),
+    "ratatoskr": (_unify(critter_ratatoskr, 7), 7), "sleipnir": (_unify(critter_sleipnir, 7), 7),
 }
