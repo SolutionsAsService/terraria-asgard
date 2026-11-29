@@ -6,7 +6,7 @@
   DraugrBlade            46x44  area   476  fill  39%  gaps    0  colours  13  nearest AncientBark            139 
   StaffOfStorms          44x54  area   756  fill  40%  gaps    2  colours  13  nearest HelsGrasp              678 
   RavenCharm             30x34  area   561  fill  61%  gaps   10  colours  15  nearest EmberOfMuspelheim      125 
-  BifrostBoots           38x32  area   588  fill  51%  gaps    0  colours  15  nearest HallMeadPotion         190 
+  BifrostBoots           38x32  area   588  fill  51%  gaps    0  colours  14  nearest HallMeadPotion         190 
   TyrsShield             34x34  area   809  fill  79%  gaps    0  colours  14  nearest AcornOfRatatoskr       157 
   HeimdallsEye           30x28  area   540  fill  75%  gaps    0  colours  14  nearest ThunderIron             89 
   FreyrsTotem            36x32  area   779  fill  77%  gaps    0  colours  10  nearest ThunderIron            200 

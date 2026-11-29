@@ -89,8 +89,6 @@ def flame(c, x, y, h, w, lean, cols):
 
 
 
-def spline_dummy():
-    pass
 
 
 # ---- cell sets
@@ -435,7 +433,7 @@ def bifrost_boots(spec):
         T = (x0 + ln * math.cos(ang), y0 - ln * math.sin(ang))
         M = ((x0 + T[0]) / 2 + 1.5, (y0 + T[1]) / 2 + 0.5)
         cells = SW(spline([(x0, y0), M, T], 8), lambda t: 0.8 + 2.3 * math.sin(math.pi * min(1, t * 0.95 + 0.05)) ** 0.8)
-        paint(c, cells, ramp(col), tones=(1, 2, 3), sb=1)
+        paint(c, cells, ramp(col), tones=(1, 2, 2), sb=1)
     paint(c, PG([(8, 25), (36, 22), (37, 26), (32, 29.5), (10, 30), (7, 28)]), sole)
     upper = PG([(9, 15), (18, 15), (20, 20), (28, 20.5), (35, 22.5), (35, 25.5), (9, 25.5)])
     paint(c, upper, lea)
@@ -578,8 +576,8 @@ def acorn_of_ratatoskr(spec):
     cells = SW(tail, lambda t: 2.2 + 3.6 * math.sin(math.pi * min(1, t * 0.9 + 0.1)) ** 0.8 - 0.5 * t)
     paint(c, cells, fur)
     for a, b in ((0.30, 0.38), (0.55, 0.63), (0.76, 0.83)):
-        paint(c, {k for k, t in cells.items() if a <= t <= b}, ring, tones=(0, 1, 2), sb=1)
-    paint(c, {k for k, t in cells.items() if t >= 0.9}, cream, tones=(1, 2, 3), sb=1)
+        paint(c, {k for k, t in cells.items() if a <= t <= b}, ring, tones=(1, 1, 2), sb=1)
+    paint(c, {k for k, t in cells.items() if t >= 0.9}, cream, tones=(2, 2, 3), sb=1)
     paint(c, E(11.5, 22.5, 8.2, 9), nut)
     paint(c, PG([(8, 30), (15, 30), (11.5, 33.5)]), nut, sb=1)
     capc = {(x, y) for (x, y) in D(11.5, 16, 9.6) if y <= 17}

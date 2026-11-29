@@ -154,7 +154,7 @@ def draw_head(style, p, open_face=True):
         c.set(13, 10, p["trim"][4]); c.set(14, 10, p["trim"][4])
     elif style == "winged":                                 # white cap, gold crest and band, a fan of feathers each side
         cream, blue = T(ramp("#f0ecdc")), T(ramp("#a8c4ec"))
-        for i, (ang, ln) in enumerate([(-50, 7.5), (-32, 8.8), (-14, 9.2), (4, 8)]):
+        for i, (ang, ln) in enumerate([(-50, 8.5), (-32, 10), (-14, 10), (4, 8.5)]):
             feather(c, (8, 10), ang, ln, cream if i % 2 else blue, bend=-1)
         for i, (ang, ln) in enumerate([(58, 6.5), (36, 8.6), (14, 8.4)]):
             feather(c, (20, 10), ang, ln, cream if i % 2 else blue, bend=1)
@@ -184,11 +184,11 @@ def draw_head(style, p, open_face=True):
     elif style == "wolf":                                   # a wolf pelt worn as a cap: ears, brow, long muzzle over the face, fangs, pelt down the neck
         fur, lt = m, me
         lit_poly(c, [(2, 10), (9, 9), (9.5, 14), (7.5, 15.5), (8.5, 17.5), (6, 17.5), (6.5, 20), (4, 18.5), (2.5, 19.8), (2, 15)], fur)   # pelt
-        lit_poly(c, [(5.5, 7), (6.5, 1.6), (11.5, 6)], fur)                                 # far ear
-        lit_poly(c, [(11.5, 6), (14.5, 1.4), (18.5, 7)], fur)                               # near ear
-        lit_poly(c, [(7.6, 6), (7.8, 3.6), (10, 6)], lt)
-        lit_poly(c, [(13.2, 6), (14.6, 3.4), (16.6, 6.4)], lt)
-        lit_ellipse(c, 12.5, 10, 8.5, 6.8, fur)
+        lit_poly(c, [(6, 8), (6.5, 1.5), (10.5, 7)], fur)                                 # far ear
+        lit_poly(c, [(12, 7), (15, 1.5), (18, 8)], fur)                               # near ear
+        lit_poly(c, [(7.4, 7), (7.4, 3.8), (9.4, 7)], lt)
+        lit_poly(c, [(13.4, 7.4), (14.8, 3.8), (16.4, 7.6)], lt)
+        lit_ellipse(c, 12.5, 11, 8.5, 6.2, fur)
         erase(c, lambda x, y: y >= 13 and x >= 10)
         lit_poly(c, [(15, 6), (22, 7), (26, 9.2), (26, 12.5), (16, 12.5)], lt)          # the muzzle
         c.rect(24, 9, 25, 10, p["main"][0])                                            # nose
