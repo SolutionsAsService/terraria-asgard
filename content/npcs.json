@@ -86,7 +86,7 @@
  },
  {
   "id": "Jotunn",
-  "name": "J\u00f6tunn",
+  "name": "Jötunn",
   "sprite": "jotunn",
   "ai": "fighter",
   "size": [
@@ -164,8 +164,8 @@
   "boss": true,
   "sprite": "boss:fenrir",
   "size": [
-   160,
-   112
+   272,
+   176
   ],
   "life": 5200,
   "damage": 70,
@@ -346,12 +346,12 @@
  },
  {
   "id": "Nidhogg",
-  "name": "Nidh\u00f6gg",
+  "name": "Nidhögg",
   "boss": true,
   "sprite": "boss:nidhogg",
   "size": [
-   160,
-   110
+   270,
+   220
   ],
   "life": 9500,
   "damage": 80,
@@ -418,8 +418,8 @@
   "boss": true,
   "sprite": "boss:surtr",
   "size": [
-   120,
-   150
+   230,
+   270
   ],
   "life": 12500,
   "damage": 95,
@@ -475,8 +475,8 @@
   "boss": true,
   "sprite": "boss:hel",
   "size": [
-   104,
-   128
+   210,
+   270
   ],
   "life": 15000,
   "damage": 85,

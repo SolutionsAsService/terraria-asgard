@@ -139,3 +139,9 @@ h1::after{content:"ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ" / "";display:block;font:400 .28em/1.
 .top nav a[aria-current=page]{border-bottom:3px solid var(--gold);background:var(--panel2)}
 @media (max-width:760px){.tile-bosses,.tile-world,.tile-gear,.tile-play,.card:nth-child(even){transform:none}.tile{border-left-width:6px;box-shadow:3px 3px 0 #000}h1::after{font-size:.3em;letter-spacing:.3em}.num{font-size:1.9rem}}
 @media (prefers-reduced-motion:reduce){.tile,.card{transform:none!important}}
+
+/* gallery: the stage screenshots are wide, so they fill the page and scroll sideways inside their own box on a phone */
+.shots{display:grid;gap:28px;margin:24px 0}
+.shot{margin:0;overflow-x:auto;border:1px solid rgba(240,200,120,.25)}
+.shot img{display:block;width:100%;min-width:720px;height:auto;image-rendering:pixelated}
+.shot figcaption{padding:8px 12px;font-size:.9rem;opacity:.85}
