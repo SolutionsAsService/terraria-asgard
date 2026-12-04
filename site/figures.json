@@ -28,5 +28,10 @@
     "label": "items",
     "value": 77,
     "how": "content/items.json minus tile items, plus the armour pieces in content/armor.json"
+  },
+  {
+    "label": "boss themes",
+    "value": 4,
+    "how": "distinct music_track values on bosses in content/npcs.json"
   }
 ]

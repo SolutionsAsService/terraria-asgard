@@ -35,7 +35,7 @@ namespace Asgard.NPCs
             NPC.boss = true;
             NPC.npcSlots = 10f;
             NPC.lavaImmune = true;
-            Music = MusicLoader.GetMusicSlot(Mod, "Music/asgard_ragnarok");
+            Music = MusicLoader.GetMusicSlot(Mod, "Music/asgard_nidhogg");
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)

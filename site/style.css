@@ -1,5 +1,7 @@
-/* Khemet: a tomb wall at night. Lapis-black ground, gold and turquoise, a water-zigzag band, sprites shown crisp like painted figures. */
-:root{--ink:#0c1020;--panel:#141b36;--panel2:#1c2648;--line:#4a5a8a;--gold:#e2b24a;--terra:#2ec4b0;--marble:#f3ead6;--mute:#c4c8dc;--ok:#7bd88f;--todo:#f0b14c;--r:6px}
+@charset "utf-8";
+/* Asgard: a burnt oak plank at night. Soot ground, bone type, rune-red ink and glacier blue. Panels sit slightly crooked like cut paper
+   pinned to the wall (dada), and a row of carved runes runs under the header. */
+:root{--ink:#0e0d0c;--panel:#1a1715;--panel2:#272220;--line:#6a5444;--gold:#e0654a;--terra:#8fc1d4;--marble:#ece4d0;--mute:#c9bfab;--ok:#7bd88f;--todo:#f0b14c;--r:2px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ink);color:var(--marble);font:17px/1.6 "Palatino Linotype","Book Antiqua",Palatino,Georgia,serif}
@@ -24,7 +26,7 @@ h2{font-size:1.25rem;color:var(--gold);margin:0 0 .4rem}
 .top nav a{color:var(--mute);text-decoration:none;padding:.5rem .8rem;min-height:44px;display:inline-flex;align-items:center;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;border-bottom:2px solid transparent}
 .top nav a:hover{color:#fff}
 .top nav a[aria-current=page]{color:var(--gold);border-bottom-color:var(--gold)}
-.band{height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 10L7 3L14 10L21 3L28 10' fill='none' stroke='%23e2b24a' stroke-width='2'/%3E%3C/svg%3E") repeat-x;opacity:.85}
+.band{height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='18' viewBox='0 0 96 18'%3E%3Cg fill='none' stroke='%23ece4d0' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M8 3V15M8 6L15 3M8 10L15 7'/%3E%3Cpath d='M26 3V15M26 3L33 9L26 15'/%3E%3Cpath d='M46 15L52 3L58 15M49 10H55'/%3E%3Cpath d='M70 3V15M70 8L78 3M70 8L78 13'/%3E%3Cpath d='M88 3L94 9L88 15M88 9H94' stroke='%23e0654a'/%3E%3C/g%3E%3C/svg%3E") repeat-x;opacity:.9;border-top:3px solid var(--marble);border-bottom:1px solid var(--line)}
 main{max-width:1180px;margin:0 auto;padding:0 1.25rem 3rem}
 .foot{max-width:1180px;margin:0 auto;padding:1.5rem 1.25rem 3rem;color:var(--mute)}
 .foot p{margin:.2rem 0}
@@ -62,7 +64,7 @@ main{max-width:1180px;margin:0 auto;padding:0 1.25rem 3rem}
 .pagehead p{color:var(--mute);margin:.3rem 0 0;max-width:46rem}
 .stack{display:grid;gap:1rem}
 .card{display:grid;grid-template-columns:minmax(150px,260px) 1fr;gap:1.25rem;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:1rem}
-.card .stage{display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(90% 70% at 50% 40%,#2a3466,transparent 70%);min-height:150px}
+.card .stage{display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(90% 70% at 50% 40%,#4a3326,transparent 70%);min-height:150px}
 .card .stage.wide{align-items:center}
 .px.big{width:auto;height:auto;max-width:100%;max-height:230px;object-fit:contain;transform-origin:bottom}
 .px.blueprint{width:100%;height:auto;min-width:200px}
@@ -113,3 +115,27 @@ td.ok{color:var(--ok);white-space:nowrap}td.todo{color:var(--todo);white-space:n
 }
 @media (prefers-reduced-motion:no-preference){.tile{transition:border-color .15s}}
 @media (forced-colors:active){.tile,.card{border:1px solid CanvasText}}
+
+/* ---- Norse dada layer ---- */
+h1,h2,h3,.label,.brand,.kicker{font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Franklin Gothic Condensed",sans-serif;font-weight:400}
+h1{letter-spacing:.06em;text-shadow:.045em .045em 0 var(--gold)}
+h1::after{content:"ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ" / "";display:block;font:400 .28em/1.6 "Segoe UI Historic","Noto Sans Runic",serif;letter-spacing:.5em;color:var(--terra);text-shadow:none}
+.brand{letter-spacing:.2em}
+.brand::before{content:"";width:0}
+.top{border-bottom:0}
+/* tiles: pinned scraps, each a degree or two off true, with a bone strip down the left edge */
+.tile,.card,.item,.armour,.grid.enemies li,.grid.tiles li{border-radius:0}
+.tile{border:2px solid var(--line);border-left:8px solid var(--marble);box-shadow:5px 5px 0 #000}
+.tile-bosses{transform:rotate(-.5deg)}.tile-world{transform:rotate(.6deg)}.tile-gear{transform:rotate(-.4deg)}.tile-play{transform:rotate(.25deg)}
+.tile:hover{border-color:var(--gold);border-left-color:var(--gold)}
+.label{display:inline-block;align-self:flex-start;background:var(--marble);color:var(--ink);padding:.1em .5em;transform:rotate(-1.2deg);letter-spacing:.14em}
+.kicker{color:var(--terra)}
+.card{border:2px solid var(--line);border-left:8px solid var(--marble);box-shadow:5px 5px 0 #000}
+.card:nth-child(even){transform:rotate(.15deg)}
+.item,.grid.enemies li,.grid.tiles li{border:2px solid var(--line);box-shadow:3px 3px 0 #000}
+.armour{border:2px solid var(--gold);box-shadow:5px 5px 0 #000}
+.honest{border-left-color:var(--gold);border-radius:0;background:var(--panel2)}
+.num{color:var(--gold);font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;font-weight:400;font-size:3.4rem}
+.top nav a[aria-current=page]{border-bottom:3px solid var(--gold);background:var(--panel2)}
+@media (max-width:760px){.tile-bosses,.tile-world,.tile-gear,.tile-play,.card:nth-child(even){transform:none}.tile{border-left-width:6px;box-shadow:3px 3px 0 #000}h1::after{font-size:.3em;letter-spacing:.3em}.num{font-size:1.9rem}}
+@media (prefers-reduced-motion:reduce){.tile,.card{transform:none!important}}

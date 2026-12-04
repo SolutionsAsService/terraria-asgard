@@ -86,7 +86,7 @@
  },
  {
   "id": "Jotunn",
-  "name": "J\u00c3\u00b6tunn",
+  "name": "J\u00f6tunn",
   "sprite": "jotunn",
   "ai": "fighter",
   "size": [
@@ -223,7 +223,7 @@
     "max": 15
    }
   ],
-  "music_track": "asgard_ragnarok"
+  "music_track": "asgard_fenrir"
  },
  {
   "id": "Warg",
@@ -346,7 +346,7 @@
  },
  {
   "id": "Nidhogg",
-  "name": "Nidh\u00c3\u00b6gg",
+  "name": "Nidh\u00f6gg",
   "boss": true,
   "sprite": "boss:nidhogg",
   "size": [
@@ -410,7 +410,7 @@
     "max": 20
    }
   ],
-  "music_track": "asgard_ragnarok"
+  "music_track": "asgard_nidhogg"
  },
  {
   "id": "Surtr",
@@ -467,7 +467,7 @@
     "max": 25
    }
   ],
-  "music_track": "asgard_ragnarok"
+  "music_track": "asgard_surtr"
  },
  {
   "id": "Hel",
@@ -535,6 +535,6 @@
     "max": 30
    }
   ],
-  "music_track": "asgard_ragnarok"
+  "music_track": "asgard_hel"
  }
 ]

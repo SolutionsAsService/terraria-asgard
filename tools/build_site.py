@@ -76,15 +76,15 @@ def make_og(img_fns):
     from tlib import art
     from tlib.psprite import Canvas
     c = Canvas(600, 315)
-    c.rect(0, 0, 599, 314, (12, 16, 30, 255))
-    c.rect(0, 296, 599, 299, (226, 178, 74, 255))
+    c.rect(0, 0, 599, 314, (14, 13, 12, 255))
+    c.rect(0, 296, 599, 299, (224, 101, 74, 255))
     x = 10
     for b in BOSSES:
         spr = norse_reg.BOSSES[b["sprite"].split(":")[1]](0, *b.get("size", (100, 130)))
         c.paste(spr, x, 290 - spr.h)
         x += spr.w - 6
-    art.label(c, "ASGARD", 18, 14, (243, 234, 214, 255), 6)
-    art.label(c, "NORSE MYTHOS FOR TERRARIA", 20, 62, (226, 178, 74, 255), 2)
+    art.label(c, "ASGARD", 18, 14, (236, 228, 208, 255), 6)
+    art.label(c, "NORSE MYTHOS FOR TERRARIA", 20, 62, (224, 101, 74, 255), 2)
     png(c.scaled(2), "../og.png")
 
 
@@ -130,7 +130,7 @@ def page(slug, title, desc, body, current, ogimg="og.png"):
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
 {FAVICON}
-<meta name="theme-color" content="#120e0c">
+<meta name="theme-color" content="#0e0d0c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{E(full)}">
 <meta property="og:description" content="{E(desc)}">
@@ -315,11 +315,15 @@ def play_page(img, f):
       <tr><td>Armour sheets match Terraria's own layout</td><td class="ok">Measured</td></tr>
       <tr><td>Armour and sprites render correctly in the game client</td><td class="todo">Not yet checked</td></tr>
       <tr><td>{f['sounds']} custom sound effects: rendered and machine-checked (length, loudness, no clipping)</td><td class="ok">Measured</td></tr>
-      <tr><td>One boss theme ("Ragnarok") rendered and measured; how the sounds and music sound in the game</td><td class="todo">Not yet listened to</td></tr>
+      <tr><td>{f['themes']} boss themes, one per boss, rendered and measured (loop seam, loudness, no clipping); how the sounds and music sound in the game</td><td class="todo">Not yet listened to</td></tr>
       <tr><td>Boss balance, attack patterns, spawn rates, how the structures feel</td><td class="todo">Not yet played</td></tr>
     </tbody>
   </table>
   <p>Not built yet: trophies, biome music, custom walls, the Nine Realms as worlds.</p>
+</section>
+<section class="steps">
+  <h2>Listen</h2>
+  <p>Each boss has its own theme, written as a data score and rendered by code: {f['themes']} tracks in all. Play them, read the scores and see the loop measurements in the <a href="https://terraria-music.shadw.app/asgard">Terraria Music library</a>.</p>
 </section>
 """
 
@@ -344,6 +348,7 @@ def compute():
         "structures": fig("structures", len(STRUCTS), "count of content/structures.json"),
         "chests": fig("chests", chests, "sum of len(structs.build(st)['chests'])"),
         "items": fig("items", len([i for i in ITEMS.values() if i["kind"] != "tile"]), "content/items.json minus tile items, plus the armour pieces in content/armor.json"),
+        "themes": fig("boss themes", len({n["music_track"] for n in BOSSES if n.get("music_track")}), "distinct music_track values on bosses in content/npcs.json"),
         "tml": tml,
         "sounds": sounds,
     }

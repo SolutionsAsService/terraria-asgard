@@ -1,5 +1,230 @@
 [
  {
+  "duration_s": 33.1,
+  "peak_dbfs": -3.57,
+  "dc": 0.0,
+  "lufs": -16.0,
+  "seam_jump": 0.000374,
+  "seam_ratio": 0.086,
+  "seam_level_db": [
+   -32.1,
+   -21.4
+  ],
+  "rms_db_min": -34.2,
+  "rms_db_max": -16.1,
+  "quiet_seconds": 0,
+  "id": "asgard_fenrir",
+  "info": {
+   "loop_s": 33.1,
+   "bars": 16,
+   "sections": [
+    {
+     "name": "intro",
+     "start_bar": 1,
+     "bars": 2,
+     "start_s": 0.0,
+     "end_s": 4.14,
+     "key": "D",
+     "mode": "phrygian"
+    },
+    {
+     "name": "A",
+     "start_bar": 3,
+     "bars": 4,
+     "start_s": 4.14,
+     "end_s": 12.41,
+     "key": "D",
+     "mode": "phrygian"
+    },
+    {
+     "name": "B",
+     "start_bar": 7,
+     "bars": 4,
+     "start_s": 12.41,
+     "end_s": 20.69,
+     "key": "D",
+     "mode": "phrygian"
+    },
+    {
+     "name": "A2",
+     "start_bar": 11,
+     "bars": 4,
+     "start_s": 20.69,
+     "end_s": 28.97,
+     "key": "D",
+     "mode": "phrygian"
+    },
+    {
+     "name": "rest",
+     "start_bar": 15,
+     "bars": 2,
+     "start_s": 28.97,
+     "end_s": 33.1,
+     "key": "D",
+     "mode": "phrygian"
+    }
+   ],
+   "notes": 421,
+   "wet_ratio": 0.02,
+   "gain_db": -5.0
+  },
+  "render_s": 12.5,
+  "files": {
+   "wav": 4237284
+  },
+  "summary": "### The Bound Wolf\n\nA hunting 4/4 in D phrygian: low strings, a driving kick and a wooden flute that snarls up the scale.\n\n- Key and mode: D phrygian; tempo 116 bpm; 4/4; length 0:33 (16 bars), loops seamlessly.\n- Instruments: wflute, bowed, bass, brush/shaker/kick, pizz.\n- Motif (degrees 1 b2 1 5,, in note names): D4 D4 D4 A3.\n- Form: bars 1-2 (0:00) intro; bars 3-6 (0:04) A; bars 7-10 (0:12) B; bars 11-14 (0:20) A2; bars 15-16 (0:28) rest.\n- Main melody opening (a): D4 D4 D4 A3 D4 E4 D4 D4 D4 D4 ...\n"
+ },
+ {
+  "duration_s": 49.98,
+  "peak_dbfs": -4.65,
+  "dc": 0.0,
+  "lufs": -18.0,
+  "seam_jump": 0.005739,
+  "seam_ratio": 0.403,
+  "seam_level_db": [
+   -28.3,
+   -28.5
+  ],
+  "rms_db_min": -28.5,
+  "rms_db_max": -16.9,
+  "quiet_seconds": 0,
+  "id": "asgard_hel",
+  "info": {
+   "loop_s": 49.98,
+   "bars": 16,
+   "sections": [
+    {
+     "name": "intro",
+     "start_bar": 1,
+     "bars": 2,
+     "start_s": 0.0,
+     "end_s": 6.21,
+     "key": "B",
+     "mode": "aeolian"
+    },
+    {
+     "name": "A",
+     "start_bar": 3,
+     "bars": 4,
+     "start_s": 6.21,
+     "end_s": 18.62,
+     "key": "B",
+     "mode": "aeolian"
+    },
+    {
+     "name": "B",
+     "start_bar": 7,
+     "bars": 4,
+     "start_s": 18.62,
+     "end_s": 31.03,
+     "key": "B",
+     "mode": "aeolian"
+    },
+    {
+     "name": "A2",
+     "start_bar": 11,
+     "bars": 4,
+     "start_s": 31.03,
+     "end_s": 43.45,
+     "key": "B",
+     "mode": "aeolian"
+    },
+    {
+     "name": "rest",
+     "start_bar": 15,
+     "bars": 2,
+     "start_s": 43.45,
+     "end_s": 49.98,
+     "key": "B",
+     "mode": "aeolian"
+    }
+   ],
+   "notes": 104,
+   "wet_ratio": 0.847,
+   "gain_db": -2.5
+  },
+  "render_s": 21.3,
+  "files": {
+   "wav": 6397616
+  },
+  "summary": "### Niflheim\n\nA slow waltz in B aeolian: a cold singing bowl, bowed strings and a lone musicbox in the frost.\n\n- Key and mode: B aeolian; tempo 58 bpm; 3/4; length 0:49 (16 bars), loops seamlessly.\n- Instruments: musicbox, bowed, glass, bass, brush/shaker/kick.\n- Motif (degrees 5 3 1 b7,, in note names): F#4 D4 B3 G#3.\n- Form: bars 1-2 (0:00) intro; bars 3-6 (0:06) A; bars 7-10 (0:18) B; bars 11-14 (0:31) A2; bars 15-16 (0:43) rest.\n- Main melody opening (a): F#4 D4 B3 G#3 G3 B3 A3 ...\n"
+ },
+ {
+  "duration_s": 53.68,
+  "peak_dbfs": -6.57,
+  "dc": 0.0,
+  "lufs": -17.0,
+  "seam_jump": 0.001911,
+  "seam_ratio": 0.403,
+  "seam_level_db": [
+   -30.5,
+   -34.2
+  ],
+  "rms_db_min": -33.4,
+  "rms_db_max": -18.5,
+  "quiet_seconds": 0,
+  "id": "asgard_nidhogg",
+  "info": {
+   "loop_s": 53.68,
+   "bars": 16,
+   "sections": [
+    {
+     "name": "intro",
+     "start_bar": 1,
+     "bars": 2,
+     "start_s": 0.0,
+     "end_s": 6.67,
+     "key": "F",
+     "mode": "phrygian"
+    },
+    {
+     "name": "A",
+     "start_bar": 3,
+     "bars": 4,
+     "start_s": 6.67,
+     "end_s": 20.0,
+     "key": "F",
+     "mode": "phrygian"
+    },
+    {
+     "name": "B",
+     "start_bar": 7,
+     "bars": 4,
+     "start_s": 20.0,
+     "end_s": 33.33,
+     "key": "F",
+     "mode": "phrygian"
+    },
+    {
+     "name": "A2",
+     "start_bar": 11,
+     "bars": 4,
+     "start_s": 33.33,
+     "end_s": 46.67,
+     "key": "F",
+     "mode": "phrygian"
+    },
+    {
+     "name": "rest",
+     "start_bar": 15,
+     "bars": 2,
+     "start_s": 46.67,
+     "end_s": 53.68,
+     "key": "F",
+     "mode": "phrygian"
+    }
+   ],
+   "notes": 156,
+   "wet_ratio": 0.421,
+   "gain_db": -7.4
+  },
+  "render_s": 22.7,
+  "files": {
+   "wav": 6871512
+  },
+  "summary": "### Roots of Yggdrasil\n\nA slow 4/4 in F phrygian: a drone of bowed strings, a gnawing bass and glass chimes high in the branches.\n\n- Key and mode: F phrygian; tempo 72 bpm; 4/4; length 0:53 (16 bars), loops seamlessly.\n- Instruments: ocarina, bowed, bass, brush/shaker/kick, glass.\n- Motif (degrees 1 b2 b3 b2, in note names): F4 F4 G4 F4.\n- Form: bars 1-2 (0:00) intro; bars 3-6 (0:06) A; bars 7-10 (0:20) B; bars 11-14 (0:33) A2; bars 15-16 (0:46) rest.\n- Main melody opening (a): F4 F4 F4 G4 F4 F4 Eb4 C4 F4 ...\n"
+ },
+ {
   "duration_s": 40.0,
   "peak_dbfs": -4.97,
   "dc": 0.0,
@@ -68,10 +293,85 @@
    "wet_ratio": 0.06,
    "gain_db": -6.2
   },
-  "render_s": 7.6,
+  "render_s": 12.6,
   "files": {
    "wav": 5120044
   },
   "summary": "### Ragnarok\n\nBoss theme: a heavy 4/4 in E aeolian, bowed low strings, a horn-like ocarina lead, kick and shaker.\n\n- Key and mode: E aeolian; tempo 96 bpm; 4/4; length 0:40 (16 bars), loops seamlessly.\n- Instruments: ocarina, bowed, bass, brush/shaker/kick, harp.\n- Motif (degrees 1 1 b3 5,, in note names): E4 E4 F#4 B3.\n- Form: bars 1-2 (0:00) intro; bars 3-6 (0:05) A; bars 7-10 (0:15) B; bars 11-14 (0:25) A2; bars 15-16 (0:35) rest.\n- Main melody opening (a): E4 E4 F#4 B4 A4 G4 E4 C#4 E4 F#4 ...\n"
+ },
+ {
+  "duration_s": 30.48,
+  "peak_dbfs": -2.17,
+  "dc": 1e-06,
+  "lufs": -15.0,
+  "seam_jump": 0.000322,
+  "seam_ratio": 0.059,
+  "seam_level_db": [
+   -36.1,
+   -21.7
+  ],
+  "rms_db_min": -33.0,
+  "rms_db_max": -14.6,
+  "quiet_seconds": 0,
+  "id": "asgard_surtr",
+  "info": {
+   "loop_s": 30.48,
+   "bars": 16,
+   "sections": [
+    {
+     "name": "intro",
+     "start_bar": 1,
+     "bars": 2,
+     "start_s": 0.0,
+     "end_s": 3.81,
+     "key": "A",
+     "mode": "harmonic_minor"
+    },
+    {
+     "name": "A",
+     "start_bar": 3,
+     "bars": 4,
+     "start_s": 3.81,
+     "end_s": 11.43,
+     "key": "A",
+     "mode": "harmonic_minor"
+    },
+    {
+     "name": "B",
+     "start_bar": 7,
+     "bars": 4,
+     "start_s": 11.43,
+     "end_s": 19.05,
+     "key": "A",
+     "mode": "harmonic_minor"
+    },
+    {
+     "name": "A2",
+     "start_bar": 11,
+     "bars": 4,
+     "start_s": 19.05,
+     "end_s": 26.67,
+     "key": "A",
+     "mode": "harmonic_minor"
+    },
+    {
+     "name": "rest",
+     "start_bar": 15,
+     "bars": 2,
+     "start_s": 26.67,
+     "end_s": 30.48,
+     "key": "A",
+     "mode": "harmonic_minor"
+    }
+   ],
+   "notes": 463,
+   "wet_ratio": 0.028,
+   "gain_db": -6.2
+  },
+  "render_s": 9.1,
+  "files": {
+   "wav": 3900996
+  },
+  "summary": "### Muspelheim Burns\n\nA fast 4/4 in A harmonic minor: an anvil of kicks, a piano ostinato and a pounding bass under a bowed horn.\n\n- Key and mode: A harmonic_minor; tempo 126 bpm; 4/4; length 0:30 (16 bars), loops seamlessly.\n- Instruments: ocarina, bowed, bass, brush/shaker/kick, piano.\n- Motif (degrees 1 3 5 #7, in note names): A3 C4 E4 A4.\n- Form: bars 1-2 (0:00) intro; bars 3-6 (0:03) A; bars 7-10 (0:11) B; bars 11-14 (0:19) A2; bars 15-16 (0:26) rest.\n- Main melody opening (a): A3 C4 E4 A4 A4 G#4 E4 F4 E4 D4 ...\n"
  }
 ]

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """check_site: proves the static site is deployable and true. Exit 0 only if every check passes.
-  - every relative href/src resolves to a file in site/; no absolute /paths; external links only to the repo and the canonical domain
+  - every relative href/src resolves to a file in site/; no absolute /paths; external links only to the repo, the canonical domain and the music library
   - every page links the favicon (relative), has a title, a description and a canonical on the shadw.app domain
   - root vercel.json and site/vercel.json carry the deploy-ready settings; the root index.html redirects and links the favicon
   - every figure in site/figures.json is re-derived from content/*.json and matches
@@ -45,7 +45,7 @@ for page in sorted(SITE.glob("*.html")):
     p.feed(txt)
     for tag, k, v in p.refs:
         if v.startswith(("http://", "https://")):
-            if not (v.startswith("https://github.com/SolutionsAsService/terraria-asgard") or v.startswith("https://terraria-asgard.shadw.app/")):
+            if not (v.startswith("https://github.com/SolutionsAsService/terraria-asgard") or v.startswith("https://terraria-asgard.shadw.app/") or v.startswith("https://terraria-music.shadw.app/")):
                 err(f"{page.name}: external link {v}")
             continue
         if v.startswith(("#", "mailto:", "data:")):
@@ -98,7 +98,7 @@ sts = json.loads((ROOT / "content/structures.json").read_text(encoding="utf-8"))
 sys.path.insert(0, str(ROOT / "tools/shadwtmod"))
 from tlib import structs  # noqa: E402
 truth = {"sounds": len(json.loads((ROOT / "content/sounds.json").read_text(encoding="utf-8"))["sounds"]), "bosses": sum(1 for n in npcs if n.get("boss")), "enemies": sum(1 for n in npcs if not n.get("boss")), "structures": len(sts),
-         "chests": sum(len(structs.build(s)["chests"]) for s in sts), "items": sum(1 for i in items if i["kind"] != "tile") + sum(len(a["pieces"]) for a in json.loads((ROOT / "content/armor.json").read_text(encoding="utf-8")))}
+         "boss themes": len({n["music_track"] for n in npcs if n.get("boss") and n.get("music_track")}), "chests": sum(len(structs.build(s)["chests"]) for s in sts), "items": sum(1 for i in items if i["kind"] != "tile") + sum(len(a["pieces"]) for a in json.loads((ROOT / "content/armor.json").read_text(encoding="utf-8")))}
 for f in json.loads((SITE / "figures.json").read_text()):
     if truth.get(f["label"]) != f["value"]:
         err(f"figure {f['label']}: site says {f['value']}, data says {truth.get(f['label'])}")
