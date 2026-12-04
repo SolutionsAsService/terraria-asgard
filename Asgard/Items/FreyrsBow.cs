@@ -22,7 +22,7 @@ namespace Asgard.Items
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.knockBack = 2.5f;
-            Item.UseSound = SoundID.Item5;
+            Item.UseSound = new SoundStyle("Asgard/Sounds/bow_freyr");
             Item.autoReuse = true;
             Item.shoot = ProjectileID.WoodenArrowFriendly;
             Item.shootSpeed = 14.0f;

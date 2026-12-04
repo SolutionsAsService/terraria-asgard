@@ -4,7 +4,7 @@ The Norse world in Terraria (tModLoader), ported from the Minecraft mod
 [minecraft-asgard](https://github.com/SolutionsAsService/minecraft-asgard). Built with the SHADW modding stack
 ([shadw-modding](https://github.com/SolutionsAsService/shadw-modding), adapter `terraria-tmodloader`); content is data in `content/*.json`.
 
-## What is in it (v0.2.0)
+## What is in it (v0.3.0)
 
 | | |
 |---|---|
@@ -15,7 +15,9 @@ The Norse world in Terraria (tModLoader), ported from the Minecraft mod
 | Creatures | Draugr, Troll, Jötunn, Warg, Valkyrie, Odin's Raven, Ratatoskr and Sleipnir (passive critters), and four bosses, each with a summon item and treasure bag: **Fenrir** (Broken Chain), **Nidhögg** (Gnawed Root), **Surtr** (Muspel Brand), **Hel** (Hel's Summons) |
 | World | **Yggdrasil** (a 75-wide, 90-tall hollow world tree with a rope climb, branches, a crown hall and a root well), **Valhalla Hall** (surface temple) and **Hel's Hollow** (underground labyrinth); nine Norse tile types |
 
-Not ported: armour (the adapter cannot make equip sheets yet), offering altars (it has no interactive tiles; the god blessings are the ten potions, brewed from the offerings), and the Nine Realms as separate worlds. Sleipnir is a passive critter, not a mount. Fenrir still uses the Cerberus sprite; every other creature and boss has its own Norse sprite, drawn for this mod (`tools/shadwtmod/tlib/norse.py`), and the Sleipnir sprite is the roughest of them.
+Five armour sets (Draugr, Warg Hunter's, Einherjar, Valkyrie, Helheim Shroud) from `content/armor.json`, 49 synthesised sounds (`content/sounds.json`) for every weapon, summon, potion, creature and boss, and one boss theme, "Ragnarok" (`content/music/asgard_ragnarok.json`, gdada gdmusic), for the four bosses.
+Not ported: offering altars (no interactive tiles; the god blessings are the ten potions), the Nine Realms as separate worlds, a Sleipnir mount (it is a passive critter).
+A static site built from the mod's data is in `site/` (`python3 tools/build_site.py`, `python3 tools/check_site.py`); it is meant for https://terraria-asgard.shadw.app/ and is not deployed.
 
 ## Use it
 
@@ -37,3 +39,11 @@ python3 tools/shadwtmod/tmod.py . gen|lint|check|preview
   Fixed in the generator.
 - **Not tested:** a client joining, combat, the boss fight, recipes in the crafting UI, the look of the structures in game, and multiplayer. The
   headless server has no Terraria game files, so nothing was rendered.
+
+
+## Verification (2026-12-03, v0.3.0)
+
+- **Real tModLoader 2026.10.3.1, dedicated server** (`tools/boot-test.sh` or gdada `tmod_test.py`): packages with 0 errors, loads, listens, and the log shows `PLACED ValhallaHall ... chests=5`, `PLACED HelsHollow ... chests=8`, `PLACED Yggdrasil ... chests=4`. Run again after the sounds and music were added.
+- **Measured only:** `armor check` (5 sets inside the vanilla envelope), `preview/sfx-report.json` (49 sounds: length, loudness, clipping), `preview/music-report.json`, the stub compile, `tools/check_site.py`.
+- **Unverified:** how any sprite, armour piece, sound or the music looks and sounds in the game client (a dedicated server draws and plays nothing); boss balance; combat; multiplayer; the Sleipnir sprite is the roughest.
+- **Not done this run:** new sprites (the 2026-11 round-2 art stands) and new content: the roster is already large (62 items, 8 creatures, 4 bosses, 3 structures); only generator sync, sounds, music, boot test, CI and the site were added.

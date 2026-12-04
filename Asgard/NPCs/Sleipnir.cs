@@ -23,8 +23,8 @@ namespace Asgard.NPCs
             NPC.damage = 0;
             NPC.defense = 0;
             NPC.lifeMax = 40;
-            NPC.HitSound = SoundID.NPCHit1;
-            NPC.DeathSound = SoundID.NPCDeath1;
+            NPC.HitSound = new SoundStyle("Asgard/Sounds/sleipnir_hit");
+            NPC.DeathSound = new SoundStyle("Asgard/Sounds/sleipnir_death");
             NPC.knockBackResist = 0.5f;
             NPC.friendly = true;
             NPC.aiStyle = NPCAIStyleID.Passive;

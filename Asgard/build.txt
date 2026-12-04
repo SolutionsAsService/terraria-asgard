@@ -1,4 +1,4 @@
 displayName = Asgard
 author = SolutionsAsService
-version = 0.2.0
+version = 0.3.0
 buildIgnore = *.csproj, *.user, obj\*, bin\*, .vs\*

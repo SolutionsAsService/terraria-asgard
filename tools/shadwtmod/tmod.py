@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from tlib import armor as armor_, art, cs, guild, metrics as metrics_, norse, norse_reg, psprite as ps, pyramid, sprites2 as s2, structs  # noqa: E402
+from tlib import armor as armor_, art, cs, guild, metrics as metrics_, norse, norse_reg, psprite as ps, pyramid, sfx, stage as stage_, sprites2 as s2, sprites3 as s3, sprites4 as s4, structs  # noqa: E402
 
 KNOWN = {  # vanilla names the generator relies on and is confident exist; anything else is reported as unverified
     "ItemID": {"BottledWater", "StoneBlock", "Obsidian", "Leather", "Feather", "Cobweb", "Gel", "Lens", "GoldBar", "IronBar", "Silk", "Cactus", "SandBlock", "Sandstone", "Bone", "LifeCrystal", "HealingPotion", "GreaterHealingPotion", "LesserHealingPotion", "SoulofFlight", "SoulofNight", "SoulofLight",
@@ -30,7 +30,7 @@ KNOWN = {  # vanilla names the generator relies on and is confident exist; anyth
                "GoldCoin", "SilverCoin", "PlatinumBar", "Torch", "Wood", "Chain", "Rope", "CopperCoin", "BlueSlime", "Spike", "ManaPotion", "GreaterManaPotion", "Fireblossom", "Daybloom", "SpelunkerPotion", "IronskinPotion", "SwiftnessPotion", "AncientCloth"},
     "NPCID": {"Bunny", "Guide", "BlueSlime", "Zombie", "CaveBat", "Mummy", "DarkMummy", "LightMummy", "Skeleton", "Ghost", "Tumbleweed", "Antlion", "WalkingAntlion", "Vulture", "Wraith", "Mimic", "Pixie"},
     "TileID": {"Bottles", "Rope", "Grass", "Dirt", "Stone", "Anvils", "Sandstone", "HardenedSand", "Sand", "Platforms", "Spikes", "Torches", "Containers", "WorkBenches", "Furnaces", "MythrilAnvil", "AdamantiteForge", "DemonAltar"},
-    "DustID": {"Sand", "Torch", "IceTorch", "Gold", "BlueTorch", "YellowTorch", "Stone", "Fire", "Smoke"},
+    "DustID": {"Sand", "Torch", "IceTorch", "Gold", "BlueTorch", "YellowTorch", "Stone", "Smoke"},
     "MusicID": {"Boss1", "Boss2", "Boss3", "Boss4", "Boss5", "Eclipse", "TheTowers", "LunarBoss", "PlanteraBattle"},
     "SoundID": {"Item1", "Item3", "Item5", "Item8", "Item14", "Item20", "Item43", "NPCHit1", "NPCHit54", "NPCDeath1", "NPCDeath6", "Roar", "Tink"},
     "WallID": {"SandstoneBrick", "GrayBrick", "Wood"},
@@ -73,6 +73,7 @@ class Mod:
         self.guild = jread(c / "guild.json")
         self.townnpcs = jread(c / "townnpcs.json") or []
         self.armor = jread(c / "armor.json") or []
+        self.sounds = jread(c / "sounds.json") or {}
         self.out = self.root / self.name
 
     # all the items a tile contributes (the placeable block) join the item list
@@ -245,6 +246,7 @@ def lint(m):
         if not str(t.get("pattern")).startswith("n:") and t.get("pattern") not in ("brick", "golden", "hieroglyph", "lapis", "marble", "blackmarble", "meander", "bronze", "timber", "shingle", "moss", "weathered"):
             errors.append(f"tile {t['id']}: unknown pattern {t.get('pattern')}")
     errors += armor_.lint(m.armor, items)
+    errors += sound_lint(m.sounds)
     errors += lint_guild(m, items, npcs)
     # structures: every room reachable, chests placed, tiles and spawn areas exist
     sids = {x["id"] for x in m.structs}
@@ -283,6 +285,89 @@ def lint(m):
 
 
 # ---------------------------------------------------------------- sprites
+def sound_lint(sp):
+    """content/sounds.json: {"sounds": [{id, recipe, ...}], "map": {"default" or a class id: {"SoundID.X": "<sound id>"}}}."""
+    errs = []
+    ids = [x.get("id") for x in sp.get("sounds", [])]
+    for x in sp.get("sounds", []):
+        if x.get("recipe") not in sfx.RECIPES:
+            errs.append(f"sound {x.get('id')}: unknown recipe {x.get('recipe')} (known: {', '.join(sorted(sfx.RECIPES))})")
+        if not re.fullmatch(r"[a-z][a-z0-9_]{1,40}", str(x.get("id", ""))):
+            errs.append(f"sound id '{x.get('id')}' must be snake_case")
+    if len(ids) != len(set(ids)):
+        errs.append("sounds.json repeats a sound id")
+    for cls, mp in sp.get("map", {}).items():
+        for vid, sid in mp.items():
+            if not vid.startswith("SoundID."):
+                errs.append(f"sound map {cls}: '{vid}' is not a SoundID.* name")
+            if sid not in ids:
+                errs.append(f"sound map {cls}: '{vid}' -> unknown sound '{sid}'")
+    return errs
+
+
+def apply_sounds(files, sp):
+    """Swap vanilla SoundID.X in the generated C# for the mod's own sounds: the class's map first, then the default map."""
+    mp = sp.get("map", {})
+    for rel in list(files):
+        if not rel.endswith(".cs"):
+            continue
+        cls = rel.rsplit("/", 1)[-1][:-3]
+        table = dict(mp.get("default", {}))
+        table.update(mp.get(cls, {}))
+        if not table:
+            continue
+        text = files[rel]
+        for vid, sid in table.items():
+            text = re.sub(re.escape(vid) + r"\b", f'new SoundStyle("Khemet/Sounds/{sid}")', text)
+        files[rel] = text
+
+
+def write_sounds(m, out):
+    """Render content/sounds.json into <mod>/Sounds/*.wav. Rendering is slow and last-bit float differences between machines would change the files, so a lock file
+    (the hash of the specs and of the synthesiser) decides: same hash and the files exist means keep them."""
+    import hashlib
+    sp = m.sounds
+    if not sp.get("sounds"):
+        return
+    d = out / "Sounds"
+    key = hashlib.sha1((json.dumps(sp["sounds"], sort_keys=True) + Path(sfx.__file__).read_text(encoding="utf-8").replace(chr(13), "")).encode()).hexdigest()
+    lock = d / "sfx.lock"
+    if lock.exists() and lock.read_text().strip() == key and all((d / f"{x['id']}.wav").exists() for x in sp["sounds"]):
+        return
+    d.mkdir(parents=True, exist_ok=True)
+    ok, rep = sfx.render_bank(sp["sounds"], d)
+    (m.root / "preview").mkdir(exist_ok=True)
+    (d / "sfx-report.json").replace(m.root / "preview" / "sfx-report.json")                    # the measurements are a preview, not part of the mod package
+    bad = [r for r in rep if not r["pass"]]
+    if bad:
+        raise SpecError("sound check failed: " + "; ".join(f"{r['id']}: {', '.join(r['failed'])}" for r in bad))
+    lock.write_text(key + chr(10))
+
+
+def write_music(m, out):
+    """Render content/music/*.json (gdmusic scores) into <mod>/Music/<id>.wav. Needs numpy and the gdada tools/music package (GDMUSIC_DIR, default a sibling gdada checkout);
+    a lock file (hash of the scores) keeps the committed files when nothing changed, so CI and machines without numpy still work."""
+    import hashlib, os, subprocess
+    scores = sorted((m.root / "content" / "music").glob("*.json"))
+    if not scores:
+        return
+    d = out / "Music"
+    ids = [json.loads(x.read_text(encoding="utf-8"))["meta"]["id"] for x in scores]
+    key = hashlib.sha1("".join(x.read_text(encoding="utf-8").replace(chr(13), "") for x in scores).encode()).hexdigest()
+    lock = d / "music.lock"
+    if lock.exists() and lock.read_text().strip() == key and all((d / f"{i}.wav").exists() for i in ids):
+        return
+    gd = Path(os.environ.get("GDMUSIC_DIR", str(m.root.parent / "gdada" / "tools" / "music")))
+    if not (gd / "gdmusic").exists():
+        raise SpecError("content/music changed but gdmusic was not found: set GDMUSIC_DIR to gdada/tools/music (needs numpy)")
+    d.mkdir(parents=True, exist_ok=True)
+    (m.root / "preview").mkdir(exist_ok=True)
+    r = subprocess.run([sys.executable, "-m", "gdmusic", "render", *[str(x) for x in scores], "--out", str(d), "--formats", "wav", "--report", str(m.root / "preview" / "music-report.json")], cwd=str(gd), capture_output=True, text=True)
+    if r.returncode:
+        raise SpecError("music render failed: " + (r.stderr or r.stdout)[-400:])
+    lock.write_text(key + chr(10))
+
+
 def snake(name):
     """MjolnirHammer -> mjolnir_hammer: the registry key a Norse sprite is found under when the content says n:auto."""
     return re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()
@@ -313,6 +398,7 @@ def item_sprite(it):
         "lens": lambda: s2.item_lens(p), "medal": lambda: s2.item_medal(p, a), "compass": lambda: s2.item_compass(p),
         "eye": lambda: s2.a_eye(p, a), "cloak": lambda: s2.a_cloak(p), "disc": lambda: s2.a_disc(p), "scales": lambda: s2.s_scales(p, a), "relic": lambda: s2.s_relic(p, a), "offering": lambda: s2.s_offering(p, a),
     }
+    table.update({k: (lambda f=f: f(p, a)) for k, f in s4.TABLE.items()})
     if sp not in table:
         raise SpecError(f"item {it.get('id')}: unknown sprite {sp}")
     return table[sp]()
@@ -337,10 +423,10 @@ def tile_canvas(t):
     return table[pat]()
 
 
-ENEMY_FRAMES = {"cobra": (s2.enemy_cobra, 3), "guardian": (s2.enemy_guardian, 3), "scarab": (s2.enemy_scarab, 4), "fox": (s2.critter_fox, 7), "moonfox": (s2.critter_moonfox, 7), "deer": (s2.critter_deer, 7), "hedgehog": (s2.critter_hedgehog, 7), "frog": (s2.critter_frog, 7), "hoplite": (s2.enemy_hoplite, 3), "satyr": (s2.enemy_satyr, 3),
-                "cyclops": (s2.enemy_cyclops, 3), "bird": (s2.enemy_bird, 4), "snake": (s2.enemy_snake, 3),
+ENEMY_FRAMES = {"cobra": (s2.enemy_cobra, 3), "guardian": (s2.enemy_guardian, 3), "scarab": (s2.enemy_scarab, 4), "fox": (s2.critter_fox, 7), "moonfox": (s2.critter_moonfox, 7), "deer": (s2.critter_deer, 7), "hedgehog": (s2.critter_hedgehog, 7), "frog": (s2.critter_frog, 7), "hoplite": (s3.lit(s2.enemy_hoplite, skin="#d09a68"), 3), "satyr": (s3.lit(s2.enemy_satyr, skin="#b87850"), 3),
+                "cyclops": (s3.lit(s2.enemy_cyclops, skin="#8a9aa0"), 3), "bird": (s3.lit(s2.enemy_bird), 4), "snake": (s3.lit(s2.enemy_snake, (130, 255, 170)), 3),
                 "warg": (norse.enemy_warg, 3), "valkyrie": (norse.enemy_valkyrie, 4), "squirrel": (norse.critter_squirrel, 7), "sleipnir": (norse.critter_sleipnir, 7)}
-BOSS_FNS = {"forgotten": s2.boss_forgotten, "anubis": s2.boss_anubis, "sun": s2.boss_sun, "minotaur": s2.boss_minotaur, "medusa": s2.boss_medusa, "zeus": s2.boss_zeus, "cerberus": s2.boss_cerberus, "hydra": s2.boss_hydra, "nidhogg": norse.boss_nidhogg, "surtr": norse.boss_surtr, "hel": norse.boss_hel}
+BOSS_FNS = {"forgotten": s2.boss_forgotten, "anubis": s2.boss_anubis, "sun": s2.boss_sun, "minotaur": s3.boss_minotaur, "medusa": s3.boss_medusa, "zeus": s3.boss_zeus, "cerberus": s3.boss_cerberus, "hydra": s3.boss_hydra, "nidhogg": norse.boss_nidhogg, "surtr": norse.boss_surtr, "hel": norse.boss_hel}
 
 
 def nframes(n):
@@ -393,6 +479,8 @@ def proj_sprite(p):
         sp = p["sprite_v1"]
     if isinstance(sp, str) and sp.startswith("n:"):
         return norse_reg.PROJ[sp[2:]](p)
+    if sp == "wave":
+        return s4.proj_wave(pa)
     if sp == "ray":
         return s2.proj_ray(pa)
     if sp == "bolt":
@@ -469,6 +557,8 @@ def gen(m):
         idx = hj.rfind("\t}\n}")
         hj = hj[:idx] + armor_.hjson_setbonus(m.armor) + "\n" + hj[idx:] + "\n"
         files["Localization/en-US_Mods.Khemet.hjson"] = hj
+    if m.sounds:
+        apply_sounds(files, m.sounds)
     meta = m.meta
     files["build.txt"] = f"displayName = {meta.get('display', ns)}\nauthor = {meta.get('author', 'SolutionsAsService')}\nversion = {meta.get('version', '0.1.0')}\nbuildIgnore = *.csproj, *.user, obj\\*, bin\\*, .vs\\*\n"
     files["description.txt"] = meta.get("description", ns) + "\n"
@@ -511,11 +601,30 @@ def gen(m):
         buff_sprite(bf).save(out / f"Buffs/{bf['id']}.png")
     for rel, canvas in armor_.generate(m.armor, out).items():
         canvas.save(out / rel)
+    write_sounds(m, out)
+    write_music(m, out)
     ps.item_ankh(ps.pal("gold"), 80, 80).save(out / "icon.png")
     return len(files)
 
 
 # ---------------------------------------------------------------- preview
+def stage_build(m):
+    """preview/stage.html: the sprites in context (see tlib/stage.py). Needs the generated mod folder, so `gen` runs first."""
+    tmp = m.root / "build" / "stage"
+    tmp.mkdir(parents=True, exist_ok=True)
+
+    def tile_png(t):
+        p = tmp / f"{t['id']}.png"
+        tile_canvas(t).save(p)
+        return p
+
+    def armor_sheets(st):
+        return {part: m.out / f"Items/{st['pieces'][slot]['id']}_{part.capitalize()}.png" for part, slot in (("head", "head"), ("body", "body"), ("legs", "legs"))}
+
+    (m.root / "preview").mkdir(exist_ok=True)
+    return stage_.build(m, m.root / "preview", nframes, tile_png, armor_sheets)
+
+
 def preview(m):
     pv = m.root / "preview"
     pv.mkdir(exist_ok=True)
@@ -779,6 +888,7 @@ def main(argv):
             return 0
         if cmd == "preview":
             print("wrote", preview(m))
+            print("wrote", stage_build(m))
             return 0
         if cmd == "check":
             ok, n, unverified = check(m)

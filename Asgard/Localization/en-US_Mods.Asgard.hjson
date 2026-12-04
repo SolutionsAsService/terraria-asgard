@@ -390,7 +390,7 @@ Mods: {
 				DisplayName: '''Troll'''
 			}
 			Jotunn: {
-				DisplayName: '''Jötunn'''
+				DisplayName: '''JÃ¶tunn'''
 			}
 			OdinsRaven: {
 				DisplayName: '''Odin's Raven'''
@@ -411,7 +411,7 @@ Mods: {
 				DisplayName: '''Sleipnir'''
 			}
 			Nidhogg: {
-				DisplayName: '''Nidhögg'''
+				DisplayName: '''NidhÃ¶gg'''
 			}
 			Surtr: {
 				DisplayName: '''Surtr, Lord of Muspelheim'''

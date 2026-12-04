@@ -16,7 +16,7 @@ namespace Asgard.Tiles
             Main.tileBlockLight[Type] = true;
             AddMapEntry(new Color(216, 176, 48));
             DustType = DustID.GoldCoin;
-            HitSound = SoundID.Tink;
+            HitSound = new SoundStyle("Asgard/Sounds/rune_tink");
             MineResist = 2.0f;
             MinPick = 0;
         }

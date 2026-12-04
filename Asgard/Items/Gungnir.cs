@@ -21,7 +21,7 @@ namespace Asgard.Items
             Item.useAnimation = 22;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.knockBack = 6.0f;
-            Item.UseSound = SoundID.Item1;
+            Item.UseSound = new SoundStyle("Asgard/Sounds/swing_gungnir");
             Item.autoReuse = true;
         }
 

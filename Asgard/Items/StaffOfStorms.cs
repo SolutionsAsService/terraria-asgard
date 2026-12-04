@@ -23,7 +23,7 @@ namespace Asgard.Items
             Item.useAnimation = 28;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 5.0f;
-            Item.UseSound = SoundID.Item43;
+            Item.UseSound = new SoundStyle("Asgard/Sounds/storm_staff");
             Item.autoReuse = true;
             Item.shoot = ModContent.ProjectileType<Projectiles.ThorBolt>();
             Item.shootSpeed = 14.0f;

@@ -1,0 +1,77 @@
+[
+ {
+  "duration_s": 40.0,
+  "peak_dbfs": -4.97,
+  "dc": 0.0,
+  "lufs": -16.0,
+  "seam_jump": 0.001077,
+  "seam_ratio": 0.317,
+  "seam_level_db": [
+   -31.2,
+   -27.9
+  ],
+  "rms_db_min": -37.8,
+  "rms_db_max": -16.3,
+  "quiet_seconds": 0,
+  "id": "asgard_ragnarok",
+  "info": {
+   "loop_s": 40.0,
+   "bars": 16,
+   "sections": [
+    {
+     "name": "intro",
+     "start_bar": 1,
+     "bars": 2,
+     "start_s": 0.0,
+     "end_s": 5.0,
+     "key": "E",
+     "mode": "aeolian"
+    },
+    {
+     "name": "A",
+     "start_bar": 3,
+     "bars": 4,
+     "start_s": 5.0,
+     "end_s": 15.0,
+     "key": "E",
+     "mode": "aeolian"
+    },
+    {
+     "name": "B",
+     "start_bar": 7,
+     "bars": 4,
+     "start_s": 15.0,
+     "end_s": 25.0,
+     "key": "E",
+     "mode": "aeolian"
+    },
+    {
+     "name": "A2",
+     "start_bar": 11,
+     "bars": 4,
+     "start_s": 25.0,
+     "end_s": 35.0,
+     "key": "E",
+     "mode": "aeolian"
+    },
+    {
+     "name": "rest",
+     "start_bar": 15,
+     "bars": 2,
+     "start_s": 35.0,
+     "end_s": 40.0,
+     "key": "E",
+     "mode": "aeolian"
+    }
+   ],
+   "notes": 370,
+   "wet_ratio": 0.06,
+   "gain_db": -6.2
+  },
+  "render_s": 7.6,
+  "files": {
+   "wav": 5120044
+  },
+  "summary": "### Ragnarok\n\nBoss theme: a heavy 4/4 in E aeolian, bowed low strings, a horn-like ocarina lead, kick and shaker.\n\n- Key and mode: E aeolian; tempo 96 bpm; 4/4; length 0:40 (16 bars), loops seamlessly.\n- Instruments: ocarina, bowed, bass, brush/shaker/kick, harp.\n- Motif (degrees 1 1 b3 5,, in note names): E4 E4 F#4 B3.\n- Form: bars 1-2 (0:00) intro; bars 3-6 (0:05) A; bars 7-10 (0:15) B; bars 11-14 (0:25) A2; bars 15-16 (0:35) rest.\n- Main melody opening (a): E4 E4 F#4 B4 A4 G4 E4 C#4 E4 F#4 ...\n"
+ }
+]

@@ -21,8 +21,8 @@ namespace Asgard.NPCs
             NPC.damage = 42;
             NPC.defense = 14;
             NPC.lifeMax = 220;
-            NPC.HitSound = SoundID.NPCHit1;
-            NPC.DeathSound = SoundID.NPCDeath1;
+            NPC.HitSound = new SoundStyle("Asgard/Sounds/troll_hit");
+            NPC.DeathSound = new SoundStyle("Asgard/Sounds/troll_death");
             NPC.knockBackResist = 0.1f;
             NPC.value = 400.0f;
             NPC.aiStyle = NPCAIStyleID.Fighter;

@@ -37,7 +37,7 @@ namespace Asgard.Items
         {
             if (player.whoAmI == Main.myPlayer)
             {
-                SoundEngine.PlaySound(SoundID.Roar, player.position);
+                SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/summon_surtr"), player.position);
                 int type = ModContent.NPCType<NPCs.Surtr>();
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {

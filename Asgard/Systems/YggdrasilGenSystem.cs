@@ -194,15 +194,17 @@ namespace Asgard.Systems
                     }
                 }
             }
+            int chestsPlaced = 0;
             for (int i = 0; i < ChestCells.Length; i++)
             {
                 int cx = bestX + ChestCells[i][0];
-                int cy = top + ChestCells[i][1];
+                int cy = top + ChestCells[i][1] + 1;   // ChestCells holds the chest's top-left; WorldGen.PlaceChest wants its bottom-left (the tile object's origin), so every chest was rejected (the PLACED log showed chests=0/N)
                 int index = WorldGen.PlaceChest(cx, cy, (ushort)TileID.Containers, false, 1);
                 if (index < 0)
                 {
                     continue;
                 }
+                chestsPlaced++;
                 Chest chest = Main.chest[index];
                 int slot = 0;
                 switch (ChestRoles[i])
@@ -226,6 +228,7 @@ namespace Asgard.Systems
                     break;
                 }
             }
+            ModContent.GetInstance<AsgardMod>().Logger.Info("PLACED Yggdrasil x=" + bestX + " y=" + top + " w=" + W + " h=" + H + " chests=" + chestsPlaced + "/" + ChestCells.Length);
             Systems.AsgardWorld.YggdrasilArea = new Rectangle(bestX, top, W, H);
         }
     }

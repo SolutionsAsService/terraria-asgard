@@ -1,7 +1,7 @@
 """armor: Terraria armour sets as data (content/armor.json), the tool behind `shadw-mod content <mod> armor ...`.
 
 A set is a helmet, a chestplate and leggings. From one spec the tool generates, for each piece: the inventory icon, the equip sheet tModLoader draws on the
-player (Head 40x1120, Body 40x1120, Arms 360x224, Legs 40x1120: cells of 40x56, the layout measured from the vanilla sheets in armor_layout.json), the C# ModItem
+player (Head 40x1120, Body 360x224 (torso and arm cells in one sheet, as Calamity ships it; there is no _Arms file), Legs 40x1120: cells of 40x56, the layout measured from the vanilla sheets in armor_layout.json), the C# ModItem
 ([AutoloadEquip], defense, UpdateEquip, IsArmorSet, UpdateArmorSet), the recipe, and the language entries.
 
 Designs are procedural: a head style (spangen, horned, winged, hood, wolf), a body style (mail, plate, fur, robe), a legs style (greaves, wraps, kilt), and five colours.
@@ -21,9 +21,9 @@ from . import cs
 LAYOUT = json.loads((Path(__file__).with_name("armor_layout.json")).read_text())
 CW, CH = LAYOUT["cell"]
 BOB = set(LAYOUT["bob_frames"])
-HEAD_STYLES = ("spangen", "horned", "winged", "hood", "wolf")
-BODY_STYLES = ("mail", "plate", "fur", "robe")
-LEGS_STYLES = ("greaves", "wraps", "kilt")
+HEAD_STYLES = ("spangen", "horned", "winged", "hood", "wolf", "corinthian", "nemes")
+BODY_STYLES = ("mail", "plate", "fur", "robe", "muscle", "wesekh")
+LEGS_STYLES = ("greaves", "wraps", "kilt", "shendyt")
 W = (255, 255, 255, 255)
 
 
@@ -196,6 +196,34 @@ def draw_head(style, p, open_face=True):
         lit_poly(c, [(18, 12.2), (19.6, 12.2), (18.8, 14.4)], T(ramp("#f4f0e4")))
         c.rect(17, 8, 18, 8, hexc("#ffd070"))                                          # the eye
         oline(c, (15, 6), (19, 7), p["main"][0], fur)                                   # the brow
+    elif style == "corinthian":                             # a bronze Greek helm: dome, brow band, a face plate with an eye slit and a mouth slot, a flared neck guard, a tall crest with a tail
+        crest = T(p["accent"])
+        lit_poly(c, [(2, 15), (3, 9), (6, 4.5), (11, 1.5), (17, 1), (22, 2.5), (22.5, 4.5), (17, 4), (11, 6), (7.5, 10), (6, 17)], crest)      # the horsehair comb and the tail that falls behind
+        for x in range(5, 22, 2):
+            over(c, x, 2 if 9 < x < 20 else 4, p["accent"][0], crest)                                                                  # the hair's strands
+        lit_ellipse(c, 12.5, 12.6, 8.8, 7.6, me)                                                                                          # the dome
+        lit_poly(c, [(3, 14), (9, 15), (9, 20), (6, 21), (3, 19)], me)                                                                  # the flared neck guard
+        lit_poly(c, [(17, 13), (25, 13), (26, 17), (24, 21), (21, 21), (18, 19)], me)                                                   # the face plate with its cheek
+        lit_poly(c, [(4, 11), (23, 11), (24, 11.6), (24, 13), (4, 13)], t)                                                   # the brow band
+        oline(c, (17, 13), (18, 20), OUT, me)                                                                                           # the seam between dome and cheek plate
+        oline(c, (9, 15), (9, 20), OUT, me)                                                                                             # and between dome and neck guard
+        erase(c, lambda x, y: 19 <= x <= 23 and 14 <= y <= 15)                                                                          # the eye slit
+        erase(c, lambda x, y: 20 <= x <= 24 and 18 <= y <= 19)                                                                          # the mouth slot
+        c.set(14, 12, p["trim"][4]); c.set(15, 12, p["trim"][4])                                                                        # a glint on the band
+        c.set(11, 8, p["metal"][4]); c.set(12, 7, p["metal"][4])                                                                       # a glint on the dome
+    elif style == "nemes":                                  # the Egyptian striped headcloth: a banded dome, a flared back wing, a lappet by the cheek, a gold brow band with a rearing cobra
+        lit_poly(c, [(1.5, 7), (8, 5), (11, 18), (10, 21), (2.5, 21)], a)                                                             # the flared back wing
+        lit_poly(c, [(11, 13), (17, 13), (18, 21), (11, 21)], a)                                                                       # the lappet falling beside the cheek
+        lit_ellipse(c, 13.5, 11.2, 9.4, 8.8, a)
+        erase(c, lambda x, y: y >= 13 and x >= 17)
+        for y in range(3, 21, 3):                                                                                                       # gold bands across headcloth, wing and lappet
+            for x in range(c.w):
+                if c.get(x, y)[3] and c.get(x, y) in a:
+                    c.set(x, y, p["trim"][2])
+        lit_poly(c, [(4, 10.5), (23, 10.5), (24, 11.4), (24, 13), (4, 13)], t)                                                          # the brow band
+        lit_poly(c, [(22.5, 4.5), (25, 6), (25, 12), (22.5, 12)], me)                                                                    # the uraeus rearing at the brow
+        c.set(24, 7, p["trim"][4]); c.set(23, 5, p["trim"][3])
+        c.set(11, 5, p["metal"][4]); c.set(12, 4, p["metal"][4])
     else:
         raise ArmorError(f"unknown head style {style}")
     return _outline(c)
@@ -209,8 +237,8 @@ def draw_torso(style, p, w=20, h=20):
     leather, fur = T(ramp(LEATHER)), T(ramp("#6a5238"))
     cx = w // 2
     by = h - 6                                                  # the belt row
-    body = {"mail": me, "plate": m, "fur": fur, "robe": cl}[style]
-    hemt = {"mail": me, "plate": m, "fur": T(pe), "robe": cl}[style]
+    body = {"mail": me, "plate": m, "fur": fur, "robe": cl, "muscle": m, "wesekh": cl}[style]
+    hemt = {"mail": me, "plate": m, "fur": T(pe), "robe": cl, "muscle": a, "wesekh": cl}[style]
     # tapered chest, flared hem
     lit_poly(c, [(2, 1.5), (w - 2, 1.5), (w - 2, 4), (w - 4, by), (4, by)], body)
     if style == "fur":
@@ -245,6 +273,22 @@ def draw_torso(style, p, w=20, h=20):
         for sx in (3.8, w - 3.8):
             lit_ellipse(c, sx, 3.6, 3.2, 2.8, t)
             lit_ellipse(c, sx + 0.2, 3.8, 2.1, 1.7, m)
+    elif style == "muscle":                                      # a sculpted bronze cuirass: pectorals, a sternum groove, abdominal lames, round pauldrons, a hem of red leather strips
+        for x0, x1 in ((4, cx - 1), (cx + 2, w - 5)):                                  # the pectorals: a bright upper lobe over a dark underline
+            oline(c, (x0, 4), (x1, 4), pm[3], body)
+            oline(c, (x0, 8), (x1, 8), pm[0], body)
+        for y in range(4, by - 1):
+            over(c, cx, y, pm[0], body)                                               # the sternum groove
+        for y in (by - 4, by - 2):                                                     # the abdominal lames
+            oline(c, (5, y), (cx - 1, y), pm[1], body); oline(c, (cx + 1, y), (w - 6, y), pm[1], body)
+        lit_poly(c, [(cx - 3.5, 1.5), (cx + 3.5, 1.5), (cx + 2, 3), (cx - 2, 3)], cl)   # the neck opening
+        for sx in (3.4, w - 3.4):
+            lit_ellipse(c, sx, 3.8, 3.0, 2.8, t)
+            lit_ellipse(c, sx + 0.1, 4.0, 1.8, 1.6, m)
+        for x in range(4, w - 3, 3):                                                   # the pteruges: strips with a gap between each
+            oline(c, (x, by + 2), (x, h - 2), OUT, hemt)
+        for x in range(2, w - 2):
+            over(c, x, h - 2, pt[1], hemt)                                              # a gold hem line
     elif style == "fur":                                         # leather jerkin, bone-buckled strap, a ragged pelt mantle
         oline(c, (5, 6), (w - 6, by - 1), pc[0], body); oline(c, (6, 6), (w - 5, by - 1), pc[0], body)
         oline(c, (5, 7), (w - 6, by), pc[1], body)
@@ -261,6 +305,16 @@ def draw_torso(style, p, w=20, h=20):
             for x in range(w):
                 over(c, x, y, pt[2], cl)
         lit_poly(c, [(cx + 2, by + 2), (cx + 4.5, by + 2), (cx + 4.5, by + 7), (cx + 3, by + 6), (cx + 2, by + 7)], a)
+    elif style == "wesekh":                                      # a linen chest under a broad collar: gold, lapis, turquoise and gold crescents, a ring of bead drops
+        for k, (rx, ry, tn) in enumerate([(9.4, 8.2, t), (7.8, 6.8, a), (6.2, 5.4, T(ramp("#2ab0a0"))), (4.6, 3.9, t)]):
+            lit_ellipse(c, cx, 1.2, rx, ry, tn)
+        for x in range(cx - 8, cx + 9, 2):                                                                                              # bead drops on the rim
+            over(c, x, int(1.2 + 8.2 * math.sqrt(max(0.0, 1 - ((x - cx) / 9.4) ** 2))), pt[4])
+        erase(c, lambda x, y: ((x + 0.5 - cx) / 2.6) ** 2 + ((y + 0.5 - 1.2) / 2.4) ** 2 < 1 and y < 3)                                # the neck opening
+        for x in range(4, w - 4, 3):                                                                                                    # pleats in the linen skirt
+            oline(c, (x, by + 2), (x, h - 2), pc[0], hemt)
+        for x in range(2, w - 2):
+            over(c, x, h - 2, pt[1], hemt)
     else:
         raise ArmorError(f"unknown body style {style}")
     belt = a if style == "robe" else leather
@@ -276,8 +330,8 @@ def draw_torso(style, p, w=20, h=20):
 
 def draw_sleeve(style, p):
     """Returns (ramp, cuff_ramp): arms are capsules coloured like the torso with a cuff."""
-    body = {"mail": p["metal"], "plate": p["main"], "fur": ramp("#6a5238"), "robe": p["cloth"]}[style]
-    return body, p["trim"] if style in ("plate", "robe") else p["metal"]
+    body = {"mail": p["metal"], "plate": p["main"], "fur": ramp("#6a5238"), "robe": p["cloth"], "muscle": p["main"], "wesekh": p["cloth"]}[style]
+    return body, p["trim"] if style in ("plate", "robe", "muscle", "wesekh") else p["metal"]
 
 
 # ----------------------------------------------------------------------------------------------- legs
@@ -289,9 +343,9 @@ def draw_legs_cell(style, p, box):
     yb = y1                                                                          # one past the last boot row
     pm, pt, pc, pe = p["main"], p["trim"], p["cloth"], p["metal"]
     leather = ramp(LEATHER)
-    legr = {"greaves": pm, "wraps": pc, "kilt": pm}[style]
-    bootr = {"greaves": pe, "wraps": ramp("#3a2a1c"), "kilt": pe}[style]
-    cuffr = {"greaves": pt, "wraps": ramp("#c8b890") if style != "wraps" else pt, "kilt": pt}[style]
+    legr = {"greaves": pm, "wraps": pc, "kilt": pm, "shendyt": pc}[style]
+    bootr = {"greaves": pe, "wraps": ramp("#3a2a1c"), "kilt": pe, "shendyt": ramp("#b8a070")}[style]
+    cuffr = {"greaves": pt, "wraps": ramp("#c8b890") if style != "wraps" else pt, "kilt": pt, "shendyt": pt}[style]
     cx = (x0 + x1) // 2
     hw = max(5, min(7, (x1 - x0) // 2))
     for back in (True, False):
@@ -321,6 +375,14 @@ def draw_legs_cell(style, p, box):
         for x in range(cx - kw - 1, cx + kw + 2):
             over(c, x, y0 + 7, pt[2]); over(c, x, y0 + 8, pt[1]) if False else None
         lit_poly(c, [(cx - kw, y0), (cx + kw, y0), (cx + kw, y0 + 2), (cx - kw, y0 + 2)], belt)
+    if style == "shendyt":                                                              # a pleated linen wrap to the knee, a gold belt and a gold-edged front apron
+        kw = max(5, min(8, (x1 - x0) // 2))
+        lit_poly(c, [(cx - kw, y0 + 2), (cx + kw, y0 + 2), (cx + kw + 1, y0 + 8), (cx - kw - 1, y0 + 8)], T(pc))
+        for k in range(-kw + 1, kw + 1, 3):
+            oline(c, (cx + k, y0 + 3), (cx + k, y0 + 7), pc[0], T(pc))
+        lit_poly(c, [(cx + 1, y0 + 3), (cx + kw, y0 + 3), (cx + kw, y0 + 8), (cx + 2, y0 + 8)], T(pt))
+        oline(c, (cx + 3, y0 + 4), (cx + 3, y0 + 7), pt[0], T(pt))
+        lit_poly(c, [(cx - kw, y0), (cx + kw, y0), (cx + kw, y0 + 2), (cx - kw, y0 + 2)], T(pt))
     return _outline(c)
 
 
@@ -513,7 +575,7 @@ def lint(sets, items_ids):
 
 
 def generate(sets, out):
-    """Write textures into out/Items/<Id>.png (icons) and <Id>_Head/_Body/_Arms/_Legs.png (equip sheets). Returns {path: Canvas}."""
+    """Write textures into out/Items/<Id>.png (icons) and <Id>_Head/_Body/_Legs.png (equip sheets; _Body is the 360x224 torso-and-arms sheet). Returns {path: Canvas}."""
     files = {}
     for s in sets:
         p = palette(s.get("colors"))
@@ -521,8 +583,7 @@ def generate(sets, out):
         files[f"Items/{h['id']}.png"] = icon("head", h["style"], p, h.get("open_face", True))
         files[f"Items/{h['id']}_Head.png"] = head_sheet(h["style"], p, h.get("open_face", True))
         files[f"Items/{b['id']}.png"] = icon("body", b["style"], p)
-        files[f"Items/{b['id']}_Body.png"] = body_sheet(b["style"], p)
-        files[f"Items/{b['id']}_Arms.png"] = arms_sheet(b["style"], p)
+        files[f"Items/{b['id']}_Body.png"] = arms_sheet(b["style"], p)                # the 360x224 sheet IS the body texture (torso and arm cells); a shipping mod (Calamity) has no _Arms file
         files[f"Items/{l['id']}.png"] = icon("legs", l["style"], p)
         files[f"Items/{l['id']}_Legs.png"] = legs_sheet(l["style"], p)
     return files
@@ -542,8 +603,6 @@ def check(sets, vanilla_dir=None):
         elif name.endswith("_Legs"):
             boxes = LAYOUT["legs_box"]; slack = 1; cells = [(0, f * CH, f) for f in range(20)]; wc = CW
         elif name.endswith("_Body"):
-            boxes = [LAYOUT["torso_box"]] * 20; slack = 1; cells = [(0, f * CH, f) for f in range(20)]; wc = CW
-        elif name.endswith("_Arms"):
             boxes, cells, slack, wc = [], [], 1, CW
             for r in range(4):
                 for col in range(9):
@@ -557,7 +616,7 @@ def check(sets, vanilla_dir=None):
             if idx < len(boxes) and box is None:
                 continue
             x0, y0, x1, y1 = box
-            if (name.endswith("_Head") or name.endswith("_Body")) and idx in BOB:
+            if name.endswith("_Head") and idx in BOB:
                 y0 += LAYOUT["bob_dy"]; y1 += LAYOUT["bob_dy"]
             for y in range(CH):
                 for x in range(CW):

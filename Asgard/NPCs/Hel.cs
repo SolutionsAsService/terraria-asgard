@@ -25,8 +25,8 @@ namespace Asgard.NPCs
             NPC.damage = 85;
             NPC.defense = 28;
             NPC.lifeMax = 15000;
-            NPC.HitSound = SoundID.NPCHit54;
-            NPC.DeathSound = SoundID.NPCDeath6;
+            NPC.HitSound = new SoundStyle("Asgard/Sounds/hel_hit");
+            NPC.DeathSound = new SoundStyle("Asgard/Sounds/hel_death");
             NPC.knockBackResist = 0f;
             NPC.value = Item.buyPrice(gold: 5);
             NPC.aiStyle = -1;
@@ -35,7 +35,7 @@ namespace Asgard.NPCs
             NPC.boss = true;
             NPC.npcSlots = 10f;
             NPC.lavaImmune = true;
-            Music = MusicID.Boss2;
+            Music = MusicLoader.GetMusicSlot(Mod, "Music/asgard_ragnarok");
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
@@ -99,7 +99,7 @@ namespace Asgard.NPCs
                     else if (timer == 30f)
                     {
                         NPC.velocity = (target.Center - NPC.Center).SafeNormalize(Vector2.UnitY) * 13.0f * (enraged ? 1.25f : 1f);
-                        SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/hel_roar"), NPC.Center);
                     }
                     else if (timer > 56f)
                     {
@@ -125,7 +125,7 @@ namespace Asgard.NPCs
                             Vector2 vel = aim.RotatedBy(spread) * 9.0f;
                             Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vel, ModContent.ProjectileType<Projectiles.HelWisp>(), 55, 0f, Main.myPlayer);
                         }
-                        SoundEngine.PlaySound(SoundID.Item20, NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/fire_burst"), NPC.Center);
                     }
                     if (timer > 70f)
                     {
@@ -143,7 +143,7 @@ namespace Asgard.NPCs
                         {
                             NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X + (i - minions / 2) * 40, (int)NPC.Center.Y, ModContent.NPCType<NPCs.Draugr>());
                         }
-                        SoundEngine.PlaySound(SoundID.Item8, NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/stomp"), NPC.Center);
                     }
                     if (timer > 70f)
                     {
@@ -162,7 +162,7 @@ namespace Asgard.NPCs
                             Vector2 at = new Vector2(target.Center.X + (i - n / 2f) * 60.0f + Main.rand.Next(-20, 21), target.Center.Y - 520f);
                             Projectile.NewProjectile(NPC.GetSource_FromAI(), at, new Vector2(0f, 9.0f), ModContent.ProjectileType<Projectiles.HelWisp>(), 55, 0f, Main.myPlayer);
                         }
-                        SoundEngine.PlaySound(SoundID.Item8, target.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/stomp"), target.Center);
                     }
                     if (timer > 152f)
                     {

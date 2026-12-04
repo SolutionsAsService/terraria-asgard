@@ -23,3 +23,6 @@ Style guide: `docs/ART-BRIEF.md`. The person's grades live in gdada's `art-grade
 
 ## Change log
 - 2026-11-29: the brief above; Must-haves 1 to 4 created from it.
+
+## Update 2026-12-03
+- Owner: do Terraria Asgard after Khemet, the same way. Added Must-haves: 6. A real-game boot test requires a PLACED line with chests for every structure (met). 7. Custom sounds and a boss theme (sounds met, measured not heard; theme for the four bosses). 8. A deploy-ready multi-page static site from the mod's data (met). Sprites were not redrawn again this run.

@@ -3,6 +3,7 @@
 Every emitter returns the text of one .cs file. The shapes follow tModLoader's own ExampleMod: SetDefaults sets stats, ModifyNPCLoot adds
 ItemDropRules, a boss is a ModNPC with a small state machine in AI(). Nothing here is clever: it is the boilerplate, written the same way every time.
 """
+import json
 from .pyramid import rle
 
 HEAD = "using Microsoft.Xna.Framework;\nusing Terraria;\nusing Terraria.Audio;\nusing Terraria.GameContent.ItemDropRules;\nusing Terraria.ID;\nusing Terraria.ModLoader;\n"
@@ -51,8 +52,9 @@ def recipe_block(spec, cls):
 
 
 def _hj(v):
-    """An Hjson string value. tModLoader's Hjson reader throws IndexOutOfRange on an empty ''' string, so an empty value is written as ""."""
-    return '""' if v == "" else "'''" + v + "'''"
+    """An Hjson string value. tModLoader's Hjson reader crashes on an empty ''' string, and a value that ends in an apostrophe or holds ''' cannot sit in a multiline string, so those are JSON-quoted."""
+    v = str(v)
+    return json.dumps(v, ensure_ascii=False) if v == "" or v.endswith("'") or "'''" in v else "'''" + v + "'''"
 
 
 def item_cs(spec):
@@ -469,7 +471,7 @@ namespace Khemet.NPCs
             NPC.boss = true;
             NPC.npcSlots = 10f;
             NPC.lavaImmune = true;
-            Music = MusicID.{spec.get('music', 'Boss2')};
+            Music = {('MusicLoader.GetMusicSlot(Mod, "Music/' + spec['music_track'] + '")') if spec.get('music_track') else 'MusicID.' + spec.get('music', 'Boss2')};
         }}
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
@@ -925,6 +927,8 @@ _projectile_cs_v1 = projectile_cs
 
 def _accessory_lines(fx):
     out = []
+    if "defense" in fx:
+        out.append(f"player.statDefense += {fx['defense']};")
     if "life" in fx:
         out.append(f"player.statLifeMax2 += {fx['life']};")
     if "mana" in fx:
@@ -1420,7 +1424,7 @@ namespace Khemet.NPCs
             NPC.boss = true;
             NPC.npcSlots = 10f;
             NPC.lavaImmune = true;
-            Music = MusicID.{spec.get('music', 'Boss2')};
+            Music = {('MusicLoader.GetMusicSlot(Mod, "Music/' + spec['music_track'] + '")') if spec.get('music_track') else 'MusicID.' + spec.get('music', 'Boss2')};
         }}
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
@@ -1831,22 +1835,25 @@ namespace Khemet.Systems
                     }}
                 }}
             }}
+            int chestsPlaced = 0;
             for (int i = 0; i < ChestCells.Length; i++)
             {{
                 int cx = bestX + ChestCells[i][0];
-                int cy = top + ChestCells[i][1];
+                int cy = top + ChestCells[i][1] + 1;   // ChestCells holds the chest's top-left; WorldGen.PlaceChest wants its bottom-left (the tile object's origin), so every chest was rejected (the PLACED log showed chests=0/N)
                 int index = WorldGen.PlaceChest(cx, cy, (ushort)TileID.Containers, false, 1);
                 if (index < 0)
                 {{
                     continue;
                 }}
+                chestsPlaced++;
                 Chest chest = Main.chest[index];
                 int slot = 0;
                 switch (ChestRoles[i])
                 {{
 {cases}
                 }}
-            }}{shaft}
+            }}
+            ModContent.GetInstance<KhemetMod>().Logger.Info("PLACED {sid} x=" + bestX + " y=" + top + " w=" + W + " h=" + H + " chests=" + chestsPlaced + "/" + ChestCells.Length);{shaft}
             Systems.KhemetWorld.{sid}Area = new Rectangle(bestX, top, W, H);
         }}
     }}

@@ -25,8 +25,8 @@ namespace Asgard.NPCs
             NPC.damage = 95;
             NPC.defense = 30;
             NPC.lifeMax = 12500;
-            NPC.HitSound = SoundID.NPCHit54;
-            NPC.DeathSound = SoundID.NPCDeath6;
+            NPC.HitSound = new SoundStyle("Asgard/Sounds/surtr_hit");
+            NPC.DeathSound = new SoundStyle("Asgard/Sounds/surtr_death");
             NPC.knockBackResist = 0f;
             NPC.value = Item.buyPrice(gold: 5);
             NPC.aiStyle = -1;
@@ -35,7 +35,7 @@ namespace Asgard.NPCs
             NPC.boss = true;
             NPC.npcSlots = 10f;
             NPC.lavaImmune = true;
-            Music = MusicID.Boss2;
+            Music = MusicLoader.GetMusicSlot(Mod, "Music/asgard_ragnarok");
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment)
@@ -98,7 +98,7 @@ namespace Asgard.NPCs
                     else if (timer == 30f)
                     {
                         NPC.velocity.X = dir * 10.0f * (enraged ? 1.25f : 1f);
-                        SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/surtr_roar"), NPC.Center);
                     }
                     else if (timer > 30f && NPC.collideX && NPC.velocity.Y == 0f)
                     {
@@ -133,7 +133,7 @@ namespace Asgard.NPCs
                                 Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Bottom, vel, ModContent.ProjectileType<Projectiles.SurtrFlame>(), 60, 0f, Main.myPlayer);
                             }
                         }
-                        SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/fire_burst"), NPC.Center);
                         ToHover();
                     }
                     break;
@@ -148,7 +148,7 @@ namespace Asgard.NPCs
                         {
                             NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X + (i - minions / 2) * 40, (int)NPC.Center.Y, ModContent.NPCType<NPCs.Troll>());
                         }
-                        SoundEngine.PlaySound(SoundID.Item8, NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/stomp"), NPC.Center);
                     }
                     if (timer > 70f)
                     {

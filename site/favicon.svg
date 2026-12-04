@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <style>
+    .bg{fill:#e9eef5}.hm{fill:#6a7a92}.sh{fill:#3a4658}.horn{fill:#c8a038}.eye{fill:#14204a}
+    @media (prefers-color-scheme: dark){.bg{fill:#0c101e}.hm{fill:#a8b8d0}.sh{fill:#6a7a92}.horn{fill:#e2b24a}.eye{fill:#0c101e}}
+  </style>
+  <rect class="bg" width="32" height="32" rx="6"/>
+  <path class="horn" d="M5 12 C3 7 5 4 8 3 C7 6 8 9 10 11 Z M27 12 C29 7 27 4 24 3 C25 6 24 9 22 11 Z"/>
+  <path class="hm" d="M7 16 C7 9 11 6 16 6 C21 6 25 9 25 16 L25 25 L20 28 L20 20 L12 20 L12 28 L7 25 Z"/>
+  <path class="sh" d="M16 6 C21 6 25 9 25 16 L25 25 L20 28 L20 20 L16 20 Z"/>
+  <path class="eye" d="M11 15 H14 V17 H11 Z M18 15 H21 V17 H18 Z"/>
+</svg>
