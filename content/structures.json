@@ -219,5 +219,112 @@
     }
    ]
   }
+ },
+ {
+  "id": "StrandedLongship",
+  "kind": "longship",
+  "site": "surface",
+  "width": 60,
+  "tile_map": {
+   "B": "RuneStoneBrick",
+   "G": "ValhallaGold",
+   "H": "CarvedRune",
+   "L": "AsgardTimber"
+  },
+  "wall": "StoneSlab",
+  "column_wall": "StoneSlab",
+  "chest_loot": {
+   "hold": [
+    {
+     "item": "mod:ThunderIron",
+     "min": 3,
+     "max": 7
+    },
+    {
+     "item": "vanilla:GoldCoin",
+     "min": 3,
+     "max": 9
+    },
+    {
+     "item": "mod:HallMeadPotion",
+     "min": 1,
+     "max": 2,
+     "chance": 0.6
+    },
+    {
+     "item": "mod:DraugrBlade",
+     "min": 1,
+     "max": 1,
+     "chance": 0.2
+    },
+    {
+     "item": "mod:FreyrsBow",
+     "min": 1,
+     "max": 1,
+     "chance": 0.12
+    }
+   ]
+  }
+ },
+ {
+  "id": "NorneShrine",
+  "kind": "ruined_shrine",
+  "site": "surface",
+  "width": 31,
+  "tile_map": {
+   "B": "RuneStoneBrick",
+   "G": "ValhallaGold",
+   "H": "CarvedRune",
+   "L": "AsgardTimber"
+  },
+  "wall": "StoneSlab",
+  "column_wall": "StoneSlab",
+  "chest_loot": {
+   "relic_a": [
+    {
+     "item": "mod:RuneStone",
+     "min": 2,
+     "max": 6
+    },
+    {
+     "item": "mod:MimirsPotion",
+     "min": 1,
+     "max": 2,
+     "chance": 0.5
+    }
+   ],
+   "relic_b": [
+    {
+     "item": "mod:SpindleThread",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "item": "mod:RainbowShard",
+     "min": 1,
+     "max": 3,
+     "chance": 0.5
+    }
+   ],
+   "relic_c": [
+    {
+     "item": "mod:BifrostPotion",
+     "min": 1,
+     "max": 2,
+     "chance": 0.6
+    },
+    {
+     "item": "mod:ValkyrieFeather",
+     "min": 1,
+     "max": 2,
+     "chance": 0.3
+    },
+    {
+     "item": "vanilla:GoldCoin",
+     "min": 3,
+     "max": 8
+    }
+   ]
+  }
  }
 ]
