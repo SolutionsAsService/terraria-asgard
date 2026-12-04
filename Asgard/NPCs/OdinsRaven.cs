@@ -21,8 +21,8 @@ namespace Asgard.NPCs
             NPC.damage = 20;
             NPC.defense = 2;
             NPC.lifeMax = 40;
-            NPC.HitSound = new SoundStyle("Asgard/Sounds/raven_hit");
-            NPC.DeathSound = new SoundStyle("Asgard/Sounds/raven_death");
+            NPC.HitSound = new SoundStyle("Asgard/Sounds/raven_hit", 2) { Volume = 0.8f, MaxInstances = 4 };
+            NPC.DeathSound = new SoundStyle("Asgard/Sounds/raven_death", 2) { Volume = 0.8f, MaxInstances = 4 };
             NPC.knockBackResist = 0.7f;
             NPC.value = 80.0f;
             NPC.aiStyle = NPCAIStyleID.Bat;

@@ -1,488 +1,584 @@
 {
- "sounds": [
-  {
-   "id": "swing_draugr",
-   "recipe": "swing",
-   "seed": 1,
-   "weight": 0.5,
-   "ring": 0.35
-  },
-  {
-   "id": "swing_mjolnir",
-   "recipe": "swing",
-   "seed": 1,
-   "weight": 0.95,
-   "ring": 0.15
-  },
-  {
-   "id": "swing_gungnir",
-   "recipe": "swing",
-   "seed": 1,
-   "weight": 0.4,
-   "ring": 0.7
-  },
-  {
-   "id": "swing_laevateinn",
-   "recipe": "swing",
-   "seed": 1,
-   "weight": 0.6,
-   "ring": 0.3,
-   "heat": 1.0
-  },
-  {
-   "id": "swing_fang",
-   "recipe": "swing",
-   "seed": 1,
-   "weight": 0.55,
-   "ring": 0.4,
-   "heat": 0.3
-  },
-  {
-   "id": "swing_valkyrie",
-   "recipe": "swing",
-   "seed": 1,
-   "weight": 0.3,
-   "ring": 0.8
-  },
-  {
-   "id": "storm_staff",
-   "recipe": "zap",
-   "seed": 1,
-   "boom": 0.7
-  },
-  {
-   "id": "hel_grasp",
-   "recipe": "zap",
-   "seed": 1,
-   "boom": 0.3
-  },
-  {
-   "id": "bow_freyr",
-   "recipe": "twang",
-   "seed": 1,
-   "pitch": 170,
-   "decay": 0.998
-  },
-  {
-   "id": "gulp",
-   "recipe": "gulp",
-   "seed": 1
-  },
-  {
-   "id": "gulp_mead",
-   "recipe": "gulp",
-   "seed": 1,
-   "count": 3
-  },
-  {
-   "id": "summon_fenrir",
-   "recipe": "howl",
-   "seed": 1,
-   "f0": 120,
-   "voices": 2,
-   "length": 1.2
-  },
-  {
-   "id": "summon_nidhogg",
-   "recipe": "hiss",
-   "seed": 1,
-   "wet": 0.8,
-   "rasp": 0.6,
-   "length": 1.1
-  },
-  {
-   "id": "summon_surtr",
-   "recipe": "boom",
-   "seed": 1,
-   "f0": 60,
-   "length": 1.1
-  },
-  {
-   "id": "summon_hel",
-   "recipe": "chime",
-   "seed": 1,
-   "pitch": 330,
-   "notes": 3
-  },
-  {
-   "id": "hit_flesh",
-   "recipe": "hit",
-   "seed": 1,
-   "weight": 0.5
-  },
-  {
-   "id": "death_grunt",
-   "recipe": "grunt",
-   "seed": 1,
-   "f0": 120
-  },
-  {
-   "id": "draugr_hit",
-   "recipe": "hit",
-   "seed": 1,
-   "weight": 0.45
-  },
-  {
-   "id": "draugr_death",
-   "recipe": "grunt",
-   "seed": 1,
-   "f0": 95,
-   "size": 1.1,
-   "length": 0.7
-  },
-  {
-   "id": "troll_hit",
-   "recipe": "hit",
-   "seed": 1,
-   "weight": 0.85
-  },
-  {
-   "id": "troll_death",
-   "recipe": "grunt",
-   "seed": 1,
-   "f0": 60,
-   "size": 1.4,
-   "length": 0.9
-  },
-  {
-   "id": "jotunn_hit",
-   "recipe": "hit",
-   "seed": 1,
-   "weight": 0.7
-  },
-  {
-   "id": "jotunn_death",
-   "recipe": "grunt",
-   "seed": 1,
-   "f0": 70,
-   "size": 1.3,
-   "length": 0.9
-  },
-  {
-   "id": "raven_hit",
-   "recipe": "screech",
-   "seed": 1,
-   "length": 0.2,
-   "pitch": 1400
-  },
-  {
-   "id": "raven_death",
-   "recipe": "screech",
-   "seed": 1,
-   "length": 0.5,
-   "pitch": 1000
-  },
-  {
-   "id": "squirrel_hit",
-   "recipe": "screech",
-   "seed": 1,
-   "length": 0.12,
-   "pitch": 2600
-  },
-  {
-   "id": "squirrel_death",
-   "recipe": "screech",
-   "seed": 1,
-   "length": 0.3,
-   "pitch": 2200
-  },
-  {
-   "id": "sleipnir_hit",
-   "recipe": "grunt",
-   "seed": 1,
-   "f0": 210,
-   "length": 0.2,
-   "size": 0.9
-  },
-  {
-   "id": "sleipnir_death",
-   "recipe": "grunt",
-   "seed": 1,
-   "f0": 150,
-   "length": 0.6,
-   "size": 1.1
-  },
-  {
-   "id": "valkyrie_hit",
-   "recipe": "chime",
-   "seed": 1,
-   "pitch": 700,
-   "notes": 2
-  },
-  {
-   "id": "valkyrie_death",
-   "recipe": "screech",
-   "seed": 1,
-   "length": 0.5,
-   "pitch": 1200
-  },
-  {
-   "id": "warg_hit",
-   "recipe": "grunt",
-   "seed": 1,
-   "f0": 200,
-   "length": 0.2,
-   "size": 0.8
-  },
-  {
-   "id": "warg_death",
-   "recipe": "howl",
-   "seed": 1,
-   "f0": 210,
-   "voices": 1,
-   "length": 0.8
-  },
-  {
-   "id": "fenrir_hit",
-   "recipe": "grunt",
-   "seed": 1,
-   "f0": 95,
-   "length": 0.25,
-   "size": 1.2
-  },
-  {
-   "id": "fenrir_death",
-   "recipe": "boom",
-   "seed": 1,
-   "f0": 55,
-   "length": 1.1
-  },
-  {
-   "id": "fenrir_roar",
-   "recipe": "howl",
-   "seed": 1,
-   "f0": 110,
-   "voices": 3,
-   "length": 1.2
-  },
-  {
-   "id": "nidhogg_hit",
-   "recipe": "grunt",
-   "seed": 1,
-   "f0": 85,
-   "length": 0.25,
-   "size": 1.2
-  },
-  {
-   "id": "nidhogg_death",
-   "recipe": "boom",
-   "seed": 1,
-   "f0": 50,
-   "length": 1.1
-  },
-  {
-   "id": "nidhogg_roar",
-   "recipe": "hiss",
-   "seed": 1,
-   "wet": 0.7,
-   "rasp": 0.7,
-   "length": 1.1
-  },
-  {
-   "id": "surtr_hit",
-   "recipe": "grunt",
-   "seed": 1,
-   "f0": 75,
-   "length": 0.25,
-   "size": 1.2
-  },
-  {
-   "id": "surtr_death",
-   "recipe": "boom",
-   "seed": 1,
-   "f0": 45,
-   "length": 1.1
-  },
-  {
-   "id": "surtr_roar",
-   "recipe": "roar",
-   "seed": 1,
-   "f0": 55,
-   "size": 1.3,
-   "length": 1.1
-  },
-  {
-   "id": "hel_hit",
-   "recipe": "grunt",
-   "seed": 1,
-   "f0": 120,
-   "length": 0.25,
-   "size": 1.2
-  },
-  {
-   "id": "hel_death",
-   "recipe": "boom",
-   "seed": 1,
-   "f0": 60,
-   "length": 1.1
-  },
-  {
-   "id": "hel_roar",
-   "recipe": "roar",
-   "seed": 1,
-   "f0": 90,
-   "size": 1.3,
-   "length": 1.1
-  },
-  {
-   "id": "stomp",
-   "recipe": "hit",
-   "seed": 1,
-   "weight": 1.0
-  },
-  {
-   "id": "fire_burst",
-   "recipe": "burst",
-   "seed": 1,
-   "length": 0.8,
-   "heat": 1.2
-  },
-  {
-   "id": "magic_cast",
-   "recipe": "chime",
-   "seed": 1,
-   "pitch": 500,
-   "notes": 3
-  },
-  {
-   "id": "rune_tink",
-   "recipe": "tink",
-   "seed": 1
+  "sounds": [
+    {
+      "id": "swing_draugr",
+      "recipe": "swing",
+      "seed": 1,
+      "weight": 0.5,
+      "ring": 0.35,
+      "variants": 3,
+      "max_instances": 4
+    },
+    {
+      "id": "swing_mjolnir",
+      "recipe": "swing",
+      "seed": 1,
+      "weight": 0.95,
+      "ring": 0.15,
+      "variants": 3,
+      "max_instances": 4
+    },
+    {
+      "id": "swing_gungnir",
+      "recipe": "swing",
+      "seed": 1,
+      "weight": 0.4,
+      "ring": 0.7,
+      "variants": 3,
+      "max_instances": 4
+    },
+    {
+      "id": "swing_laevateinn",
+      "recipe": "swing",
+      "seed": 2,
+      "weight": 0.6,
+      "ring": 0.3,
+      "heat": 0.5,
+      "variants": 3,
+      "max_instances": 4
+    },
+    {
+      "id": "swing_fang",
+      "recipe": "swing",
+      "seed": 1,
+      "weight": 0.55,
+      "ring": 0.4,
+      "heat": 0.3,
+      "variants": 3,
+      "max_instances": 4
+    },
+    {
+      "id": "swing_valkyrie",
+      "recipe": "swing",
+      "seed": 1,
+      "weight": 0.3,
+      "ring": 0.8,
+      "variants": 3,
+      "max_instances": 4
+    },
+    {
+      "id": "storm_staff",
+      "recipe": "zap",
+      "seed": 1,
+      "boom": 0.7,
+      "variants": 2,
+      "max_instances": 3
+    },
+    {
+      "id": "hel_grasp",
+      "recipe": "zap",
+      "seed": 1,
+      "boom": 0.3,
+      "variants": 2,
+      "max_instances": 3
+    },
+    {
+      "id": "bow_freyr",
+      "recipe": "twang",
+      "seed": 1,
+      "pitch": 170,
+      "decay": 0.998,
+      "variants": 3,
+      "max_instances": 4
+    },
+    {
+      "id": "gulp",
+      "recipe": "gulp",
+      "seed": 1,
+      "variants": 2,
+      "max_instances": 3
+    },
+    {
+      "id": "gulp_mead",
+      "recipe": "gulp",
+      "seed": 1,
+      "count": 3,
+      "variants": 2,
+      "max_instances": 3
+    },
+    {
+      "id": "summon_fenrir",
+      "recipe": "howl",
+      "seed": 1,
+      "f0": 120,
+      "voices": 2,
+      "length": 1.2
+    },
+    {
+      "id": "summon_nidhogg",
+      "recipe": "hiss",
+      "seed": 1,
+      "wet": 0.8,
+      "rasp": 0.6,
+      "length": 1.1
+    },
+    {
+      "id": "summon_surtr",
+      "recipe": "boom",
+      "seed": 1,
+      "f0": 60,
+      "length": 1.1
+    },
+    {
+      "id": "summon_hel",
+      "recipe": "chime",
+      "seed": 1,
+      "pitch": 330,
+      "notes": 3,
+      "variants": 2,
+      "max_instances": 3
+    },
+    {
+      "id": "hit_flesh",
+      "recipe": "hit",
+      "seed": 1,
+      "weight": 0.5,
+      "variants": 3,
+      "max_instances": 5,
+      "volume": 0.8
+    },
+    {
+      "id": "death_grunt",
+      "recipe": "grunt",
+      "seed": 1,
+      "f0": 120,
+      "variants": 2,
+      "max_instances": 4,
+      "volume": 0.9
+    },
+    {
+      "id": "draugr_hit",
+      "recipe": "hit",
+      "seed": 1,
+      "weight": 0.45,
+      "variants": 3,
+      "max_instances": 5,
+      "volume": 0.8
+    },
+    {
+      "id": "draugr_death",
+      "recipe": "grunt",
+      "seed": 1,
+      "f0": 95,
+      "size": 1.1,
+      "length": 0.7,
+      "variants": 2,
+      "max_instances": 4,
+      "volume": 0.9
+    },
+    {
+      "id": "troll_hit",
+      "recipe": "hit",
+      "seed": 1,
+      "weight": 0.85,
+      "variants": 3,
+      "max_instances": 5,
+      "volume": 0.8
+    },
+    {
+      "id": "troll_death",
+      "recipe": "grunt",
+      "seed": 1,
+      "f0": 60,
+      "size": 1.4,
+      "length": 0.9,
+      "variants": 2,
+      "max_instances": 4,
+      "volume": 0.9
+    },
+    {
+      "id": "jotunn_hit",
+      "recipe": "hit",
+      "seed": 1,
+      "weight": 0.7,
+      "variants": 3,
+      "max_instances": 5,
+      "volume": 0.8
+    },
+    {
+      "id": "jotunn_death",
+      "recipe": "grunt",
+      "seed": 1,
+      "f0": 70,
+      "size": 1.3,
+      "length": 0.9,
+      "variants": 2,
+      "max_instances": 4,
+      "volume": 0.9
+    },
+    {
+      "id": "raven_hit",
+      "recipe": "screech",
+      "seed": 1,
+      "length": 0.2,
+      "pitch": 1400,
+      "variants": 2,
+      "max_instances": 4,
+      "volume": 0.8
+    },
+    {
+      "id": "raven_death",
+      "recipe": "screech",
+      "seed": 1,
+      "length": 0.5,
+      "pitch": 1000,
+      "variants": 2,
+      "max_instances": 4,
+      "volume": 0.8
+    },
+    {
+      "id": "squirrel_hit",
+      "recipe": "screech",
+      "seed": 1,
+      "length": 0.12,
+      "pitch": 2600,
+      "variants": 2,
+      "max_instances": 4,
+      "volume": 0.8
+    },
+    {
+      "id": "squirrel_death",
+      "recipe": "screech",
+      "seed": 1,
+      "length": 0.3,
+      "pitch": 2200,
+      "variants": 2,
+      "max_instances": 4,
+      "volume": 0.8
+    },
+    {
+      "id": "sleipnir_hit",
+      "recipe": "grunt",
+      "seed": 1,
+      "f0": 210,
+      "length": 0.2,
+      "size": 0.9,
+      "variants": 2,
+      "max_instances": 4,
+      "volume": 0.9
+    },
+    {
+      "id": "sleipnir_death",
+      "recipe": "grunt",
+      "seed": 1,
+      "f0": 150,
+      "length": 0.6,
+      "size": 1.1,
+      "variants": 2,
+      "max_instances": 4,
+      "volume": 0.9
+    },
+    {
+      "id": "valkyrie_hit",
+      "recipe": "chime",
+      "seed": 1,
+      "pitch": 700,
+      "notes": 2,
+      "variants": 2,
+      "max_instances": 3
+    },
+    {
+      "id": "valkyrie_death",
+      "recipe": "screech",
+      "seed": 1,
+      "length": 0.5,
+      "pitch": 1200,
+      "variants": 2,
+      "max_instances": 4,
+      "volume": 0.8
+    },
+    {
+      "id": "warg_hit",
+      "recipe": "grunt",
+      "seed": 1,
+      "f0": 200,
+      "length": 0.2,
+      "size": 0.8,
+      "variants": 2,
+      "max_instances": 4,
+      "volume": 0.9
+    },
+    {
+      "id": "warg_death",
+      "recipe": "howl",
+      "seed": 1,
+      "f0": 210,
+      "voices": 1,
+      "length": 0.8
+    },
+    {
+      "id": "fenrir_hit",
+      "recipe": "grunt",
+      "seed": 1,
+      "f0": 95,
+      "length": 0.25,
+      "size": 1.2,
+      "variants": 2,
+      "max_instances": 4,
+      "volume": 0.9
+    },
+    {
+      "id": "fenrir_death",
+      "recipe": "boom",
+      "seed": 1,
+      "f0": 55,
+      "length": 1.1
+    },
+    {
+      "id": "fenrir_roar",
+      "recipe": "howl",
+      "seed": 1,
+      "f0": 110,
+      "voices": 3,
+      "length": 1.2
+    },
+    {
+      "id": "nidhogg_hit",
+      "recipe": "grunt",
+      "seed": 1,
+      "f0": 85,
+      "length": 0.25,
+      "size": 1.2,
+      "variants": 2,
+      "max_instances": 4,
+      "volume": 0.9
+    },
+    {
+      "id": "nidhogg_death",
+      "recipe": "boom",
+      "seed": 1,
+      "f0": 50,
+      "length": 1.1
+    },
+    {
+      "id": "nidhogg_roar",
+      "recipe": "hiss",
+      "seed": 1,
+      "wet": 0.7,
+      "rasp": 0.7,
+      "length": 1.1
+    },
+    {
+      "id": "surtr_hit",
+      "recipe": "grunt",
+      "seed": 1,
+      "f0": 75,
+      "length": 0.25,
+      "size": 1.2,
+      "variants": 2,
+      "max_instances": 4,
+      "volume": 0.9
+    },
+    {
+      "id": "surtr_death",
+      "recipe": "boom",
+      "seed": 1,
+      "f0": 45,
+      "length": 1.1
+    },
+    {
+      "id": "surtr_roar",
+      "recipe": "roar",
+      "seed": 1,
+      "f0": 55,
+      "size": 1.3,
+      "length": 1.1
+    },
+    {
+      "id": "hel_hit",
+      "recipe": "grunt",
+      "seed": 1,
+      "f0": 120,
+      "length": 0.25,
+      "size": 1.2,
+      "variants": 2,
+      "max_instances": 4,
+      "volume": 0.9
+    },
+    {
+      "id": "hel_death",
+      "recipe": "boom",
+      "seed": 1,
+      "f0": 60,
+      "length": 1.1
+    },
+    {
+      "id": "hel_roar",
+      "recipe": "roar",
+      "seed": 1,
+      "f0": 90,
+      "size": 1.3,
+      "length": 1.1
+    },
+    {
+      "id": "stomp",
+      "recipe": "hit",
+      "seed": 1,
+      "weight": 1.0,
+      "variants": 3,
+      "max_instances": 5,
+      "volume": 0.8
+    },
+    {
+      "id": "fire_burst",
+      "recipe": "burst",
+      "seed": 1,
+      "length": 0.8,
+      "heat": 1.2,
+      "variants": 2,
+      "max_instances": 3
+    },
+    {
+      "id": "magic_cast",
+      "recipe": "chime",
+      "seed": 1,
+      "pitch": 500,
+      "notes": 3,
+      "variants": 2,
+      "max_instances": 3
+    },
+    {
+      "id": "rune_tink",
+      "recipe": "tink",
+      "seed": 1,
+      "variants": 3,
+      "max_instances": 5,
+      "volume": 0.8
+    }
+  ],
+  "map": {
+    "default": {
+      "SoundID.Tink": "rune_tink",
+      "SoundID.Item8": "magic_cast",
+      "SoundID.Item20": "fire_burst",
+      "SoundID.Item14": "fire_burst",
+      "SoundID.NPCHit1": "hit_flesh",
+      "SoundID.NPCDeath1": "death_grunt"
+    },
+    "DraugrBlade": {
+      "SoundID.Item1": "swing_draugr"
+    },
+    "Mjolnir": {
+      "SoundID.Item1": "swing_mjolnir"
+    },
+    "Gungnir": {
+      "SoundID.Item1": "swing_gungnir"
+    },
+    "Laevateinn": {
+      "SoundID.Item1": "swing_laevateinn"
+    },
+    "NidhoggFang": {
+      "SoundID.Item1": "swing_fang"
+    },
+    "ValkyrieSpear": {
+      "SoundID.Item1": "swing_valkyrie"
+    },
+    "StaffOfStorms": {
+      "SoundID.Item43": "storm_staff"
+    },
+    "HelsGrasp": {
+      "SoundID.Item43": "hel_grasp"
+    },
+    "FreyrsBow": {
+      "SoundID.Item5": "bow_freyr"
+    },
+    "FenrirsChain": {
+      "SoundID.Roar": "summon_fenrir"
+    },
+    "NidhoggSummon": {
+      "SoundID.Roar": "summon_nidhogg"
+    },
+    "SurtrSummon": {
+      "SoundID.Roar": "summon_surtr"
+    },
+    "HelSummon": {
+      "SoundID.Roar": "summon_hel"
+    },
+    "Draugr": {
+      "SoundID.NPCHit1": "draugr_hit",
+      "SoundID.NPCDeath1": "draugr_death"
+    },
+    "Troll": {
+      "SoundID.NPCHit1": "troll_hit",
+      "SoundID.NPCDeath1": "troll_death"
+    },
+    "Jotunn": {
+      "SoundID.NPCHit1": "jotunn_hit",
+      "SoundID.NPCDeath1": "jotunn_death"
+    },
+    "OdinsRaven": {
+      "SoundID.NPCHit1": "raven_hit",
+      "SoundID.NPCDeath1": "raven_death"
+    },
+    "Ratatoskr": {
+      "SoundID.NPCHit1": "squirrel_hit",
+      "SoundID.NPCDeath1": "squirrel_death"
+    },
+    "Sleipnir": {
+      "SoundID.NPCHit1": "sleipnir_hit",
+      "SoundID.NPCDeath1": "sleipnir_death"
+    },
+    "Valkyrie": {
+      "SoundID.NPCHit1": "valkyrie_hit",
+      "SoundID.NPCDeath1": "valkyrie_death"
+    },
+    "Warg": {
+      "SoundID.NPCHit1": "warg_hit",
+      "SoundID.NPCDeath1": "warg_death"
+    },
+    "AegisPotion": {
+      "SoundID.Item3": "gulp"
+    },
+    "AllFathersEyePotion": {
+      "SoundID.Item3": "gulp"
+    },
+    "BifrostPotion": {
+      "SoundID.Item3": "gulp"
+    },
+    "BlessingPotion": {
+      "SoundID.Item3": "gulp"
+    },
+    "FreyrsPotion": {
+      "SoundID.Item3": "gulp"
+    },
+    "MimirsPotion": {
+      "SoundID.Item3": "gulp"
+    },
+    "ThorsValorPotion": {
+      "SoundID.Item3": "gulp"
+    },
+    "TricksterPotion": {
+      "SoundID.Item3": "gulp"
+    },
+    "TyrsPotion": {
+      "SoundID.Item3": "gulp"
+    },
+    "HallMeadPotion": {
+      "SoundID.Item3": "gulp_mead"
+    },
+    "Fenrir": {
+      "SoundID.NPCHit54": "fenrir_hit",
+      "SoundID.NPCDeath6": "fenrir_death",
+      "SoundID.Roar": "fenrir_roar",
+      "SoundID.Item8": "stomp"
+    },
+    "Nidhogg": {
+      "SoundID.NPCHit54": "nidhogg_hit",
+      "SoundID.NPCDeath6": "nidhogg_death",
+      "SoundID.Roar": "nidhogg_roar",
+      "SoundID.Item8": "stomp"
+    },
+    "Surtr": {
+      "SoundID.NPCHit54": "surtr_hit",
+      "SoundID.NPCDeath6": "surtr_death",
+      "SoundID.Roar": "surtr_roar",
+      "SoundID.Item8": "stomp"
+    },
+    "Hel": {
+      "SoundID.NPCHit54": "hel_hit",
+      "SoundID.NPCDeath6": "hel_death",
+      "SoundID.Roar": "hel_roar",
+      "SoundID.Item8": "stomp"
+    }
   }
- ],
- "map": {
-  "default": {
-   "SoundID.Tink": "rune_tink",
-   "SoundID.Item8": "magic_cast",
-   "SoundID.Item20": "fire_burst",
-   "SoundID.Item14": "fire_burst",
-   "SoundID.NPCHit1": "hit_flesh",
-   "SoundID.NPCDeath1": "death_grunt"
-  },
-  "DraugrBlade": {
-   "SoundID.Item1": "swing_draugr"
-  },
-  "Mjolnir": {
-   "SoundID.Item1": "swing_mjolnir"
-  },
-  "Gungnir": {
-   "SoundID.Item1": "swing_gungnir"
-  },
-  "Laevateinn": {
-   "SoundID.Item1": "swing_laevateinn"
-  },
-  "NidhoggFang": {
-   "SoundID.Item1": "swing_fang"
-  },
-  "ValkyrieSpear": {
-   "SoundID.Item1": "swing_valkyrie"
-  },
-  "StaffOfStorms": {
-   "SoundID.Item43": "storm_staff"
-  },
-  "HelsGrasp": {
-   "SoundID.Item43": "hel_grasp"
-  },
-  "FreyrsBow": {
-   "SoundID.Item5": "bow_freyr"
-  },
-  "FenrirsChain": {
-   "SoundID.Roar": "summon_fenrir"
-  },
-  "NidhoggSummon": {
-   "SoundID.Roar": "summon_nidhogg"
-  },
-  "SurtrSummon": {
-   "SoundID.Roar": "summon_surtr"
-  },
-  "HelSummon": {
-   "SoundID.Roar": "summon_hel"
-  },
-  "Draugr": {
-   "SoundID.NPCHit1": "draugr_hit",
-   "SoundID.NPCDeath1": "draugr_death"
-  },
-  "Troll": {
-   "SoundID.NPCHit1": "troll_hit",
-   "SoundID.NPCDeath1": "troll_death"
-  },
-  "Jotunn": {
-   "SoundID.NPCHit1": "jotunn_hit",
-   "SoundID.NPCDeath1": "jotunn_death"
-  },
-  "OdinsRaven": {
-   "SoundID.NPCHit1": "raven_hit",
-   "SoundID.NPCDeath1": "raven_death"
-  },
-  "Ratatoskr": {
-   "SoundID.NPCHit1": "squirrel_hit",
-   "SoundID.NPCDeath1": "squirrel_death"
-  },
-  "Sleipnir": {
-   "SoundID.NPCHit1": "sleipnir_hit",
-   "SoundID.NPCDeath1": "sleipnir_death"
-  },
-  "Valkyrie": {
-   "SoundID.NPCHit1": "valkyrie_hit",
-   "SoundID.NPCDeath1": "valkyrie_death"
-  },
-  "Warg": {
-   "SoundID.NPCHit1": "warg_hit",
-   "SoundID.NPCDeath1": "warg_death"
-  },
-  "AegisPotion": {
-   "SoundID.Item3": "gulp"
-  },
-  "AllFathersEyePotion": {
-   "SoundID.Item3": "gulp"
-  },
-  "BifrostPotion": {
-   "SoundID.Item3": "gulp"
-  },
-  "BlessingPotion": {
-   "SoundID.Item3": "gulp"
-  },
-  "FreyrsPotion": {
-   "SoundID.Item3": "gulp"
-  },
-  "MimirsPotion": {
-   "SoundID.Item3": "gulp"
-  },
-  "ThorsValorPotion": {
-   "SoundID.Item3": "gulp"
-  },
-  "TricksterPotion": {
-   "SoundID.Item3": "gulp"
-  },
-  "TyrsPotion": {
-   "SoundID.Item3": "gulp"
-  },
-  "HallMeadPotion": {
-   "SoundID.Item3": "gulp_mead"
-  },
-  "Fenrir": {
-   "SoundID.NPCHit54": "fenrir_hit",
-   "SoundID.NPCDeath6": "fenrir_death",
-   "SoundID.Roar": "fenrir_roar",
-   "SoundID.Item8": "stomp"
-  },
-  "Nidhogg": {
-   "SoundID.NPCHit54": "nidhogg_hit",
-   "SoundID.NPCDeath6": "nidhogg_death",
-   "SoundID.Roar": "nidhogg_roar",
-   "SoundID.Item8": "stomp"
-  },
-  "Surtr": {
-   "SoundID.NPCHit54": "surtr_hit",
-   "SoundID.NPCDeath6": "surtr_death",
-   "SoundID.Roar": "surtr_roar",
-   "SoundID.Item8": "stomp"
-  },
-  "Hel": {
-   "SoundID.NPCHit54": "hel_hit",
-   "SoundID.NPCDeath6": "hel_death",
-   "SoundID.Roar": "hel_roar",
-   "SoundID.Item8": "stomp"
-  }
- }
 }

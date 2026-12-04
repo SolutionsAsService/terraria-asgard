@@ -25,7 +25,7 @@ namespace Asgard.NPCs
             NPC.damage = 85;
             NPC.defense = 28;
             NPC.lifeMax = 15000;
-            NPC.HitSound = new SoundStyle("Asgard/Sounds/hel_hit");
+            NPC.HitSound = new SoundStyle("Asgard/Sounds/hel_hit", 2) { Volume = 0.9f, MaxInstances = 4 };
             NPC.DeathSound = new SoundStyle("Asgard/Sounds/hel_death");
             NPC.knockBackResist = 0f;
             NPC.value = Item.buyPrice(gold: 5);
@@ -125,7 +125,7 @@ namespace Asgard.NPCs
                             Vector2 vel = aim.RotatedBy(spread) * 9.0f;
                             Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, vel, ModContent.ProjectileType<Projectiles.HelWisp>(), 55, 0f, Main.myPlayer);
                         }
-                        SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/fire_burst"), NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/fire_burst", 2) { MaxInstances = 3 }, NPC.Center);
                     }
                     if (timer > 70f)
                     {
@@ -143,7 +143,7 @@ namespace Asgard.NPCs
                         {
                             NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X + (i - minions / 2) * 40, (int)NPC.Center.Y, ModContent.NPCType<NPCs.Draugr>());
                         }
-                        SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/stomp"), NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/stomp", 3) { Volume = 0.8f, MaxInstances = 5 }, NPC.Center);
                     }
                     if (timer > 70f)
                     {
@@ -162,7 +162,7 @@ namespace Asgard.NPCs
                             Vector2 at = new Vector2(target.Center.X + (i - n / 2f) * 60.0f + Main.rand.Next(-20, 21), target.Center.Y - 520f);
                             Projectile.NewProjectile(NPC.GetSource_FromAI(), at, new Vector2(0f, 9.0f), ModContent.ProjectileType<Projectiles.HelWisp>(), 55, 0f, Main.myPlayer);
                         }
-                        SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/stomp"), target.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/stomp", 3) { Volume = 0.8f, MaxInstances = 5 }, target.Center);
                     }
                     if (timer > 152f)
                     {

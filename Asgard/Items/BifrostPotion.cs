@@ -24,7 +24,7 @@ namespace Asgard.Items
             Item.useAnimation = 17;
             Item.useTime = 17;
             Item.useStyle = ItemUseStyleID.DrinkLiquid;
-            Item.UseSound = new SoundStyle("Asgard/Sounds/gulp");
+            Item.UseSound = new SoundStyle("Asgard/Sounds/gulp", 2) { MaxInstances = 3 };
             Item.consumable = true;
             Item.buffType = ModContent.BuffType<Buffs.BifrostSpark>();
             Item.buffTime = 28800;

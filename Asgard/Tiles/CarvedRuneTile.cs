@@ -16,7 +16,7 @@ namespace Asgard.Tiles
             Main.tileBlockLight[Type] = true;
             AddMapEntry(new Color(106, 106, 128));
             DustType = DustID.Stone;
-            HitSound = new SoundStyle("Asgard/Sounds/rune_tink");
+            HitSound = new SoundStyle("Asgard/Sounds/rune_tink", 3) { Volume = 0.8f, MaxInstances = 5 };
             MineResist = 2.0f;
             MinPick = 0;
         }

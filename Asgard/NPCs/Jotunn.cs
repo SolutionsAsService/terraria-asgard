@@ -21,8 +21,8 @@ namespace Asgard.NPCs
             NPC.damage = 52;
             NPC.defense = 18;
             NPC.lifeMax = 340;
-            NPC.HitSound = new SoundStyle("Asgard/Sounds/jotunn_hit");
-            NPC.DeathSound = new SoundStyle("Asgard/Sounds/jotunn_death");
+            NPC.HitSound = new SoundStyle("Asgard/Sounds/jotunn_hit", 3) { Volume = 0.8f, MaxInstances = 5 };
+            NPC.DeathSound = new SoundStyle("Asgard/Sounds/jotunn_death", 2) { Volume = 0.9f, MaxInstances = 4 };
             NPC.knockBackResist = 0.05f;
             NPC.value = 900.0f;
             NPC.aiStyle = NPCAIStyleID.Fighter;

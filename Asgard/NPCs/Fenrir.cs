@@ -25,7 +25,7 @@ namespace Asgard.NPCs
             NPC.damage = 70;
             NPC.defense = 22;
             NPC.lifeMax = 5200;
-            NPC.HitSound = new SoundStyle("Asgard/Sounds/fenrir_hit");
+            NPC.HitSound = new SoundStyle("Asgard/Sounds/fenrir_hit", 2) { Volume = 0.9f, MaxInstances = 4 };
             NPC.DeathSound = new SoundStyle("Asgard/Sounds/fenrir_death");
             NPC.knockBackResist = 0f;
             NPC.value = Item.buyPrice(gold: 5);
@@ -133,7 +133,7 @@ namespace Asgard.NPCs
                                 Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Bottom, vel, ModContent.ProjectileType<Projectiles.FenrirRock>(), 45, 0f, Main.myPlayer);
                             }
                         }
-                        SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/fire_burst"), NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/fire_burst", 2) { MaxInstances = 3 }, NPC.Center);
                         ToHover();
                     }
                     break;
@@ -148,7 +148,7 @@ namespace Asgard.NPCs
                         {
                             NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X + (i - minions / 2) * 40, (int)NPC.Center.Y, ModContent.NPCType<NPCs.Draugr>());
                         }
-                        SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/stomp"), NPC.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/stomp", 3) { Volume = 0.8f, MaxInstances = 5 }, NPC.Center);
                     }
                     if (timer > 70f)
                     {

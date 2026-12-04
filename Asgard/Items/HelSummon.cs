@@ -37,7 +37,7 @@ namespace Asgard.Items
         {
             if (player.whoAmI == Main.myPlayer)
             {
-                SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/summon_hel"), player.position);
+                SoundEngine.PlaySound(new SoundStyle("Asgard/Sounds/summon_hel", 2) { MaxInstances = 3 }, player.position);
                 int type = ModContent.NPCType<NPCs.Hel>();
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
