@@ -51,8 +51,42 @@ namespace Asgard.NPCs
             NPC.ai[2] = 0f;
         }
 
+        private int partTimer;
+
+        /// <summary>Spawn the boss's parts on the first ticks, and grow back any that were killed, every 15 seconds.</summary>
+        private void PartsTick()
+        {
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                return;
+            }
+            partTimer++;
+            if (partTimer != 2 && partTimer % 900 != 0)
+            {
+                return;
+            }
+            int[] types = new int[] { ModContent.NPCType<FenrirChainCollar>(), ModContent.NPCType<FenrirChainBack>(), ModContent.NPCType<FenrirChainLeg>() };
+            foreach (int pt in types)
+            {
+                bool found = false;
+                for (int i = 0; i < Main.maxNPCs; i++)
+                {
+                    NPC n = Main.npc[i];
+                    if (n.active && n.type == pt && (int)n.ai[0] == NPC.whoAmI)
+                    {
+                        found = true;
+                    }
+                }
+                if (!found)
+                {
+                    NPC.NewNPC(NPC.GetSource_FromAI(), (int)NPC.Center.X, (int)NPC.Center.Y, pt, 0, NPC.whoAmI);
+                }
+            }
+        }
+
         public override void AI()
         {
+            PartsTick();
             NPC.TargetClosest(true);
             Player target = Main.player[NPC.target];
             if (!target.active || target.dead)

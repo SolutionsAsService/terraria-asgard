@@ -445,6 +445,9 @@ Mods: {
 			Nidhogg.DisplayName: Nidhögg
 			Surtr.DisplayName: Surtr, Lord of Muspelheim
 			Hel.DisplayName: Hel, Queen of Niflheim
+			FenrirChainCollar.DisplayName: Gleipnir Chain
+			FenrirChainBack.DisplayName: Gleipnir Chain
+			FenrirChainLeg.DisplayName: Gleipnir Chain
 			NidhoggCoil.DisplayName: Nidhogg's Coil
 			NidhoggCoilTip.DisplayName: Nidhogg's Coil
 		}
@@ -1008,6 +1011,9 @@ Items: {
 NPCs: {
 	Draugr.DisplayName: Draugr
 	Fenrir.DisplayName: Fenrir
+	FenrirChainBack.DisplayName: Fenrir Chain Back
+	FenrirChainCollar.DisplayName: Fenrir Chain Collar
+	FenrirChainLeg.DisplayName: Fenrir Chain Leg
 	Hel.DisplayName: Hel
 	Jotunn.DisplayName: Jotunn
 	Nidhogg.DisplayName: Nidhogg
