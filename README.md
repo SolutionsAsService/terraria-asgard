@@ -47,3 +47,5 @@ python3 tools/shadwtmod/tmod.py . gen|lint|check|preview
 - **Measured only:** `armor check` (5 sets inside the vanilla envelope), `preview/sfx-report.json` (49 sounds: length, loudness, clipping), `preview/music-report.json`, the stub compile, `tools/check_site.py`.
 - **Unverified:** the sound variants, volumes and instance limits are unheard; how any sprite, armour piece, sound or the music looks and sounds in the game client (a dedicated server draws and plays nothing); boss balance; combat; multiplayer; the Sleipnir sprite is the roughest.
 - **Not done this run:** new sprites (the 2026-11 round-2 art stands) and new content: the roster is already large (62 items, 8 creatures, 4 bosses, 3 structures); only generator sync, sounds, music, boot test, CI and the site were added.
+
+**Multi-part bosses.** Nidhogg is a worm: a head leading a chain of 12 shootable coil segments (each wounds Nidhogg 2% when destroyed). Multi-part bosses are built and loaded in a server, never played.

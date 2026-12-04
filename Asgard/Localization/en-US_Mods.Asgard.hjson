@@ -445,6 +445,8 @@ Mods: {
 			Nidhogg.DisplayName: Nidhögg
 			Surtr.DisplayName: Surtr, Lord of Muspelheim
 			Hel.DisplayName: Hel, Queen of Niflheim
+			NidhoggCoil.DisplayName: Nidhogg's Coil
+			NidhoggCoilTip.DisplayName: Nidhogg's Coil
 		}
 
 		Projectiles: {
@@ -1009,6 +1011,8 @@ NPCs: {
 	Hel.DisplayName: Hel
 	Jotunn.DisplayName: Jotunn
 	Nidhogg.DisplayName: Nidhogg
+	NidhoggCoil.DisplayName: Nidhogg Coil
+	NidhoggCoilTip.DisplayName: Nidhogg Coil Tip
 	OdinsRaven.DisplayName: Odins Raven
 	Ratatoskr.DisplayName: Ratatoskr
 	Sleipnir.DisplayName: Sleipnir

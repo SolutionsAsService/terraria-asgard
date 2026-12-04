@@ -80,7 +80,7 @@ def make_og(img_fns):
     c.rect(0, 296, 599, 299, (224, 101, 74, 255))
     x = 10
     for b in BOSSES:
-        spr = norse_reg.BOSSES[b["sprite"].split(":")[1]](0, *b.get("size", (100, 130)))
+        spr = tmod.boss_assembled(b, 0)[0]
         c.paste(spr, x, 290 - spr.h)
         x += spr.w - 6
     art.label(c, "ASGARD", 18, 14, (236, 228, 208, 255), 6)
@@ -92,7 +92,7 @@ def make_images():
     img = {}
     for n in BOSSES:
         kind = n["sprite"].split(":")[1]
-        img[n["id"]] = png(norse_reg.BOSSES[kind](0, *n.get("size", (100, 130))), f"boss-{n['id'].lower()}.png")
+        img[n["id"]] = png(tmod.boss_assembled(n, 0)[0], f"boss-{n['id'].lower()}.png")
     for n in ENEMIES:
         fn, _ = norse_reg.ENEMIES.get(n["sprite"]) or tmod.ENEMY_FRAMES[n["sprite"]]
         img[n["id"]] = png(fn(0), f"enemy-{n['id'].lower()}.png")
