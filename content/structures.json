@@ -226,10 +226,10 @@
   "site": "surface",
   "width": 60,
   "tile_map": {
-   "B": "RuneStoneBrick",
+   "B": "LongshipPlank",
    "G": "ValhallaGold",
    "H": "CarvedRune",
-   "L": "AsgardTimber"
+   "L": "SailCloth"
   },
   "wall": "StoneSlab",
   "column_wall": "StoneSlab",

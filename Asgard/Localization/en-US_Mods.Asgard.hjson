@@ -430,6 +430,16 @@ Mods: {
 				DisplayName: Hel Stone
 				Tooltip: ""
 			}
+
+			LongshipPlank: {
+				DisplayName: Longship Plank
+				Tooltip: ""
+			}
+
+			SailCloth: {
+				DisplayName: Sail Cloth
+				Tooltip: ""
+			}
 		}
 
 		NPCs: {
@@ -777,6 +787,11 @@ Items: {
 		Tooltip: ""
 	}
 
+	LongshipPlank: {
+		DisplayName: Longship Plank
+		Tooltip: ""
+	}
+
 	MimirGlass: {
 		DisplayName: Mimir Glass
 		Tooltip: ""
@@ -854,6 +869,11 @@ Items: {
 
 	SacredRoot: {
 		DisplayName: Sacred Root
+		Tooltip: ""
+	}
+
+	SailCloth: {
+		DisplayName: Sail Cloth
 		Tooltip: ""
 	}
 

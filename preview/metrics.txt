@@ -62,7 +62,7 @@
   SurtrBag               34x38  area   766  fill  69%  gaps    0  colours  14  nearest FenrirBag              122 
   HelBag                 34x38  area   740  fill  69%  gaps    0  colours  13  nearest SurtrBag               142 
   near twins: 0 of 62
-== tiles (9 sprites)
+== tiles (11 sprites)
   RuneStoneBrick         16x16  area   256  fill 100%  gaps    0  colours   7  nearest ValhallaGold             0 NEAR-TWIN
   ValhallaGold           16x16  area   256  fill 100%  gaps    0  colours   8  nearest RuneStoneBrick           0 NEAR-TWIN
   CarvedRune             16x16  area   256  fill 100%  gaps    0  colours   5  nearest RuneStoneBrick           0 NEAR-TWIN
@@ -72,7 +72,9 @@
   YggdrasilBark          16x16  area   256  fill 100%  gaps    0  colours   6  nearest RuneStoneBrick           0 NEAR-TWIN
   WorldTreeLeaves        16x16  area   256  fill 100%  gaps    0  colours   5  nearest RuneStoneBrick           0 NEAR-TWIN
   HelStone               16x16  area   256  fill 100%  gaps    0  colours   5  nearest RuneStoneBrick           0 NEAR-TWIN
-  near twins: 9 of 9
+  LongshipPlank          16x16  area   256  fill 100%  gaps    0  colours   4  nearest RuneStoneBrick           0 NEAR-TWIN
+  SailCloth              16x16  area   256  fill 100%  gaps    0  colours   5  nearest RuneStoneBrick           0 NEAR-TWIN
+  near twins: 11 of 11
 == enemies (8 sprites)
   Draugr                 40x56  area  1352  fill  62%  gaps   57  colours  19  nearest Valkyrie               776 
   Troll                  44x58  area  1669  fill  69%  gaps   11  colours  18  nearest Valkyrie               753 
@@ -84,8 +86,8 @@
   Sleipnir               64x46  area  1486  fill  53%  gaps   10  colours  14  nearest Warg                   744 
   near twins: 0 of 8
 == bosses (4 sprites)
-  Fenrir                 160x112  area  8836  fill  51%  gaps   16  colours  26  nearest Nidhogg               6493 
-  Nidhogg                160x110  area  6745  fill  48%  gaps    6  colours  22  nearest Hel                   5983 
-  Surtr                  120x150  area  9441  fill  56%  gaps    6  colours  13  nearest Hel                   6507 
-  Hel                    104x128  area  6556  fill  55%  gaps  286  colours  24  nearest Nidhogg               5983 
+  Fenrir                 272x176  area 20306  fill  53%  gaps  175  colours  56  nearest Nidhogg              18023 
+  Nidhogg                150x120  area  6885  fill  52%  gaps  119  colours  24  nearest Fenrir               18023 
+  Surtr                  230x270  area 41637  fill  67%  gaps 1877  colours  56  nearest Hel                  15899 
+  Hel                    210x270  area 46384  fill  82%  gaps 1497  colours  56  nearest Surtr                15899 
   near twins: 0 of 4

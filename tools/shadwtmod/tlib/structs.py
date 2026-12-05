@@ -534,7 +534,7 @@ def colossus(spec=None):
 
 def longship(spec=None):
     """A stranded longship, 60 wide and 24 tall: a clinker hull (B timber) with a curled prow and stern, a row of round shields (G) along the gunwale, a mast with a
-    striped sail (G and H) and a hold you drop into from the deck. Chests in the hold. L is the planking line."""
+    striped sail (L cloth, H rune stripes) and a hold you drop into from the deck. Chests in the hold. H is the carved planking line and the sail stripe, L the sail cloth."""
     spec = spec or {}
     W, A, D = spec.get("width", 60), 24, 3
     R = A + D
@@ -544,7 +544,7 @@ def longship(spec=None):
     for k, (x0, x1) in enumerate(rows):
         fill(x0, x1, A - 1 - k, A - 1 - k, "B")
     for k in (1, 3):
-        fill(rows[k][0] + 1, rows[k][1] - 1, A - 1 - k, A - 1 - k, "L")   # the planking lines
+        fill(rows[k][0] + 1, rows[k][1] - 1, A - 1 - k, A - 1 - k, "H")   # the carved planking lines
     fill(54, 58, A - 12, A - 7, "B")                                   # the prow curls up
     fill(56, 59, A - 15, A - 13, "B"); fill(57, 59, A - 16, A - 16, "G")
     fill(1, 4, A - 11, A - 7, "B")                                     # the stern post
@@ -555,7 +555,7 @@ def longship(spec=None):
     fill(12, 48, A - 1, A - 1, "B")
     fill(29, 30, A - 22, A - 7, "B")                                   # the mast
     fill(20, 39, A - 21, A - 21, "B")                                  # the yard
-    fill(22, 37, A - 20, A - 10, "G")                                  # the sail
+    fill(22, 37, A - 20, A - 10, "L")                                  # the sail (cloth)
     for x in range(23, 37, 4):
         fill(x, x + 1, A - 20, A - 10, "H")
     for x in (16, 44):

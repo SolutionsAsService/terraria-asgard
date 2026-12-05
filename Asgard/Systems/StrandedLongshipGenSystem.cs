@@ -143,10 +143,10 @@ namespace Asgard.Systems
                 }
             }
             Dictionary<char, int> tiles = new Dictionary<char, int>();
-            tiles['B'] = ModContent.TileType<Tiles.RuneStoneBrickTile>();
+            tiles['B'] = ModContent.TileType<Tiles.LongshipPlankTile>();
             tiles['G'] = ModContent.TileType<Tiles.ValhallaGoldTile>();
             tiles['H'] = ModContent.TileType<Tiles.CarvedRuneTile>();
-            tiles['L'] = ModContent.TileType<Tiles.AsgardTimberTile>();
+            tiles['L'] = ModContent.TileType<Tiles.SailClothTile>();
             for (int r = 0; r < H; r++)
             {
                 progress.Set(r / (float)H);

@@ -79,5 +79,49 @@
   "map_color": "#2a2a38",
   "dust": "Stone",
   "pattern_v1": "blackmarble"
+ },
+ {
+  "id": "LongshipPlank",
+  "name": "Longship Plank",
+  "tooltip": "Tarred clinker planking.",
+  "pattern": "timber",
+  "palette": "wood",
+  "map_color": "#6a4a28",
+  "dust": "WoodFurniture",
+  "resist": 2,
+  "recipe": {
+   "ingredients": [
+    [
+     "vanilla:Wood",
+     4
+    ]
+   ],
+   "station": "vanilla:WorkBenches",
+   "count": 4
+  }
+ },
+ {
+  "id": "SailCloth",
+  "name": "Sail Cloth",
+  "tooltip": "Heavy woollen sailcloth.",
+  "pattern": "brick",
+  "palette": "linen",
+  "map_color": "#d8ceac",
+  "dust": "Silk",
+  "resist": 1,
+  "recipe": {
+   "ingredients": [
+    [
+     "vanilla:Wood",
+     1
+    ],
+    [
+     "vanilla:Cobweb",
+     3
+    ]
+   ],
+   "station": "vanilla:WorkBenches",
+   "count": 4
+  }
  }
 ]
