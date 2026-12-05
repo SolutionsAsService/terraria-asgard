@@ -1,476 +1,714 @@
 [
- {
-  "id": "ValhallaHall",
-  "kind": "greek_temple",
-  "site": "surface",
-  "width": 65,
-  "tile_map": {
-   "B": "RuneStoneBrick",
-   "G": "ValhallaGold",
-   "H": "CarvedRune",
-   "L": "AsgardTimber"
+  {
+    "id": "ValhallaHall",
+    "kind": "greek_temple",
+    "site": "surface",
+    "width": 65,
+    "tile_map": {
+      "B": "RuneStoneBrick",
+      "G": "ValhallaGold",
+      "H": "CarvedRune",
+      "L": "AsgardTimber"
+    },
+    "wall": "StoneSlab",
+    "column_wall": "StoneSlab",
+    "chest_loot": {
+      "cella": [
+        {
+          "item": "mod:RuneStone",
+          "denom": 1,
+          "min": 3,
+          "max": 8
+        },
+        {
+          "item": "mod:Gungnir",
+          "denom": 5
+        },
+        {
+          "item": "mod:HeimdallsEye",
+          "denom": 4
+        },
+        {
+          "item": "mod:ValhallaHoney",
+          "denom": 1,
+          "min": 2,
+          "max": 5
+        },
+        {
+          "item": "vanilla:GoldCoin",
+          "denom": 1,
+          "min": 5,
+          "max": 12
+        }
+      ],
+      "crypt": [
+        {
+          "item": "mod:ThunderIron",
+          "denom": 1,
+          "min": 3,
+          "max": 8
+        },
+        {
+          "item": "mod:Mjolnir",
+          "denom": 7
+        },
+        {
+          "item": "mod:TyrsShield",
+          "denom": 4
+        },
+        {
+          "item": "mod:HallMeadPotion",
+          "denom": 2,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "item": "vanilla:GoldCoin",
+          "denom": 1,
+          "min": 8,
+          "max": 18
+        }
+      ]
+    }
   },
-  "wall": "StoneSlab",
-  "column_wall": "StoneSlab",
-  "chest_loot": {
-   "cella": [
-    {
-     "item": "mod:RuneStone",
-     "denom": 1,
-     "min": 3,
-     "max": 8
+  {
+    "id": "HelsHollow",
+    "kind": "labyrinth",
+    "site": "underground",
+    "cells": [
+      13,
+      6
+    ],
+    "seed": 9,
+    "shaft": true,
+    "tile_map": {
+      "B": "HelStone",
+      "G": "HelStone",
+      "H": "CarvedRune",
+      "L": "RuneMoss"
     },
-    {
-     "item": "mod:Gungnir",
-     "denom": 5
-    },
-    {
-     "item": "mod:HeimdallsEye",
-     "denom": 4
-    },
-    {
-     "item": "mod:ValhallaHoney",
-     "denom": 1,
-     "min": 2,
-     "max": 5
-    },
-    {
-     "item": "vanilla:GoldCoin",
-     "denom": 1,
-     "min": 5,
-     "max": 12
+    "wall": "StoneSlab",
+    "column_wall": "StoneSlab",
+    "chest_loot": {
+      "great": [
+        {
+          "item": "mod:Gjallarhorn",
+          "denom": 1
+        },
+        {
+          "item": "mod:FenrirsChain",
+          "denom": 1
+        },
+        {
+          "item": "mod:OdinsMantle",
+          "denom": 2
+        },
+        {
+          "item": "vanilla:GoldCoin",
+          "denom": 1,
+          "min": 15,
+          "max": 30
+        }
+      ],
+      "dead_end": [
+        {
+          "item": "mod:RuneStone",
+          "denom": 1,
+          "min": 2,
+          "max": 6
+        },
+        {
+          "item": "mod:SerpentScale",
+          "denom": 2,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "item": "mod:FreyrsTotem",
+          "denom": 8
+        },
+        {
+          "item": "vanilla:GoldCoin",
+          "denom": 1,
+          "min": 2,
+          "max": 8
+        }
+      ]
     }
-   ],
-   "crypt": [
-    {
-     "item": "mod:ThunderIron",
-     "denom": 1,
-     "min": 3,
-     "max": 8
-    },
-    {
-     "item": "mod:Mjolnir",
-     "denom": 7
-    },
-    {
-     "item": "mod:TyrsShield",
-     "denom": 4
-    },
-    {
-     "item": "mod:HallMeadPotion",
-     "denom": 2,
-     "min": 1,
-     "max": 3
-    },
-    {
-     "item": "vanilla:GoldCoin",
-     "denom": 1,
-     "min": 8,
-     "max": 18
-    }
-   ]
-  }
- },
- {
-  "id": "HelsHollow",
-  "kind": "labyrinth",
-  "site": "underground",
-  "cells": [
-   13,
-   6
-  ],
-  "seed": 9,
-  "shaft": true,
-  "tile_map": {
-   "B": "HelStone",
-   "G": "HelStone",
-   "H": "CarvedRune",
-   "L": "RuneMoss"
   },
-  "wall": "StoneSlab",
-  "column_wall": "StoneSlab",
-  "chest_loot": {
-   "great": [
-    {
-     "item": "mod:Gjallarhorn",
-     "denom": 1
+  {
+    "id": "Yggdrasil",
+    "kind": "world_tree",
+    "site": "surface",
+    "foundation": "Dirt",
+    "tile_map": {
+      "B": "YggdrasilBark",
+      "G": "WorldTreeLeaves",
+      "H": "CarvedRune",
+      "L": "AsgardTimber"
     },
-    {
-     "item": "mod:FenrirsChain",
-     "denom": 1
-    },
-    {
-     "item": "mod:OdinsMantle",
-     "denom": 2
-    },
-    {
-     "item": "vanilla:GoldCoin",
-     "denom": 1,
-     "min": 15,
-     "max": 30
+    "wall": "LivingWood",
+    "column_wall": "LivingWood",
+    "chest_loot": {
+      "valhalla": [
+        {
+          "item": "mod:ValkyrieSpear",
+          "denom": 4
+        },
+        {
+          "item": "mod:WorldTreeLeaf",
+          "denom": 1,
+          "min": 4,
+          "max": 10
+        },
+        {
+          "item": "mod:YggdrasilFruit",
+          "denom": 1,
+          "min": 2,
+          "max": 5
+        },
+        {
+          "item": "mod:HelsGrasp",
+          "denom": 25
+        },
+        {
+          "item": "mod:SleipnirsShoe",
+          "denom": 6
+        },
+        {
+          "item": "vanilla:GoldCoin",
+          "denom": 1,
+          "min": 8,
+          "max": 20
+        }
+      ],
+      "well": [
+        {
+          "item": "mod:MimirGlass",
+          "denom": 1,
+          "min": 3,
+          "max": 6
+        },
+        {
+          "item": "mod:MimirsPotion",
+          "denom": 1,
+          "min": 2,
+          "max": 4
+        },
+        {
+          "item": "mod:YggdrasilSap",
+          "denom": 1,
+          "min": 3,
+          "max": 8
+        },
+        {
+          "item": "mod:NidhoggSummon",
+          "denom": 3
+        },
+        {
+          "item": "mod:SurtrSummon",
+          "denom": 4
+        },
+        {
+          "item": "mod:HelSummon",
+          "denom": 4
+        },
+        {
+          "item": "mod:AcornOfRatatoskr",
+          "denom": 4
+        }
+      ]
     }
-   ],
-   "dead_end": [
-    {
-     "item": "mod:RuneStone",
-     "denom": 1,
-     "min": 2,
-     "max": 6
-    },
-    {
-     "item": "mod:SerpentScale",
-     "denom": 2,
-     "min": 1,
-     "max": 3
-    },
-    {
-     "item": "mod:FreyrsTotem",
-     "denom": 8
-    },
-    {
-     "item": "vanilla:GoldCoin",
-     "denom": 1,
-     "min": 2,
-     "max": 8
-    }
-   ]
-  }
- },
- {
-  "id": "Yggdrasil",
-  "kind": "world_tree",
-  "site": "surface",
-  "foundation": "Dirt",
-  "tile_map": {
-   "B": "YggdrasilBark",
-   "G": "WorldTreeLeaves",
-   "H": "CarvedRune",
-   "L": "AsgardTimber"
   },
-  "wall": "LivingWood",
-  "column_wall": "LivingWood",
-  "chest_loot": {
-   "valhalla": [
-    {
-     "item": "mod:ValkyrieSpear",
-     "denom": 4
+  {
+    "id": "StrandedLongship",
+    "kind": "longship",
+    "site": "surface",
+    "width": 60,
+    "tile_map": {
+      "B": "LongshipPlank",
+      "G": "ValhallaGold",
+      "H": "CarvedRune",
+      "L": "SailCloth"
     },
-    {
-     "item": "mod:WorldTreeLeaf",
-     "denom": 1,
-     "min": 4,
-     "max": 10
-    },
-    {
-     "item": "mod:YggdrasilFruit",
-     "denom": 1,
-     "min": 2,
-     "max": 5
-    },
-    {
-     "item": "mod:HelsGrasp",
-     "denom": 25
-    },
-    {
-     "item": "mod:SleipnirsShoe",
-     "denom": 6
-    },
-    {
-     "item": "vanilla:GoldCoin",
-     "denom": 1,
-     "min": 8,
-     "max": 20
+    "wall": "StoneSlab",
+    "column_wall": "StoneSlab",
+    "chest_loot": {
+      "hold": [
+        {
+          "item": "mod:ThunderIron",
+          "min": 3,
+          "max": 7
+        },
+        {
+          "item": "vanilla:GoldCoin",
+          "min": 3,
+          "max": 9
+        },
+        {
+          "item": "mod:HallMeadPotion",
+          "min": 1,
+          "max": 2,
+          "chance": 0.6
+        },
+        {
+          "item": "mod:DraugrBlade",
+          "min": 1,
+          "max": 1,
+          "chance": 0.2
+        },
+        {
+          "item": "mod:FreyrsBow",
+          "min": 1,
+          "max": 1,
+          "chance": 0.12
+        }
+      ]
     }
-   ],
-   "well": [
-    {
-     "item": "mod:MimirGlass",
-     "denom": 1,
-     "min": 3,
-     "max": 6
-    },
-    {
-     "item": "mod:MimirsPotion",
-     "denom": 1,
-     "min": 2,
-     "max": 4
-    },
-    {
-     "item": "mod:YggdrasilSap",
-     "denom": 1,
-     "min": 3,
-     "max": 8
-    },
-    {
-     "item": "mod:NidhoggSummon",
-     "denom": 3
-    },
-    {
-     "item": "mod:SurtrSummon",
-     "denom": 4
-    },
-    {
-     "item": "mod:HelSummon",
-     "denom": 4
-    },
-    {
-     "item": "mod:AcornOfRatatoskr",
-     "denom": 4
-    }
-   ]
-  }
- },
- {
-  "id": "StrandedLongship",
-  "kind": "longship",
-  "site": "surface",
-  "width": 60,
-  "tile_map": {
-   "B": "LongshipPlank",
-   "G": "ValhallaGold",
-   "H": "CarvedRune",
-   "L": "SailCloth"
   },
-  "wall": "StoneSlab",
-  "column_wall": "StoneSlab",
-  "chest_loot": {
-   "hold": [
-    {
-     "item": "mod:ThunderIron",
-     "min": 3,
-     "max": 7
+  {
+    "id": "NorneShrine",
+    "kind": "ruined_shrine",
+    "site": "surface",
+    "width": 31,
+    "tile_map": {
+      "B": "RuneStoneBrick",
+      "G": "ValhallaGold",
+      "H": "CarvedRune",
+      "L": "AsgardTimber"
     },
-    {
-     "item": "vanilla:GoldCoin",
-     "min": 3,
-     "max": 9
-    },
-    {
-     "item": "mod:HallMeadPotion",
-     "min": 1,
-     "max": 2,
-     "chance": 0.6
-    },
-    {
-     "item": "mod:DraugrBlade",
-     "min": 1,
-     "max": 1,
-     "chance": 0.2
-    },
-    {
-     "item": "mod:FreyrsBow",
-     "min": 1,
-     "max": 1,
-     "chance": 0.12
+    "wall": "StoneSlab",
+    "column_wall": "StoneSlab",
+    "chest_loot": {
+      "relic_a": [
+        {
+          "item": "mod:RuneStone",
+          "min": 2,
+          "max": 6
+        },
+        {
+          "item": "mod:MimirsPotion",
+          "min": 1,
+          "max": 2,
+          "chance": 0.5
+        }
+      ],
+      "relic_b": [
+        {
+          "item": "mod:SpindleThread",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "item": "mod:RainbowShard",
+          "min": 1,
+          "max": 3,
+          "chance": 0.5
+        }
+      ],
+      "relic_c": [
+        {
+          "item": "mod:BifrostPotion",
+          "min": 1,
+          "max": 2,
+          "chance": 0.6
+        },
+        {
+          "item": "mod:ValkyrieFeather",
+          "min": 1,
+          "max": 2,
+          "chance": 0.3
+        },
+        {
+          "item": "vanilla:GoldCoin",
+          "min": 3,
+          "max": 8
+        }
+      ]
     }
-   ]
-  }
- },
- {
-  "id": "NorneShrine",
-  "kind": "ruined_shrine",
-  "site": "surface",
-  "width": 31,
-  "tile_map": {
-   "B": "RuneStoneBrick",
-   "G": "ValhallaGold",
-   "H": "CarvedRune",
-   "L": "AsgardTimber"
   },
-  "wall": "StoneSlab",
-  "column_wall": "StoneSlab",
-  "chest_loot": {
-   "relic_a": [
-    {
-     "item": "mod:RuneStone",
-     "min": 2,
-     "max": 6
+  {
+    "id": "HeimdallWatchtower",
+    "kind": "watchtower",
+    "site": "surface",
+    "width": 21,
+    "tile_map": {
+      "B": "RuneStoneBrick",
+      "G": "ValhallaGold",
+      "H": "CarvedRune",
+      "L": "TurfSod"
     },
-    {
-     "item": "mod:MimirsPotion",
-     "min": 1,
-     "max": 2,
-     "chance": 0.5
+    "wall": "StoneSlab",
+    "column_wall": "StoneSlab",
+    "chest_loot": {
+      "top": [
+        {
+          "item": "vanilla:GoldCoin",
+          "min": 3,
+          "max": 8
+        },
+        {
+          "item": "mod:HeimdallsEye",
+          "min": 1,
+          "max": 1,
+          "chance": 0.12
+        },
+        {
+          "item": "mod:ValhallaHoney",
+          "min": 1,
+          "max": 3,
+          "chance": 0.5
+        }
+      ],
+      "base": [
+        {
+          "item": "mod:RuneStone",
+          "min": 2,
+          "max": 6
+        },
+        {
+          "item": "vanilla:GoldCoin",
+          "min": 1,
+          "max": 3
+        }
+      ]
     }
-   ],
-   "relic_b": [
-    {
-     "item": "mod:SpindleThread",
-     "min": 1,
-     "max": 3
-    },
-    {
-     "item": "mod:RainbowShard",
-     "min": 1,
-     "max": 3,
-     "chance": 0.5
-    }
-   ],
-   "relic_c": [
-    {
-     "item": "mod:BifrostPotion",
-     "min": 1,
-     "max": 2,
-     "chance": 0.6
-    },
-    {
-     "item": "mod:ValkyrieFeather",
-     "min": 1,
-     "max": 2,
-     "chance": 0.3
-    },
-    {
-     "item": "vanilla:GoldCoin",
-     "min": 3,
-     "max": 8
-    }
-   ]
-  }
- },
- {
-  "id": "HeimdallWatchtower",
-  "kind": "watchtower",
-  "site": "surface",
-  "width": 21,
-  "tile_map": {
-   "B": "RuneStoneBrick",
-   "G": "ValhallaGold",
-   "H": "CarvedRune",
-   "L": "TurfSod"
   },
-  "wall": "StoneSlab",
-  "column_wall": "StoneSlab",
-  "chest_loot": {
-   "top": [
-    {
-     "item": "vanilla:GoldCoin",
-     "min": 3,
-     "max": 8
+  {
+    "id": "BifrostGate",
+    "kind": "gate",
+    "site": "surface",
+    "width": 45,
+    "tile_map": {
+      "B": "RuneStoneBrick",
+      "G": "ValhallaGold",
+      "H": "CarvedRune",
+      "L": "AsgardTimber"
     },
-    {
-     "item": "mod:HeimdallsEye",
-     "min": 1,
-     "max": 1,
-     "chance": 0.12
-    },
-    {
-     "item": "mod:ValhallaHoney",
-     "min": 1,
-     "max": 3,
-     "chance": 0.5
+    "wall": "StoneSlab",
+    "column_wall": "StoneSlab",
+    "chest_loot": {
+      "gate": [
+        {
+          "item": "vanilla:GoldCoin",
+          "min": 3,
+          "max": 8
+        },
+        {
+          "item": "mod:RainbowShard",
+          "min": 1,
+          "max": 3,
+          "chance": 0.5
+        },
+        {
+          "item": "mod:RuneStone",
+          "min": 2,
+          "max": 5
+        }
+      ]
     }
-   ],
-   "base": [
-    {
-     "item": "mod:RuneStone",
-     "min": 2,
-     "max": 6
-    },
-    {
-     "item": "vanilla:GoldCoin",
-     "min": 1,
-     "max": 3
-    }
-   ]
-  }
- },
- {
-  "id": "BifrostGate",
-  "kind": "gate",
-  "site": "surface",
-  "width": 45,
-  "tile_map": {
-   "B": "RuneStoneBrick",
-   "G": "ValhallaGold",
-   "H": "CarvedRune",
-   "L": "AsgardTimber"
   },
-  "wall": "StoneSlab",
-  "column_wall": "StoneSlab",
-  "chest_loot": {
-   "gate": [
-    {
-     "item": "vanilla:GoldCoin",
-     "min": 3,
-     "max": 8
+  {
+    "id": "GiantsBarrow",
+    "kind": "labyrinth",
+    "site": "underground",
+    "cells": [
+      11,
+      5
+    ],
+    "seed": 11,
+    "shaft": true,
+    "tile_map": {
+      "B": "HelStone",
+      "G": "HelStone",
+      "H": "CarvedRune",
+      "L": "RuneMoss"
     },
-    {
-     "item": "mod:RainbowShard",
-     "min": 1,
-     "max": 3,
-     "chance": 0.5
-    },
-    {
-     "item": "mod:RuneStone",
-     "min": 2,
-     "max": 5
+    "wall": "StoneSlab",
+    "column_wall": "StoneSlab",
+    "chest_loot": {
+      "great": [
+        {
+          "item": "mod:Gjallarhorn",
+          "denom": 1
+        },
+        {
+          "item": "mod:FenrirsChain",
+          "denom": 1
+        },
+        {
+          "item": "mod:OdinsMantle",
+          "denom": 2
+        },
+        {
+          "item": "vanilla:GoldCoin",
+          "denom": 1,
+          "min": 15,
+          "max": 30
+        }
+      ],
+      "dead_end": [
+        {
+          "item": "mod:RuneStone",
+          "denom": 1,
+          "min": 2,
+          "max": 6
+        },
+        {
+          "item": "mod:SerpentScale",
+          "denom": 2,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "item": "mod:FreyrsTotem",
+          "denom": 8
+        },
+        {
+          "item": "vanilla:GoldCoin",
+          "denom": 1,
+          "min": 2,
+          "max": 8
+        }
+      ]
     }
-   ]
-  }
- },
- {
-  "id": "GiantsBarrow",
-  "kind": "labyrinth",
-  "site": "underground",
-  "cells": [
-   11,
-   5
-  ],
-  "seed": 11,
-  "shaft": true,
-  "tile_map": {
-   "B": "HelStone",
-   "G": "HelStone",
-   "H": "CarvedRune",
-   "L": "RuneMoss"
   },
-  "wall": "StoneSlab",
-  "column_wall": "StoneSlab",
-  "chest_loot": {
-   "great": [
-    {
-     "item": "mod:Gjallarhorn",
-     "denom": 1
+  {
+    "id": "FrostGiantHall",
+    "kind": "greek_temple",
+    "site": "snow",
+    "width": 65,
+    "tile_map": {
+      "B": "FrostBrick",
+      "G": "ValhallaGold",
+      "H": "Rimestone",
+      "L": "Rimestone"
     },
-    {
-     "item": "mod:FenrirsChain",
-     "denom": 1
+    "wall": "StoneSlab",
+    "column_wall": "StoneSlab",
+    "chest_loot": {
+      "cella": [
+        {
+          "item": "mod:FrostGiantTear",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "item": "mod:RuneStone",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "item": "vanilla:GoldCoin",
+          "min": 2,
+          "max": 6
+        }
+      ],
+      "crypt": [
+        {
+          "item": "mod:FenrirsChain",
+          "chance": 0.35
+        },
+        {
+          "item": "mod:ThunderIron",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "item": "vanilla:GoldCoin",
+          "min": 4,
+          "max": 9
+        }
+      ]
     },
-    {
-     "item": "mod:OdinsMantle",
-     "denom": 2
+    "foundation": "SnowBlock"
+  },
+  {
+    "id": "JotunWatchtower",
+    "kind": "watchtower",
+    "site": "snow",
+    "width": 21,
+    "tile_map": {
+      "B": "FrostBrick",
+      "G": "ValhallaGold",
+      "H": "Rimestone",
+      "L": "Rimestone"
     },
-    {
-     "item": "vanilla:GoldCoin",
-     "denom": 1,
-     "min": 15,
-     "max": 30
+    "wall": "StoneSlab",
+    "column_wall": "StoneSlab",
+    "chest_loot": {
+      "top": [
+        {
+          "item": "mod:FrostGiantTear",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "item": "vanilla:GoldCoin",
+          "min": 2,
+          "max": 5
+        }
+      ],
+      "base": [
+        {
+          "item": "mod:RuneStone",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "item": "vanilla:GoldCoin",
+          "min": 1,
+          "max": 3
+        }
+      ]
+    },
+    "foundation": "SnowBlock"
+  },
+  {
+    "id": "IcebornDrakkar",
+    "kind": "longship",
+    "site": "snow",
+    "width": 60,
+    "tile_map": {
+      "B": "Rimestone",
+      "G": "ValhallaGold",
+      "H": "FrostBrick",
+      "L": "FrostBrick"
+    },
+    "wall": "StoneSlab",
+    "column_wall": "StoneSlab",
+    "chest_loot": {
+      "hold": [
+        {
+          "item": "mod:FrostGiantTear",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "item": "vanilla:GoldCoin",
+          "min": 2,
+          "max": 6
+        },
+        {
+          "item": "mod:DraugrBlade",
+          "chance": 0.25
+        }
+      ]
+    },
+    "foundation": "SnowBlock"
+  },
+  {
+    "id": "FimbulCryptOne",
+    "kind": "buried_vault",
+    "site": "buried",
+    "region": "ice",
+    "seed": 1,
+    "tile_map": {
+      "B": "Rimestone",
+      "G": "FrostBrick",
+      "H": "FrostBrick",
+      "L": "FrostBrick"
+    },
+    "wall": "StoneSlab",
+    "column_wall": "StoneSlab",
+    "chest_loot": {
+      "vault": [
+        {
+          "item": "mod:FrostGiantTear",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "item": "mod:FenrirsChain",
+          "chance": 0.25
+        },
+        {
+          "item": "vanilla:GoldCoin",
+          "min": 5,
+          "max": 12
+        },
+        {
+          "item": "mod:ThunderIron",
+          "min": 2,
+          "max": 6
+        }
+      ]
     }
-   ],
-   "dead_end": [
-    {
-     "item": "mod:RuneStone",
-     "denom": 1,
-     "min": 2,
-     "max": 6
+  },
+  {
+    "id": "FimbulCryptTwo",
+    "kind": "buried_vault",
+    "site": "buried",
+    "region": "ice",
+    "seed": 2,
+    "tile_map": {
+      "B": "Rimestone",
+      "G": "FrostBrick",
+      "H": "FrostBrick",
+      "L": "FrostBrick"
     },
-    {
-     "item": "mod:SerpentScale",
-     "denom": 2,
-     "min": 1,
-     "max": 3
-    },
-    {
-     "item": "mod:FreyrsTotem",
-     "denom": 8
-    },
-    {
-     "item": "vanilla:GoldCoin",
-     "denom": 1,
-     "min": 2,
-     "max": 8
+    "wall": "StoneSlab",
+    "column_wall": "StoneSlab",
+    "chest_loot": {
+      "vault": [
+        {
+          "item": "mod:FrostGiantTear",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "item": "mod:FenrirsChain",
+          "chance": 0.25
+        },
+        {
+          "item": "vanilla:GoldCoin",
+          "min": 5,
+          "max": 12
+        },
+        {
+          "item": "mod:ThunderIron",
+          "min": 2,
+          "max": 6
+        }
+      ]
     }
-   ]
+  },
+  {
+    "id": "FimbulCryptThree",
+    "kind": "buried_vault",
+    "site": "buried",
+    "region": "ice",
+    "seed": 3,
+    "tile_map": {
+      "B": "Rimestone",
+      "G": "FrostBrick",
+      "H": "FrostBrick",
+      "L": "FrostBrick"
+    },
+    "wall": "StoneSlab",
+    "column_wall": "StoneSlab",
+    "chest_loot": {
+      "vault": [
+        {
+          "item": "mod:FrostGiantTear",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "item": "mod:FenrirsChain",
+          "chance": 0.25
+        },
+        {
+          "item": "vanilla:GoldCoin",
+          "min": 5,
+          "max": 12
+        },
+        {
+          "item": "mod:ThunderIron",
+          "min": 2,
+          "max": 6
+        }
+      ]
+    }
   }
- }
 ]

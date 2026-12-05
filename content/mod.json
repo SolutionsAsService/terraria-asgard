@@ -1,7 +1,15 @@
 {
- "name": "Asgard",
- "display": "Asgard",
- "author": "SolutionsAsService",
- "version": "0.3.0",
- "description": "The Norse world in Terraria: the gods' relics and draughts, Yggdrasil, Valhalla, Hel's Hollow, draugr, trolls, frost giants, and Fenrir the Bound Wolf. A port of the Minecraft Asgard mod."
+  "name": "Asgard",
+  "display": "Asgard",
+  "author": "SolutionsAsService",
+  "version": "0.3.0",
+  "description": "The Norse world in Terraria: the gods' relics and draughts, Yggdrasil, Valhalla, Hel's Hollow, draugr, trolls, frost giants, and Fenrir the Bound Wolf. A port of the Minecraft Asgard mod.",
+  "ice": {
+    "extra": 130,
+    "depth": 90,
+    "spires": 28,
+    "lakes": 4,
+    "veins": 50,
+    "caves": 12
+  }
 }

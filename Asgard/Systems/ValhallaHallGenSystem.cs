@@ -34,12 +34,30 @@ namespace Asgard.Systems
             tasks.Insert(index + 1, new PassLegacy("ValhallaHall", GenerateValhallaHall));
         }
 
+        /// <summary>True for a solid tile that belongs to a floating island: below its solid run there is open sky for 30 tiles.</summary>
+        private static bool Floating(int x, int y)
+        {
+            int yy = y;
+            while (yy < Main.maxTilesY - 1 && Main.tile[x, yy].HasTile && Main.tileSolid[Main.tile[x, yy].TileType])
+            {
+                yy++;
+            }
+            for (int k = 0; k < 30 && yy + k < Main.maxTilesY - 1; k++)
+            {
+                if (Main.tile[x, yy + k].HasTile && Main.tileSolid[Main.tile[x, yy + k].TileType])
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
         private static int SurfaceY(int x)
         {
             for (int y = 60; y < (int)Main.worldSurface; y++)
             {
                 Tile tile = Main.tile[x, y];
-                if (tile.HasTile && Main.tileSolid[tile.TileType])
+                if (tile.HasTile && Main.tileSolid[tile.TileType] && !Floating(x, y))
                 {
                     return y;
                 }
@@ -50,6 +68,11 @@ namespace Asgard.Systems
         private static bool IsSand(int type)
         {
             return type == TileID.Sand || type == TileID.HardenedSand || type == TileID.Sandstone;
+        }
+
+        private static bool IsSnow(int type)
+        {
+            return type == TileID.SnowBlock || type == TileID.IceBlock || type == TileID.Slush;
         }
 
         private static void Put(Chest chest, ref int slot, int type, int stack)
@@ -73,7 +96,28 @@ namespace Asgard.Systems
             for (int attempt = 0; attempt < 400; attempt++)
             {
                 int x0 = WorldGen.genRand.Next(Main.maxTilesX / 8, Main.maxTilesX * 7 / 8 - W);
+                if (Systems.AsgardWorld.YggdrasilArea.Width > 0 && x0 < Systems.AsgardWorld.YggdrasilArea.X + Systems.AsgardWorld.YggdrasilArea.Width + 12 && x0 + W + 12 > Systems.AsgardWorld.YggdrasilArea.X)
+                {
+                    continue;
+                }
+                if (Systems.AsgardWorld.StrandedLongshipArea.Width > 0 && x0 < Systems.AsgardWorld.StrandedLongshipArea.X + Systems.AsgardWorld.StrandedLongshipArea.Width + 12 && x0 + W + 12 > Systems.AsgardWorld.StrandedLongshipArea.X)
+                {
+                    continue;
+                }
+                if (Systems.AsgardWorld.NorneShrineArea.Width > 0 && x0 < Systems.AsgardWorld.NorneShrineArea.X + Systems.AsgardWorld.NorneShrineArea.Width + 12 && x0 + W + 12 > Systems.AsgardWorld.NorneShrineArea.X)
+                {
+                    continue;
+                }
+                if (Systems.AsgardWorld.HeimdallWatchtowerArea.Width > 0 && x0 < Systems.AsgardWorld.HeimdallWatchtowerArea.X + Systems.AsgardWorld.HeimdallWatchtowerArea.Width + 12 && x0 + W + 12 > Systems.AsgardWorld.HeimdallWatchtowerArea.X)
+                {
+                    continue;
+                }
+                if (Systems.AsgardWorld.BifrostGateArea.Width > 0 && x0 < Systems.AsgardWorld.BifrostGateArea.X + Systems.AsgardWorld.BifrostGateArea.Width + 12 && x0 + W + 12 > Systems.AsgardWorld.BifrostGateArea.X)
+                {
+                    continue;
+                }
                 int sand = 0;
+                int snow = 0;
                 int ground = 0;
                 int count = 0;
                 int minY = int.MaxValue;
@@ -92,6 +136,10 @@ namespace Asgard.Systems
                     if (IsSand(t))
                     {
                         sand++;
+                    }
+                    else if (IsSnow(t))
+                    {
+                        snow++;
                     }
                     else if (t == TileID.Grass || t == TileID.Dirt || t == TileID.Stone)
                     {

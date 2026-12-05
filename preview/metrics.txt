@@ -62,7 +62,7 @@
   SurtrBag               34x38  area   766  fill  69%  gaps    0  colours  14  nearest FenrirBag              122 
   HelBag                 34x38  area   740  fill  69%  gaps    0  colours  13  nearest SurtrBag               142 
   near twins: 0 of 62
-== tiles (12 sprites)
+== tiles (14 sprites)
   RuneStoneBrick         16x16  area   256  fill 100%  gaps    0  colours   7  nearest ValhallaGold             0 NEAR-TWIN
   ValhallaGold           16x16  area   256  fill 100%  gaps    0  colours   8  nearest RuneStoneBrick           0 NEAR-TWIN
   CarvedRune             16x16  area   256  fill 100%  gaps    0  colours   5  nearest RuneStoneBrick           0 NEAR-TWIN
@@ -75,7 +75,9 @@
   LongshipPlank          16x16  area   256  fill 100%  gaps    0  colours   9  nearest RuneStoneBrick           0 NEAR-TWIN
   SailCloth              16x16  area   256  fill 100%  gaps    0  colours   8  nearest RuneStoneBrick           0 NEAR-TWIN
   TurfSod                16x16  area   256  fill 100%  gaps    0  colours  11  nearest RuneStoneBrick           0 NEAR-TWIN
-  near twins: 12 of 12
+  FrostBrick             16x16  area   256  fill 100%  gaps    0  colours   7  nearest RuneStoneBrick           0 NEAR-TWIN
+  Rimestone              16x16  area   256  fill 100%  gaps    0  colours   6  nearest RuneStoneBrick           0 NEAR-TWIN
+  near twins: 14 of 14
 == enemies (8 sprites)
   Draugr                 40x56  area  1352  fill  62%  gaps   57  colours  19  nearest Valkyrie               776 
   Troll                  44x58  area  1669  fill  69%  gaps   11  colours  18  nearest Valkyrie               753 

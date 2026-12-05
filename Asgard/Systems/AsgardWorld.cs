@@ -21,6 +21,12 @@ namespace Asgard.Systems
         public static Rectangle HeimdallWatchtowerArea;
         public static Rectangle BifrostGateArea;
         public static Rectangle GiantsBarrowArea;
+        public static Rectangle FrostGiantHallArea;
+        public static Rectangle JotunWatchtowerArea;
+        public static Rectangle IcebornDrakkarArea;
+        public static Rectangle FimbulCryptOneArea;
+        public static Rectangle FimbulCryptTwoArea;
+        public static Rectangle FimbulCryptThreeArea;
 
         public static bool InArea(Player player, Rectangle area)
         {
@@ -41,6 +47,12 @@ namespace Asgard.Systems
             HeimdallWatchtowerArea = Rectangle.Empty;
             BifrostGateArea = Rectangle.Empty;
             GiantsBarrowArea = Rectangle.Empty;
+            FrostGiantHallArea = Rectangle.Empty;
+            JotunWatchtowerArea = Rectangle.Empty;
+            IcebornDrakkarArea = Rectangle.Empty;
+            FimbulCryptOneArea = Rectangle.Empty;
+            FimbulCryptTwoArea = Rectangle.Empty;
+            FimbulCryptThreeArea = Rectangle.Empty;
         }
 
         public override void SaveWorldData(TagCompound tag)
@@ -81,6 +93,30 @@ namespace Asgard.Systems
             tag["GiantsBarrowY"] = GiantsBarrowArea.Y;
             tag["GiantsBarrowW"] = GiantsBarrowArea.Width;
             tag["GiantsBarrowH"] = GiantsBarrowArea.Height;
+            tag["FrostGiantHallX"] = FrostGiantHallArea.X;
+            tag["FrostGiantHallY"] = FrostGiantHallArea.Y;
+            tag["FrostGiantHallW"] = FrostGiantHallArea.Width;
+            tag["FrostGiantHallH"] = FrostGiantHallArea.Height;
+            tag["JotunWatchtowerX"] = JotunWatchtowerArea.X;
+            tag["JotunWatchtowerY"] = JotunWatchtowerArea.Y;
+            tag["JotunWatchtowerW"] = JotunWatchtowerArea.Width;
+            tag["JotunWatchtowerH"] = JotunWatchtowerArea.Height;
+            tag["IcebornDrakkarX"] = IcebornDrakkarArea.X;
+            tag["IcebornDrakkarY"] = IcebornDrakkarArea.Y;
+            tag["IcebornDrakkarW"] = IcebornDrakkarArea.Width;
+            tag["IcebornDrakkarH"] = IcebornDrakkarArea.Height;
+            tag["FimbulCryptOneX"] = FimbulCryptOneArea.X;
+            tag["FimbulCryptOneY"] = FimbulCryptOneArea.Y;
+            tag["FimbulCryptOneW"] = FimbulCryptOneArea.Width;
+            tag["FimbulCryptOneH"] = FimbulCryptOneArea.Height;
+            tag["FimbulCryptTwoX"] = FimbulCryptTwoArea.X;
+            tag["FimbulCryptTwoY"] = FimbulCryptTwoArea.Y;
+            tag["FimbulCryptTwoW"] = FimbulCryptTwoArea.Width;
+            tag["FimbulCryptTwoH"] = FimbulCryptTwoArea.Height;
+            tag["FimbulCryptThreeX"] = FimbulCryptThreeArea.X;
+            tag["FimbulCryptThreeY"] = FimbulCryptThreeArea.Y;
+            tag["FimbulCryptThreeW"] = FimbulCryptThreeArea.Width;
+            tag["FimbulCryptThreeH"] = FimbulCryptThreeArea.Height;
         }
 
         public override void LoadWorldData(TagCompound tag)
@@ -97,6 +133,12 @@ namespace Asgard.Systems
             HeimdallWatchtowerArea = new Rectangle(tag.GetInt("HeimdallWatchtowerX"), tag.GetInt("HeimdallWatchtowerY"), tag.GetInt("HeimdallWatchtowerW"), tag.GetInt("HeimdallWatchtowerH"));
             BifrostGateArea = new Rectangle(tag.GetInt("BifrostGateX"), tag.GetInt("BifrostGateY"), tag.GetInt("BifrostGateW"), tag.GetInt("BifrostGateH"));
             GiantsBarrowArea = new Rectangle(tag.GetInt("GiantsBarrowX"), tag.GetInt("GiantsBarrowY"), tag.GetInt("GiantsBarrowW"), tag.GetInt("GiantsBarrowH"));
+            FrostGiantHallArea = new Rectangle(tag.GetInt("FrostGiantHallX"), tag.GetInt("FrostGiantHallY"), tag.GetInt("FrostGiantHallW"), tag.GetInt("FrostGiantHallH"));
+            JotunWatchtowerArea = new Rectangle(tag.GetInt("JotunWatchtowerX"), tag.GetInt("JotunWatchtowerY"), tag.GetInt("JotunWatchtowerW"), tag.GetInt("JotunWatchtowerH"));
+            IcebornDrakkarArea = new Rectangle(tag.GetInt("IcebornDrakkarX"), tag.GetInt("IcebornDrakkarY"), tag.GetInt("IcebornDrakkarW"), tag.GetInt("IcebornDrakkarH"));
+            FimbulCryptOneArea = new Rectangle(tag.GetInt("FimbulCryptOneX"), tag.GetInt("FimbulCryptOneY"), tag.GetInt("FimbulCryptOneW"), tag.GetInt("FimbulCryptOneH"));
+            FimbulCryptTwoArea = new Rectangle(tag.GetInt("FimbulCryptTwoX"), tag.GetInt("FimbulCryptTwoY"), tag.GetInt("FimbulCryptTwoW"), tag.GetInt("FimbulCryptTwoH"));
+            FimbulCryptThreeArea = new Rectangle(tag.GetInt("FimbulCryptThreeX"), tag.GetInt("FimbulCryptThreeY"), tag.GetInt("FimbulCryptThreeW"), tag.GetInt("FimbulCryptThreeH"));
         }
 
         public override void NetSend(BinaryWriter writer)
@@ -137,6 +179,30 @@ namespace Asgard.Systems
             writer.Write(GiantsBarrowArea.Y);
             writer.Write(GiantsBarrowArea.Width);
             writer.Write(GiantsBarrowArea.Height);
+            writer.Write(FrostGiantHallArea.X);
+            writer.Write(FrostGiantHallArea.Y);
+            writer.Write(FrostGiantHallArea.Width);
+            writer.Write(FrostGiantHallArea.Height);
+            writer.Write(JotunWatchtowerArea.X);
+            writer.Write(JotunWatchtowerArea.Y);
+            writer.Write(JotunWatchtowerArea.Width);
+            writer.Write(JotunWatchtowerArea.Height);
+            writer.Write(IcebornDrakkarArea.X);
+            writer.Write(IcebornDrakkarArea.Y);
+            writer.Write(IcebornDrakkarArea.Width);
+            writer.Write(IcebornDrakkarArea.Height);
+            writer.Write(FimbulCryptOneArea.X);
+            writer.Write(FimbulCryptOneArea.Y);
+            writer.Write(FimbulCryptOneArea.Width);
+            writer.Write(FimbulCryptOneArea.Height);
+            writer.Write(FimbulCryptTwoArea.X);
+            writer.Write(FimbulCryptTwoArea.Y);
+            writer.Write(FimbulCryptTwoArea.Width);
+            writer.Write(FimbulCryptTwoArea.Height);
+            writer.Write(FimbulCryptThreeArea.X);
+            writer.Write(FimbulCryptThreeArea.Y);
+            writer.Write(FimbulCryptThreeArea.Width);
+            writer.Write(FimbulCryptThreeArea.Height);
         }
 
         public override void NetReceive(BinaryReader reader)
@@ -153,6 +219,12 @@ namespace Asgard.Systems
             HeimdallWatchtowerArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
             BifrostGateArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
             GiantsBarrowArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+            FrostGiantHallArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+            JotunWatchtowerArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+            IcebornDrakkarArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+            FimbulCryptOneArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+            FimbulCryptTwoArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+            FimbulCryptThreeArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
         }
     }
 }

@@ -49,3 +49,9 @@ python3 tools/shadwtmod/tmod.py . gen|lint|check|preview
 - **Not done this run:** new sprites (the 2026-11 round-2 art stands) and new content: the roster is already large (62 items, 8 creatures, 4 bosses, 3 structures); only generator sync, sounds, music, boot test, CI and the site were added.
 
 **Multi-part bosses.** Nidhogg is a worm: a head leading a chain of 12 shootable coil segments (each wounds Nidhogg 2% when destroyed). Multi-part bosses are built and loaded in a server, never played. Fenrir's snapped Gleipnir chains are three shootable shackles on chain links.
+
+## Ice world (world generation)
+
+`content/mod.json` `ice` widens the snow biome (about 130 tiles each side), fills it 90 deep with snow and ice, and adds ice spires, frozen lakes, ice veins and frost caves. New blocks **Frost Brick** and **Rimestone** (hand-drawn 16x16 seamless tiles, `preview/ice-blocks.png`) build four snow structures: Frost Giant Hall, Jotun Watchtower, Iceborn Drakkar on the surface, and three Fimbul Crypts (buried vaults, two chests each) under the ice.
+
+Rung reached: built and loaded in a real tModLoader server (seed 7, small world); `ICE old=1047..1420 new=917..1550` logged, all 14 structures placed with full chests, none overlapping; `preview/ice-box.png` is a map render of the saved world. Never walked in a client; ice shapes, lake and spire look, and loot balance are unjudged. Minecraft translations of the new ice structures are not made yet.

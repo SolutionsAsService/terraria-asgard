@@ -1,151 +1,195 @@
 [
- {
-  "id": "RuneStoneBrick",
-  "name": "Rune Stone Brick",
-  "pattern": "n:auto",
-  "palette": "basalt",
-  "map_color": "#5a5a6c",
-  "dust": "Stone",
-  "pattern_v1": "brick"
- },
- {
-  "id": "ValhallaGold",
-  "name": "Valhalla Gold",
-  "pattern": "n:auto",
-  "palette": "gold",
-  "map_color": "#d8b030",
-  "dust": "GoldCoin",
-  "pattern_v1": "golden"
- },
- {
-  "id": "CarvedRune",
-  "name": "Carved Rune Stone",
-  "pattern": "n:auto",
-  "palette": "basalt",
-  "map_color": "#6a6a80",
-  "dust": "Stone",
-  "pattern_v1": "weathered"
- },
- {
-  "id": "AsgardTimber",
-  "name": "Asgard Timber",
-  "pattern": "n:auto",
-  "palette": "wood",
-  "map_color": "#8a6a3a",
-  "dust": "WoodFurniture",
-  "pattern_v1": "timber"
- },
- {
-  "id": "AsgardShingle",
-  "name": "Asgard Shingle",
-  "pattern": "n:auto",
-  "palette": "wood",
-  "map_color": "#6a4a2a",
-  "dust": "WoodFurniture",
-  "pattern_v1": "shingle"
- },
- {
-  "id": "RuneMoss",
-  "name": "Rune Moss Stone",
-  "pattern": "n:auto",
-  "palette": "basalt",
-  "map_color": "#40604a",
-  "dust": "Grass",
-  "pattern_v1": "moss"
- },
- {
-  "id": "YggdrasilBark",
-  "name": "Yggdrasil Bark",
-  "pattern": "n:auto",
-  "palette": "wood",
-  "map_color": "#7a5a34",
-  "dust": "WoodFurniture",
-  "pattern_v1": "timber"
- },
- {
-  "id": "WorldTreeLeaves",
-  "name": "World Tree Leaves",
-  "pattern": "n:auto",
-  "palette": "gold",
-  "map_color": "#c8b040",
-  "dust": "Grass",
-  "pattern_v1": "moss"
- },
- {
-  "id": "HelStone",
-  "name": "Hel Stone",
-  "pattern": "n:auto",
-  "palette": "basalt",
-  "map_color": "#2a2a38",
-  "dust": "Stone",
-  "pattern_v1": "blackmarble"
- },
- {
-  "id": "LongshipPlank",
-  "name": "Longship Plank",
-  "tooltip": "Tarred clinker planking.",
-  "pattern": "n:auto",
-  "palette": "wood",
-  "map_color": "#6a4a28",
-  "dust": "WoodFurniture",
-  "resist": 2,
-  "recipe": {
-   "ingredients": [
-    [
-     "vanilla:Wood",
-     4
-    ]
-   ],
-   "station": "vanilla:WorkBenches",
-   "count": 4
+  {
+    "id": "RuneStoneBrick",
+    "name": "Rune Stone Brick",
+    "pattern": "n:auto",
+    "palette": "basalt",
+    "map_color": "#5a5a6c",
+    "dust": "Stone",
+    "pattern_v1": "brick"
+  },
+  {
+    "id": "ValhallaGold",
+    "name": "Valhalla Gold",
+    "pattern": "n:auto",
+    "palette": "gold",
+    "map_color": "#d8b030",
+    "dust": "GoldCoin",
+    "pattern_v1": "golden"
+  },
+  {
+    "id": "CarvedRune",
+    "name": "Carved Rune Stone",
+    "pattern": "n:auto",
+    "palette": "basalt",
+    "map_color": "#6a6a80",
+    "dust": "Stone",
+    "pattern_v1": "weathered"
+  },
+  {
+    "id": "AsgardTimber",
+    "name": "Asgard Timber",
+    "pattern": "n:auto",
+    "palette": "wood",
+    "map_color": "#8a6a3a",
+    "dust": "WoodFurniture",
+    "pattern_v1": "timber"
+  },
+  {
+    "id": "AsgardShingle",
+    "name": "Asgard Shingle",
+    "pattern": "n:auto",
+    "palette": "wood",
+    "map_color": "#6a4a2a",
+    "dust": "WoodFurniture",
+    "pattern_v1": "shingle"
+  },
+  {
+    "id": "RuneMoss",
+    "name": "Rune Moss Stone",
+    "pattern": "n:auto",
+    "palette": "basalt",
+    "map_color": "#40604a",
+    "dust": "Grass",
+    "pattern_v1": "moss"
+  },
+  {
+    "id": "YggdrasilBark",
+    "name": "Yggdrasil Bark",
+    "pattern": "n:auto",
+    "palette": "wood",
+    "map_color": "#7a5a34",
+    "dust": "WoodFurniture",
+    "pattern_v1": "timber"
+  },
+  {
+    "id": "WorldTreeLeaves",
+    "name": "World Tree Leaves",
+    "pattern": "n:auto",
+    "palette": "gold",
+    "map_color": "#c8b040",
+    "dust": "Grass",
+    "pattern_v1": "moss"
+  },
+  {
+    "id": "HelStone",
+    "name": "Hel Stone",
+    "pattern": "n:auto",
+    "palette": "basalt",
+    "map_color": "#2a2a38",
+    "dust": "Stone",
+    "pattern_v1": "blackmarble"
+  },
+  {
+    "id": "LongshipPlank",
+    "name": "Longship Plank",
+    "tooltip": "Tarred clinker planking.",
+    "pattern": "n:auto",
+    "palette": "wood",
+    "map_color": "#6a4a28",
+    "dust": "WoodFurniture",
+    "resist": 2,
+    "recipe": {
+      "ingredients": [
+        [
+          "vanilla:Wood",
+          4
+        ]
+      ],
+      "station": "vanilla:WorkBenches",
+      "count": 4
+    }
+  },
+  {
+    "id": "SailCloth",
+    "name": "Sail Cloth",
+    "tooltip": "Heavy woollen sailcloth.",
+    "pattern": "n:auto",
+    "palette": "linen",
+    "map_color": "#d8ceac",
+    "dust": "Silk",
+    "resist": 1,
+    "recipe": {
+      "ingredients": [
+        [
+          "vanilla:Wood",
+          1
+        ],
+        [
+          "vanilla:Cobweb",
+          3
+        ]
+      ],
+      "station": "vanilla:WorkBenches",
+      "count": 4
+    }
+  },
+  {
+    "id": "TurfSod",
+    "name": "Turf Sod",
+    "tooltip": "Cut turf for longhouse roofs.",
+    "pattern": "n:auto",
+    "palette": "wood",
+    "map_color": "#4f7a3a",
+    "dust": "Grass",
+    "resist": 1,
+    "recipe": {
+      "ingredients": [
+        [
+          "vanilla:DirtBlock",
+          2
+        ],
+        [
+          "vanilla:Wood",
+          1
+        ]
+      ],
+      "station": "vanilla:WorkBenches",
+      "count": 4
+    }
+  },
+  {
+    "id": "FrostBrick",
+    "name": "Frost Brick",
+    "tooltip": "Ice cut into bricks for giants' halls.",
+    "pattern": "n:auto",
+    "palette": "stone",
+    "map_color": "#8cc2e2",
+    "dust": "Ice",
+    "resist": 1,
+    "recipe": {
+      "ingredients": [
+        [
+          "vanilla:IceBlock",
+          2
+        ]
+      ],
+      "station": "vanilla:WorkBenches",
+      "count": 4
+    }
+  },
+  {
+    "id": "Rimestone",
+    "name": "Rimestone",
+    "tooltip": "Frost-crusted rock of the north.",
+    "pattern": "n:auto",
+    "palette": "stone",
+    "map_color": "#4c6680",
+    "dust": "Ice",
+    "resist": 1,
+    "recipe": {
+      "ingredients": [
+        [
+          "vanilla:StoneBlock",
+          2
+        ],
+        [
+          "vanilla:IceBlock",
+          1
+        ]
+      ],
+      "station": "vanilla:WorkBenches",
+      "count": 4
+    }
   }
- },
- {
-  "id": "SailCloth",
-  "name": "Sail Cloth",
-  "tooltip": "Heavy woollen sailcloth.",
-  "pattern": "n:auto",
-  "palette": "linen",
-  "map_color": "#d8ceac",
-  "dust": "Silk",
-  "resist": 1,
-  "recipe": {
-   "ingredients": [
-    [
-     "vanilla:Wood",
-     1
-    ],
-    [
-     "vanilla:Cobweb",
-     3
-    ]
-   ],
-   "station": "vanilla:WorkBenches",
-   "count": 4
-  }
- },
- {
-  "id": "TurfSod",
-  "name": "Turf Sod",
-  "tooltip": "Cut turf for longhouse roofs.",
-  "pattern": "n:auto",
-  "palette": "wood",
-  "map_color": "#4f7a3a",
-  "dust": "Grass",
-  "resist": 1,
-  "recipe": {
-   "ingredients": [
-    [
-     "vanilla:DirtBlock",
-     2
-    ],
-    [
-     "vanilla:Wood",
-     1
-    ]
-   ],
-   "station": "vanilla:WorkBenches",
-   "count": 4
-  }
- }
 ]
