@@ -326,5 +326,151 @@
     }
    ]
   }
+ },
+ {
+  "id": "HeimdallWatchtower",
+  "kind": "watchtower",
+  "site": "surface",
+  "width": 21,
+  "tile_map": {
+   "B": "RuneStoneBrick",
+   "G": "ValhallaGold",
+   "H": "CarvedRune",
+   "L": "TurfSod"
+  },
+  "wall": "StoneSlab",
+  "column_wall": "StoneSlab",
+  "chest_loot": {
+   "top": [
+    {
+     "item": "vanilla:GoldCoin",
+     "min": 3,
+     "max": 8
+    },
+    {
+     "item": "mod:HeimdallsEye",
+     "min": 1,
+     "max": 1,
+     "chance": 0.12
+    },
+    {
+     "item": "mod:ValhallaHoney",
+     "min": 1,
+     "max": 3,
+     "chance": 0.5
+    }
+   ],
+   "base": [
+    {
+     "item": "mod:RuneStone",
+     "min": 2,
+     "max": 6
+    },
+    {
+     "item": "vanilla:GoldCoin",
+     "min": 1,
+     "max": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "BifrostGate",
+  "kind": "gate",
+  "site": "surface",
+  "width": 45,
+  "tile_map": {
+   "B": "RuneStoneBrick",
+   "G": "ValhallaGold",
+   "H": "CarvedRune",
+   "L": "AsgardTimber"
+  },
+  "wall": "StoneSlab",
+  "column_wall": "StoneSlab",
+  "chest_loot": {
+   "gate": [
+    {
+     "item": "vanilla:GoldCoin",
+     "min": 3,
+     "max": 8
+    },
+    {
+     "item": "mod:RainbowShard",
+     "min": 1,
+     "max": 3,
+     "chance": 0.5
+    },
+    {
+     "item": "mod:RuneStone",
+     "min": 2,
+     "max": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "GiantsBarrow",
+  "kind": "labyrinth",
+  "site": "underground",
+  "cells": [
+   11,
+   5
+  ],
+  "seed": 11,
+  "shaft": true,
+  "tile_map": {
+   "B": "HelStone",
+   "G": "HelStone",
+   "H": "CarvedRune",
+   "L": "RuneMoss"
+  },
+  "wall": "StoneSlab",
+  "column_wall": "StoneSlab",
+  "chest_loot": {
+   "great": [
+    {
+     "item": "mod:Gjallarhorn",
+     "denom": 1
+    },
+    {
+     "item": "mod:FenrirsChain",
+     "denom": 1
+    },
+    {
+     "item": "mod:OdinsMantle",
+     "denom": 2
+    },
+    {
+     "item": "vanilla:GoldCoin",
+     "denom": 1,
+     "min": 15,
+     "max": 30
+    }
+   ],
+   "dead_end": [
+    {
+     "item": "mod:RuneStone",
+     "denom": 1,
+     "min": 2,
+     "max": 6
+    },
+    {
+     "item": "mod:SerpentScale",
+     "denom": 2,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "item": "mod:FreyrsTotem",
+     "denom": 8
+    },
+    {
+     "item": "vanilla:GoldCoin",
+     "denom": 1,
+     "min": 2,
+     "max": 8
+    }
+   ]
+  }
  }
 ]

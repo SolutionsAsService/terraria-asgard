@@ -84,7 +84,7 @@
   "id": "LongshipPlank",
   "name": "Longship Plank",
   "tooltip": "Tarred clinker planking.",
-  "pattern": "timber",
+  "pattern": "n:auto",
   "palette": "wood",
   "map_color": "#6a4a28",
   "dust": "WoodFurniture",
@@ -104,7 +104,7 @@
   "id": "SailCloth",
   "name": "Sail Cloth",
   "tooltip": "Heavy woollen sailcloth.",
-  "pattern": "brick",
+  "pattern": "n:auto",
   "palette": "linen",
   "map_color": "#d8ceac",
   "dust": "Silk",
@@ -118,6 +118,30 @@
     [
      "vanilla:Cobweb",
      3
+    ]
+   ],
+   "station": "vanilla:WorkBenches",
+   "count": 4
+  }
+ },
+ {
+  "id": "TurfSod",
+  "name": "Turf Sod",
+  "tooltip": "Cut turf for longhouse roofs.",
+  "pattern": "n:auto",
+  "palette": "wood",
+  "map_color": "#4f7a3a",
+  "dust": "Grass",
+  "resist": 1,
+  "recipe": {
+   "ingredients": [
+    [
+     "vanilla:DirtBlock",
+     2
+    ],
+    [
+     "vanilla:Wood",
+     1
     ]
    ],
    "station": "vanilla:WorkBenches",

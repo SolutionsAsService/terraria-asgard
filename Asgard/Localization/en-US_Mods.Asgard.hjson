@@ -440,6 +440,11 @@ Mods: {
 				DisplayName: Sail Cloth
 				Tooltip: ""
 			}
+
+			TurfSod: {
+				DisplayName: Turf Sod
+				Tooltip: ""
+			}
 		}
 
 		NPCs: {
@@ -929,6 +934,11 @@ Items: {
 
 	TrollHide: {
 		DisplayName: Troll Hide
+		Tooltip: ""
+	}
+
+	TurfSod: {
+		DisplayName: Turf Sod
 		Tooltip: ""
 	}
 

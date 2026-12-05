@@ -18,6 +18,9 @@ namespace Asgard.Systems
         public static Rectangle YggdrasilArea;
         public static Rectangle StrandedLongshipArea;
         public static Rectangle NorneShrineArea;
+        public static Rectangle HeimdallWatchtowerArea;
+        public static Rectangle BifrostGateArea;
+        public static Rectangle GiantsBarrowArea;
 
         public static bool InArea(Player player, Rectangle area)
         {
@@ -35,6 +38,9 @@ namespace Asgard.Systems
             YggdrasilArea = Rectangle.Empty;
             StrandedLongshipArea = Rectangle.Empty;
             NorneShrineArea = Rectangle.Empty;
+            HeimdallWatchtowerArea = Rectangle.Empty;
+            BifrostGateArea = Rectangle.Empty;
+            GiantsBarrowArea = Rectangle.Empty;
         }
 
         public override void SaveWorldData(TagCompound tag)
@@ -63,6 +69,18 @@ namespace Asgard.Systems
             tag["NorneShrineY"] = NorneShrineArea.Y;
             tag["NorneShrineW"] = NorneShrineArea.Width;
             tag["NorneShrineH"] = NorneShrineArea.Height;
+            tag["HeimdallWatchtowerX"] = HeimdallWatchtowerArea.X;
+            tag["HeimdallWatchtowerY"] = HeimdallWatchtowerArea.Y;
+            tag["HeimdallWatchtowerW"] = HeimdallWatchtowerArea.Width;
+            tag["HeimdallWatchtowerH"] = HeimdallWatchtowerArea.Height;
+            tag["BifrostGateX"] = BifrostGateArea.X;
+            tag["BifrostGateY"] = BifrostGateArea.Y;
+            tag["BifrostGateW"] = BifrostGateArea.Width;
+            tag["BifrostGateH"] = BifrostGateArea.Height;
+            tag["GiantsBarrowX"] = GiantsBarrowArea.X;
+            tag["GiantsBarrowY"] = GiantsBarrowArea.Y;
+            tag["GiantsBarrowW"] = GiantsBarrowArea.Width;
+            tag["GiantsBarrowH"] = GiantsBarrowArea.Height;
         }
 
         public override void LoadWorldData(TagCompound tag)
@@ -76,6 +94,9 @@ namespace Asgard.Systems
             YggdrasilArea = new Rectangle(tag.GetInt("YggdrasilX"), tag.GetInt("YggdrasilY"), tag.GetInt("YggdrasilW"), tag.GetInt("YggdrasilH"));
             StrandedLongshipArea = new Rectangle(tag.GetInt("StrandedLongshipX"), tag.GetInt("StrandedLongshipY"), tag.GetInt("StrandedLongshipW"), tag.GetInt("StrandedLongshipH"));
             NorneShrineArea = new Rectangle(tag.GetInt("NorneShrineX"), tag.GetInt("NorneShrineY"), tag.GetInt("NorneShrineW"), tag.GetInt("NorneShrineH"));
+            HeimdallWatchtowerArea = new Rectangle(tag.GetInt("HeimdallWatchtowerX"), tag.GetInt("HeimdallWatchtowerY"), tag.GetInt("HeimdallWatchtowerW"), tag.GetInt("HeimdallWatchtowerH"));
+            BifrostGateArea = new Rectangle(tag.GetInt("BifrostGateX"), tag.GetInt("BifrostGateY"), tag.GetInt("BifrostGateW"), tag.GetInt("BifrostGateH"));
+            GiantsBarrowArea = new Rectangle(tag.GetInt("GiantsBarrowX"), tag.GetInt("GiantsBarrowY"), tag.GetInt("GiantsBarrowW"), tag.GetInt("GiantsBarrowH"));
         }
 
         public override void NetSend(BinaryWriter writer)
@@ -104,6 +125,18 @@ namespace Asgard.Systems
             writer.Write(NorneShrineArea.Y);
             writer.Write(NorneShrineArea.Width);
             writer.Write(NorneShrineArea.Height);
+            writer.Write(HeimdallWatchtowerArea.X);
+            writer.Write(HeimdallWatchtowerArea.Y);
+            writer.Write(HeimdallWatchtowerArea.Width);
+            writer.Write(HeimdallWatchtowerArea.Height);
+            writer.Write(BifrostGateArea.X);
+            writer.Write(BifrostGateArea.Y);
+            writer.Write(BifrostGateArea.Width);
+            writer.Write(BifrostGateArea.Height);
+            writer.Write(GiantsBarrowArea.X);
+            writer.Write(GiantsBarrowArea.Y);
+            writer.Write(GiantsBarrowArea.Width);
+            writer.Write(GiantsBarrowArea.Height);
         }
 
         public override void NetReceive(BinaryReader reader)
@@ -117,6 +150,9 @@ namespace Asgard.Systems
             YggdrasilArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
             StrandedLongshipArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
             NorneShrineArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+            HeimdallWatchtowerArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+            BifrostGateArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+            GiantsBarrowArea = new Rectangle(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
         }
     }
 }
