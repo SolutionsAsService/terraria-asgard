@@ -2,1068 +2,534 @@ Mods: {
 	Asgard: {
 		Items: {
 			DraugrHelm: {
-				DisplayName: Draugr Helm
-				Tooltip: +3% critical chance
+				DisplayName: '''Draugr Helm'''
+				Tooltip: '''+3% critical chance'''
 			}
-
 			DraugrMail: {
-				DisplayName: Draugr Mail
-				Tooltip: +20 maximum life
+				DisplayName: '''Draugr Mail'''
+				Tooltip: '''+20 maximum life'''
 			}
-
 			DraugrGreaves: {
-				DisplayName: Draugr Greaves
-				Tooltip: +5% movement speed
+				DisplayName: '''Draugr Greaves'''
+				Tooltip: '''+5% movement speed'''
 			}
-
 			WargHood: {
-				DisplayName: Warg Pelt Cap
-				Tooltip: +4% critical chance
+				DisplayName: '''Warg Pelt Cap'''
+				Tooltip: '''+4% critical chance'''
 			}
-
 			WargJerkin: {
-				DisplayName: Warg Pelt Mantle
-				Tooltip: +6% movement speed
+				DisplayName: '''Warg Pelt Mantle'''
+				Tooltip: '''+6% movement speed'''
 			}
-
 			WargWraps: {
-				DisplayName: Warg Leg Wraps
-				Tooltip: Increased jump height
+				DisplayName: '''Warg Leg Wraps'''
+				Tooltip: '''Increased jump height'''
 			}
-
 			EinherjarHelm: {
-				DisplayName: Einherjar Helm
-				Tooltip: +5% damage
+				DisplayName: '''Einherjar Helm'''
+				Tooltip: '''+5% damage'''
 			}
-
 			EinherjarPlate: {
-				DisplayName: Einherjar Breastplate
-				Tooltip: +30 maximum life
+				DisplayName: '''Einherjar Breastplate'''
+				Tooltip: '''+30 maximum life'''
 			}
-
 			EinherjarGreaves: {
-				DisplayName: Einherjar Greaves
-				Tooltip: +8% movement speed
+				DisplayName: '''Einherjar Greaves'''
+				Tooltip: '''+8% movement speed'''
 			}
-
 			ValkyrieHelm: {
-				DisplayName: Valkyrie Winged Helm
-				Tooltip: +40 maximum mana, no fall damage
+				DisplayName: '''Valkyrie Winged Helm'''
+				Tooltip: '''+40 maximum mana, no fall damage'''
 			}
-
 			ValkyrieCuirass: {
-				DisplayName: Valkyrie Cuirass
-				Tooltip: +6% damage
+				DisplayName: '''Valkyrie Cuirass'''
+				Tooltip: '''+6% damage'''
 			}
-
 			ValkyrieSkirt: {
-				DisplayName: Valkyrie Tassets
-				Tooltip: +10% movement speed
+				DisplayName: '''Valkyrie Tassets'''
+				Tooltip: '''+10% movement speed'''
 			}
-
 			HelCowl: {
-				DisplayName: Helheim Cowl
-				Tooltip: +60 maximum mana
+				DisplayName: '''Helheim Cowl'''
+				Tooltip: '''+60 maximum mana'''
 			}
-
 			HelShroud: {
-				DisplayName: Helheim Shroud
-				Tooltip: +8% damage
+				DisplayName: '''Helheim Shroud'''
+				Tooltip: '''+8% damage'''
 			}
-
 			HelWraps: {
-				DisplayName: Helheim Wraps
-				Tooltip: +10% movement speed
+				DisplayName: '''Helheim Wraps'''
+				Tooltip: '''+10% movement speed'''
 			}
-
 			Mjolnir: {
-				DisplayName: Mjölnir
-				Tooltip: Thor's hammer. Strikes hard; slays frost giants and the dead.
+				DisplayName: '''Mjölnir'''
+				Tooltip: '''Thor's hammer. Strikes hard; slays frost giants and the dead.'''
 			}
-
 			Gungnir: {
-				DisplayName: Gungnir
-				Tooltip: Odin's spear. It never misses its mark.
+				DisplayName: '''Gungnir'''
+				Tooltip: '''Odin's spear. It never misses its mark.'''
 			}
-
 			Gjallarhorn: {
-				DisplayName: Gjallarhorn
-				Tooltip: Heimdall's horn. Quickens your step and steadies your strikes.
+				DisplayName: '''Gjallarhorn'''
+				Tooltip: '''Heimdall's horn. Quickens your step and steadies your strikes.'''
 			}
-
 			FreyrsBow: {
-				DisplayName: Skadi's Hunting Bow
-				Tooltip: A winter huntress's bow. Fast and light.
+				DisplayName: '''Skadi's Hunting Bow'''
+				Tooltip: '''A winter huntress's bow. Fast and light.'''
 			}
-
 			DraugrBlade: {
-				DisplayName: Draugr Blade
-				Tooltip: A barrow-blade, nicked and rusted but still sharp.
+				DisplayName: '''Draugr Blade'''
+				Tooltip: '''A barrow-blade, nicked and rusted but still sharp.'''
 			}
-
 			StaffOfStorms: {
-				DisplayName: Staff of Storms
-				Tooltip: Thor's lightning at your call.
+				DisplayName: '''Staff of Storms'''
+				Tooltip: '''Thor's lightning at your call.'''
 			}
-
 			RavenCharm: {
-				DisplayName: Odin's Raven Charm
-				Tooltip: Huginn and Muninn tell you where to strike.
+				DisplayName: '''Odin's Raven Charm'''
+				Tooltip: '''Huginn and Muninn tell you where to strike.'''
 			}
-
 			BifrostBoots: {
-				DisplayName: Bifrost Sandals
-				Tooltip: Walk the rainbow bridge.
+				DisplayName: '''Bifrost Sandals'''
+				Tooltip: '''Walk the rainbow bridge.'''
 			}
-
 			TyrsShield: {
-				DisplayName: Tyr's Oathshield
-				Tooltip: He gave his hand for an oath. You take no knockback.
+				DisplayName: '''Tyr's Oathshield'''
+				Tooltip: '''He gave his hand for an oath. You take no knockback.'''
 			}
-
 			HeimdallsEye: {
-				DisplayName: Heimdall's Eye
-				Tooltip: He hears the grass grow. Critical strikes and a longer stride.
+				DisplayName: '''Heimdall's Eye'''
+				Tooltip: '''He hears the grass grow. Critical strikes and a longer stride.'''
 			}
-
 			FreyrsTotem: {
-				DisplayName: Freyr's Totem
-				Tooltip: A golden harvest-idol. More life, regenerating.
+				DisplayName: '''Freyr's Totem'''
+				Tooltip: '''A golden harvest-idol. More life, regenerating.'''
 			}
-
 			OdinsMantle: {
-				DisplayName: Odin's Mantle
-				Tooltip: A wanderer's cloak. More damage, more mana.
+				DisplayName: '''Odin's Mantle'''
+				Tooltip: '''A wanderer's cloak. More damage, more mana.'''
 			}
-
 			FenrirsFetter: {
-				DisplayName: Gleipnir Fragment
-				Tooltip: A sliver of the unbreakable ribbon. Grants minions and resolve.
+				DisplayName: '''Gleipnir Fragment'''
+				Tooltip: '''A sliver of the unbreakable ribbon. Grants minions and resolve.'''
 			}
-
 			ThorsValorPotion: {
-				DisplayName: Thor's Valor
-				Tooltip: Increases damage
+				DisplayName: '''Thor's Valor'''
+				Tooltip: '''Increases damage'''
 			}
-
 			AegisPotion: {
-				DisplayName: Aegis of Frigg
-				Tooltip: Life regeneration
+				DisplayName: '''Aegis of Frigg'''
+				Tooltip: '''Life regeneration'''
 			}
-
 			BifrostPotion: {
-				DisplayName: Bifrost Spark
-				Tooltip: Increases movement speed
+				DisplayName: '''Bifrost Spark'''
+				Tooltip: '''Increases movement speed'''
 			}
-
 			AllFathersEyePotion: {
-				DisplayName: All-Father's Eye
-				Tooltip: Increases critical chance
+				DisplayName: '''All-Father's Eye'''
+				Tooltip: '''Increases critical chance'''
 			}
-
 			HallMeadPotion: {
-				DisplayName: Hall Mead
-				Tooltip: Strong regeneration
+				DisplayName: '''Hall Mead'''
+				Tooltip: '''Strong regeneration'''
 			}
-
 			TricksterPotion: {
-				DisplayName: Trickster's Draught
-				Tooltip: Speed and critical chance
+				DisplayName: '''Trickster's Draught'''
+				Tooltip: '''Speed and critical chance'''
 			}
-
 			BlessingPotion: {
-				DisplayName: Blessing of Yggdrasil
-				Tooltip: Regeneration and life
+				DisplayName: '''Blessing of Yggdrasil'''
+				Tooltip: '''Regeneration and life'''
 			}
-
 			MimirsPotion: {
-				DisplayName: Mimir's Knowledge
-				Tooltip: Increases mana
+				DisplayName: '''Mimir's Knowledge'''
+				Tooltip: '''Increases mana'''
 			}
-
 			TyrsPotion: {
-				DisplayName: Tyr's Courage
-				Tooltip: Damage and life
+				DisplayName: '''Tyr's Courage'''
+				Tooltip: '''Damage and life'''
 			}
-
 			FreyrsPotion: {
-				DisplayName: Freyr's Blessing
-				Tooltip: Regeneration and speed
+				DisplayName: '''Freyr's Blessing'''
+				Tooltip: '''Regeneration and speed'''
 			}
-
 			ThunderIron: {
-				DisplayName: Thunder Iron
-				Tooltip: Iron struck by lightning. Thor's metal.
+				DisplayName: '''Thunder Iron'''
+				Tooltip: '''Iron struck by lightning. Thor's metal.'''
 			}
-
 			SpindleThread: {
-				DisplayName: Spindle Thread
-				Tooltip: Frigg's weaving.
+				DisplayName: '''Spindle Thread'''
+				Tooltip: '''Frigg's weaving.'''
 			}
-
 			RainbowShard: {
-				DisplayName: Rainbow Shard
-				Tooltip: A splinter of the Bifrost.
+				DisplayName: '''Rainbow Shard'''
+				Tooltip: '''A splinter of the Bifrost.'''
 			}
-
 			MimirGlass: {
-				DisplayName: Mimir Glass
-				Tooltip: From the well of wisdom.
+				DisplayName: '''Mimir Glass'''
+				Tooltip: '''From the well of wisdom.'''
 			}
-
 			ValhallaHoney: {
-				DisplayName: Valhalla Honey
-				Tooltip: The honey of the hall.
+				DisplayName: '''Valhalla Honey'''
+				Tooltip: '''The honey of the hall.'''
 			}
-
 			SerpentScale: {
-				DisplayName: Serpent Scale
-				Tooltip: Loki's trickery, in a scale.
+				DisplayName: '''Serpent Scale'''
+				Tooltip: '''Loki's trickery, in a scale.'''
 			}
-
 			RuneStone: {
-				DisplayName: Rune Stone
-				Tooltip: Cut with the old letters.
+				DisplayName: '''Rune Stone'''
+				Tooltip: '''Cut with the old letters.'''
 			}
-
 			YggdrasilSap: {
-				DisplayName: Yggdrasil Sap
-				Tooltip: Sweet and faintly golden.
+				DisplayName: '''Yggdrasil Sap'''
+				Tooltip: '''Sweet and faintly golden.'''
 			}
-
 			SacredRoot: {
-				DisplayName: Sacred Root
-				Tooltip: A root of the world tree.
+				DisplayName: '''Sacred Root'''
+				Tooltip: '''A root of the world tree.'''
 			}
-
 			Heartwood: {
-				DisplayName: Heartwood
-				Tooltip: Wood from deep in the world tree.
+				DisplayName: '''Heartwood'''
+				Tooltip: '''Wood from deep in the world tree.'''
 			}
-
 			AncientBark: {
-				DisplayName: Ancient Bark
-				Tooltip: Bark older than the gods.
+				DisplayName: '''Ancient Bark'''
+				Tooltip: '''Bark older than the gods.'''
 			}
-
 			WorldTreeLeaf: {
-				DisplayName: World Tree Leaf
-				Tooltip: A golden leaf of Yggdrasil.
+				DisplayName: '''World Tree Leaf'''
+				Tooltip: '''A golden leaf of Yggdrasil.'''
 			}
-
 			YggdrasilFruit: {
-				DisplayName: Yggdrasil Fruit
-				Tooltip: A fruit of the world tree.
+				DisplayName: '''Yggdrasil Fruit'''
+				Tooltip: '''A fruit of the world tree.'''
 			}
-
 			TrollHide: {
-				DisplayName: Troll Hide
-				Tooltip: Tough as stone.
+				DisplayName: '''Troll Hide'''
+				Tooltip: '''Tough as stone.'''
 			}
-
 			FrostGiantTear: {
-				DisplayName: Frost Giant Tear
-				Tooltip: Cold forever.
+				DisplayName: '''Frost Giant Tear'''
+				Tooltip: '''Cold forever.'''
 			}
-
 			FenrirsChain: {
-				DisplayName: Broken Chain
-				Tooltip: Summons Fenrir, the Bound Wolf. Use anywhere.
+				DisplayName: '''Broken Chain'''
+				Tooltip: '''Summons Fenrir, the Bound Wolf. Use anywhere.'''
 			}
-
 			FenrirBag: {
-				DisplayName: Treasure Bag (Fenrir)
-				Tooltip: Right-click to open
+				DisplayName: '''Treasure Bag (Fenrir)'''
+				Tooltip: '''Right-click to open'''
 			}
-
 			Laevateinn: {
-				DisplayName: Laevateinn
-				Tooltip: Surtr's flaming sword, tempered in Muspelheim.
+				DisplayName: '''Laevateinn'''
+				Tooltip: '''Surtr's flaming sword, tempered in Muspelheim.'''
 			}
-
 			NidhoggFang: {
-				DisplayName: Nidhögg's Fang
-				Tooltip: It gnaws the root. It gnaws what it strikes.
+				DisplayName: '''Nidhögg's Fang'''
+				Tooltip: '''It gnaws the root. It gnaws what it strikes.'''
 			}
-
 			ValkyrieSpear: {
-				DisplayName: Valkyrie's Spear
-				Tooltip: Chooses the slain. Strikes fast.
+				DisplayName: '''Valkyrie's Spear'''
+				Tooltip: '''Chooses the slain. Strikes fast.'''
 			}
-
 			HelsGrasp: {
-				DisplayName: Hel's Grasp
-				Tooltip: A pale lantern that bites. Fires wisps of the dead.
+				DisplayName: '''Hel's Grasp'''
+				Tooltip: '''A pale lantern that bites. Fires wisps of the dead.'''
 			}
-
 			SleipnirsShoe: {
-				DisplayName: Sleipnir's Horseshoe
-				Tooltip: Eight legs. Run faster and jump higher.
+				DisplayName: '''Sleipnir's Horseshoe'''
+				Tooltip: '''Eight legs. Run faster and jump higher.'''
 			}
-
 			AcornOfRatatoskr: {
-				DisplayName: Ratatoskr's Acorn
-				Tooltip: The messenger sees all rumour. Increases critical chance and life.
+				DisplayName: '''Ratatoskr's Acorn'''
+				Tooltip: '''The messenger sees all rumour. Increases critical chance and life.'''
 			}
-
 			MuspelheimCore: {
-				DisplayName: Muspelheim Core
-				Tooltip: A coal that was a world. Fire damage and defense.
+				DisplayName: '''Muspelheim Core'''
+				Tooltip: '''A coal that was a world. Fire damage and defense.'''
 			}
-
 			HelsGaze: {
-				DisplayName: Hel's Gaze
-				Tooltip: Half the living, half the dead. Minions and mana.
+				DisplayName: '''Hel's Gaze'''
+				Tooltip: '''Half the living, half the dead. Minions and mana.'''
 			}
-
 			NidhoggHeart: {
-				DisplayName: Heart of the Wyrm
-				Tooltip: Gnawing hunger. Regeneration and crit.
+				DisplayName: '''Heart of the Wyrm'''
+				Tooltip: '''Gnawing hunger. Regeneration and crit.'''
 			}
-
 			EmberOfMuspelheim: {
-				DisplayName: Ember of Muspelheim
-				Tooltip: Still burning.
+				DisplayName: '''Ember of Muspelheim'''
+				Tooltip: '''Still burning.'''
 			}
-
 			WyrmScale: {
-				DisplayName: Wyrm Scale
-				Tooltip: From beneath the roots.
+				DisplayName: '''Wyrm Scale'''
+				Tooltip: '''From beneath the roots.'''
 			}
-
 			HelsCrownShard: {
-				DisplayName: Shard of Hel's Crown
-				Tooltip: Cold bone.
+				DisplayName: '''Shard of Hel's Crown'''
+				Tooltip: '''Cold bone.'''
 			}
-
 			ValkyrieFeather: {
-				DisplayName: Valkyrie Feather
-				Tooltip: White and light as snow.
+				DisplayName: '''Valkyrie Feather'''
+				Tooltip: '''White and light as snow.'''
 			}
-
 			WargPelt: {
-				DisplayName: Warg Pelt
-				Tooltip: Coarse and black.
+				DisplayName: '''Warg Pelt'''
+				Tooltip: '''Coarse and black.'''
 			}
-
 			SleipnirHair: {
-				DisplayName: Sleipnir's Mane
-				Tooltip: Grey as the sea.
+				DisplayName: '''Sleipnir's Mane'''
+				Tooltip: '''Grey as the sea.'''
 			}
-
 			RatatoskrAcorn: {
-				DisplayName: Rat's Acorn
-				Tooltip: Carried between the eagle and the wyrm.
+				DisplayName: '''Rat's Acorn'''
+				Tooltip: '''Carried between the eagle and the wyrm.'''
 			}
-
 			NidhoggSummon: {
-				DisplayName: Gnawed Root
-				Tooltip: Summons Nidhögg. Use near Yggdrasil's roots.
+				DisplayName: '''Gnawed Root'''
+				Tooltip: '''Summons Nidhögg. Use near Yggdrasil's roots.'''
 			}
-
 			SurtrSummon: {
-				DisplayName: Muspel Brand
-				Tooltip: Summons Surtr, lord of fire.
+				DisplayName: '''Muspel Brand'''
+				Tooltip: '''Summons Surtr, lord of fire.'''
 			}
-
 			HelSummon: {
-				DisplayName: Hel's Summons
-				Tooltip: Summons Hel, queen of Niflheim.
+				DisplayName: '''Hel's Summons'''
+				Tooltip: '''Summons Hel, queen of Niflheim.'''
 			}
-
 			NidhoggBag: {
-				DisplayName: Treasure Bag (Nidhögg)
-				Tooltip: Right-click to open
+				DisplayName: '''Treasure Bag (Nidhögg)'''
+				Tooltip: '''Right-click to open'''
 			}
-
 			SurtrBag: {
-				DisplayName: Treasure Bag (Surtr)
-				Tooltip: Right-click to open
+				DisplayName: '''Treasure Bag (Surtr)'''
+				Tooltip: '''Right-click to open'''
 			}
-
 			HelBag: {
-				DisplayName: Treasure Bag (Hel)
-				Tooltip: Right-click to open
+				DisplayName: '''Treasure Bag (Hel)'''
+				Tooltip: '''Right-click to open'''
 			}
-
 			RuneStoneBrick: {
-				DisplayName: Rune Stone Brick
+				DisplayName: '''Rune Stone Brick'''
 				Tooltip: ""
 			}
-
 			ValhallaGold: {
-				DisplayName: Valhalla Gold
+				DisplayName: '''Valhalla Gold'''
 				Tooltip: ""
 			}
-
 			CarvedRune: {
-				DisplayName: Carved Rune Stone
+				DisplayName: '''Carved Rune Stone'''
 				Tooltip: ""
 			}
-
 			AsgardTimber: {
-				DisplayName: Asgard Timber
+				DisplayName: '''Asgard Timber'''
 				Tooltip: ""
 			}
-
 			AsgardShingle: {
-				DisplayName: Asgard Shingle
+				DisplayName: '''Asgard Shingle'''
 				Tooltip: ""
 			}
-
 			RuneMoss: {
-				DisplayName: Rune Moss Stone
+				DisplayName: '''Rune Moss Stone'''
 				Tooltip: ""
 			}
-
 			YggdrasilBark: {
-				DisplayName: Yggdrasil Bark
+				DisplayName: '''Yggdrasil Bark'''
 				Tooltip: ""
 			}
-
 			WorldTreeLeaves: {
-				DisplayName: World Tree Leaves
+				DisplayName: '''World Tree Leaves'''
 				Tooltip: ""
 			}
-
 			HelStone: {
-				DisplayName: Hel Stone
+				DisplayName: '''Hel Stone'''
 				Tooltip: ""
 			}
-
 			LongshipPlank: {
-				DisplayName: Longship Plank
-				Tooltip: ""
+				DisplayName: '''Longship Plank'''
+				Tooltip: '''Tarred clinker planking.'''
 			}
-
 			SailCloth: {
-				DisplayName: Sail Cloth
-				Tooltip: ""
+				DisplayName: '''Sail Cloth'''
+				Tooltip: '''Heavy woollen sailcloth.'''
 			}
-
 			TurfSod: {
-				DisplayName: Turf Sod
+				DisplayName: '''Turf Sod'''
+				Tooltip: '''Cut turf for longhouse roofs.'''
+			}
+			RuneStoneBrick: {
+				DisplayName: '''Rune Stone Brick'''
+				Tooltip: ""
+			}
+			ValhallaGold: {
+				DisplayName: '''Valhalla Gold'''
+				Tooltip: ""
+			}
+			CarvedRune: {
+				DisplayName: '''Carved Rune Stone'''
+				Tooltip: ""
+			}
+			AsgardTimber: {
+				DisplayName: '''Asgard Timber'''
+				Tooltip: ""
+			}
+			AsgardShingle: {
+				DisplayName: '''Asgard Shingle'''
+				Tooltip: ""
+			}
+			RuneMoss: {
+				DisplayName: '''Rune Moss Stone'''
+				Tooltip: ""
+			}
+			YggdrasilBark: {
+				DisplayName: '''Yggdrasil Bark'''
+				Tooltip: ""
+			}
+			WorldTreeLeaves: {
+				DisplayName: '''World Tree Leaves'''
+				Tooltip: ""
+			}
+			HelStone: {
+				DisplayName: '''Hel Stone'''
+				Tooltip: ""
+			}
+			LongshipPlank: {
+				DisplayName: '''Longship Plank'''
+				Tooltip: ""
+			}
+			SailCloth: {
+				DisplayName: '''Sail Cloth'''
+				Tooltip: ""
+			}
+			TurfSod: {
+				DisplayName: '''Turf Sod'''
 				Tooltip: ""
 			}
 		}
-
 		NPCs: {
-			Draugr.DisplayName: Draugr
-			Troll.DisplayName: Troll
-			Jotunn.DisplayName: Jötunn
-			OdinsRaven.DisplayName: Odin's Raven
-			Fenrir.DisplayName: Fenrir, the Bound Wolf
-			Warg.DisplayName: Warg
-			Valkyrie.DisplayName: Valkyrie
-			Ratatoskr.DisplayName: Ratatoskr
-			Sleipnir.DisplayName: Sleipnir
-			Nidhogg.DisplayName: Nidhögg
-			Surtr.DisplayName: Surtr, Lord of Muspelheim
-			Hel.DisplayName: Hel, Queen of Niflheim
-			FenrirChainCollar.DisplayName: Gleipnir Chain
-			FenrirChainBack.DisplayName: Gleipnir Chain
-			FenrirChainLeg.DisplayName: Gleipnir Chain
-			NidhoggCoil.DisplayName: Nidhogg's Coil
-			NidhoggCoilTip.DisplayName: Nidhogg's Coil
+			Draugr: {
+				DisplayName: '''Draugr'''
+			}
+			Troll: {
+				DisplayName: '''Troll'''
+			}
+			Jotunn: {
+				DisplayName: '''Jötunn'''
+			}
+			OdinsRaven: {
+				DisplayName: '''Odin's Raven'''
+			}
+			Fenrir: {
+				DisplayName: '''Fenrir, the Bound Wolf'''
+			}
+			Warg: {
+				DisplayName: '''Warg'''
+			}
+			Valkyrie: {
+				DisplayName: '''Valkyrie'''
+			}
+			Ratatoskr: {
+				DisplayName: '''Ratatoskr'''
+			}
+			Sleipnir: {
+				DisplayName: '''Sleipnir'''
+			}
+			Nidhogg: {
+				DisplayName: '''Nidhögg'''
+			}
+			Surtr: {
+				DisplayName: '''Surtr, Lord of Muspelheim'''
+			}
+			Hel: {
+				DisplayName: '''Hel, Queen of Niflheim'''
+			}
+			FenrirChainCollar: {
+				DisplayName: '''Gleipnir Chain'''
+			}
+			FenrirChainBack: {
+				DisplayName: '''Gleipnir Chain'''
+			}
+			FenrirChainLeg: {
+				DisplayName: '''Gleipnir Chain'''
+			}
+			NidhoggCoil: {
+				DisplayName: '''Nidhogg's Coil'''
+			}
+			NidhoggCoilTip: {
+				DisplayName: '''Nidhogg's Coil'''
+			}
 		}
-
 		Projectiles: {
-			ThorBolt.DisplayName: Thor's Bolt
-			FenrirHowl.DisplayName: Fenrir's Howl
-			FrostShard.DisplayName: Frost Shard
-			NidhoggVenom.DisplayName: Wyrm Venom
-			SurtrFlame.DisplayName: Muspel Flame
-			HelWisp.DisplayName: Wisp of Niflheim
-			FenrirRock.DisplayName: Thrown Stone
+			ThorBolt: {
+				DisplayName: '''Thor's Bolt'''
+			}
+			FenrirHowl: {
+				DisplayName: '''Fenrir's Howl'''
+			}
+			FrostShard: {
+				DisplayName: '''Frost Shard'''
+			}
+			NidhoggVenom: {
+				DisplayName: '''Wyrm Venom'''
+			}
+			SurtrFlame: {
+				DisplayName: '''Muspel Flame'''
+			}
+			HelWisp: {
+				DisplayName: '''Wisp of Niflheim'''
+			}
+			FenrirRock: {
+				DisplayName: '''Thrown Stone'''
+			}
 		}
-
 		Buffs: {
 			ThorsValor: {
-				DisplayName: Thor's Valor
-				Description: Thunder in the arm: more damage
+				DisplayName: '''Thor's Valor'''
+				Description: '''Thunder in the arm: more damage'''
 			}
-
 			AegisOfFrigg: {
-				DisplayName: Aegis of Frigg
-				Description: Frigg's thread holds: life regeneration
+				DisplayName: '''Aegis of Frigg'''
+				Description: '''Frigg's thread holds: life regeneration'''
 			}
-
 			BifrostSpark: {
-				DisplayName: Bifrost Spark
-				Description: The rainbow bridge: faster movement
+				DisplayName: '''Bifrost Spark'''
+				Description: '''The rainbow bridge: faster movement'''
 			}
-
 			AllFathersEye: {
-				DisplayName: All-Father's Eye
-				Description: Odin sees through you: more critical chance
+				DisplayName: '''All-Father's Eye'''
+				Description: '''Odin sees through you: more critical chance'''
 			}
-
 			HallMead: {
-				DisplayName: Hall Mead
-				Description: Valhalla's honey: strong regeneration
+				DisplayName: '''Hall Mead'''
+				Description: '''Valhalla's honey: strong regeneration'''
 			}
-
 			TricksterDraught: {
-				DisplayName: Trickster's Draught
-				Description: Loki's luck: speed and critical chance
+				DisplayName: '''Trickster's Draught'''
+				Description: '''Loki's luck: speed and critical chance'''
 			}
-
 			YggdrasilBlessing: {
-				DisplayName: Blessing of Yggdrasil
-				Description: The world tree's gift: regeneration and life
+				DisplayName: '''Blessing of Yggdrasil'''
+				Description: '''The world tree's gift: regeneration and life'''
 			}
-
 			MimirsKnowledge: {
-				DisplayName: Mimir's Knowledge
-				Description: The well's wisdom: more mana
+				DisplayName: '''Mimir's Knowledge'''
+				Description: '''The well's wisdom: more mana'''
 			}
-
 			TyrsCourage: {
-				DisplayName: Tyr's Courage
-				Description: An oath kept: damage and life
+				DisplayName: '''Tyr's Courage'''
+				Description: '''An oath kept: damage and life'''
 			}
-
 			FreyrsBlessing: {
-				DisplayName: Freyr's Blessing
-				Description: A good harvest: regeneration and speed
+				DisplayName: '''Freyr's Blessing'''
+				Description: '''A good harvest: regeneration and speed'''
 			}
 		}
-
 		SetBonus: {
-			DraugrArmor: +6% damage and +4 life regeneration while undead blood is on your hands
-			WargArmor: +12% critical chance and you take no knockback from beasts
-			EinherjarArmor: +14% damage, +40 life: the chosen of Valhalla fight on
-			ValkyrieArmor: +1 minion, +60 mana: the Valkyries answer
-			HelArmor: +2 minions and +100 mana; the dead walk beside you
+			DraugrArmor: '''+6% damage and +4 life regeneration while undead blood is on your hands'''
+			WargArmor: '''+12% critical chance and you take no knockback from beasts'''
+			EinherjarArmor: '''+14% damage, +40 life: the chosen of Valhalla fight on'''
+			ValkyrieArmor: '''+1 minion, +60 mana: the Valkyries answer'''
+			HelArmor: '''+2 minions and +100 mana; the dead walk beside you'''
 		}
 	}
-}
-
-Buffs: {
-	AegisOfFrigg: {
-		DisplayName: Aegis Of Frigg
-		Description: Mods.Asgard.Buffs.AegisOfFrigg.Description
-	}
-
-	AllFathersEye: {
-		DisplayName: All Fathers Eye
-		Description: Mods.Asgard.Buffs.AllFathersEye.Description
-	}
-
-	BifrostSpark: {
-		DisplayName: Bifrost Spark
-		Description: Mods.Asgard.Buffs.BifrostSpark.Description
-	}
-
-	FreyrsBlessing: {
-		DisplayName: Freyrs Blessing
-		Description: Mods.Asgard.Buffs.FreyrsBlessing.Description
-	}
-
-	HallMead: {
-		DisplayName: Hall Mead
-		Description: Mods.Asgard.Buffs.HallMead.Description
-	}
-
-	MimirsKnowledge: {
-		DisplayName: Mimirs Knowledge
-		Description: Mods.Asgard.Buffs.MimirsKnowledge.Description
-	}
-
-	ThorsValor: {
-		DisplayName: Thors Valor
-		Description: Mods.Asgard.Buffs.ThorsValor.Description
-	}
-
-	TricksterDraught: {
-		DisplayName: Trickster Draught
-		Description: Mods.Asgard.Buffs.TricksterDraught.Description
-	}
-
-	TyrsCourage: {
-		DisplayName: Tyrs Courage
-		Description: Mods.Asgard.Buffs.TyrsCourage.Description
-	}
-
-	YggdrasilBlessing: {
-		DisplayName: Yggdrasil Blessing
-		Description: Mods.Asgard.Buffs.YggdrasilBlessing.Description
-	}
-}
-
-Items: {
-	AcornOfRatatoskr: {
-		DisplayName: Acorn Of Ratatoskr
-		Tooltip: ""
-	}
-
-	AegisPotion: {
-		DisplayName: Aegis Potion
-		Tooltip: ""
-	}
-
-	AllFathersEyePotion: {
-		DisplayName: All Fathers Eye Potion
-		Tooltip: ""
-	}
-
-	AncientBark: {
-		DisplayName: Ancient Bark
-		Tooltip: ""
-	}
-
-	AsgardShingle: {
-		DisplayName: Asgard Shingle
-		Tooltip: ""
-	}
-
-	AsgardTimber: {
-		DisplayName: Asgard Timber
-		Tooltip: ""
-	}
-
-	BifrostBoots: {
-		DisplayName: Bifrost Boots
-		Tooltip: ""
-	}
-
-	BifrostPotion: {
-		DisplayName: Bifrost Potion
-		Tooltip: ""
-	}
-
-	BlessingPotion: {
-		DisplayName: Blessing Potion
-		Tooltip: ""
-	}
-
-	CarvedRune: {
-		DisplayName: Carved Rune
-		Tooltip: ""
-	}
-
-	DraugrBlade: {
-		DisplayName: Draugr Blade
-		Tooltip: ""
-	}
-
-	DraugrGreaves: {
-		DisplayName: Draugr Greaves
-		Tooltip: ""
-	}
-
-	DraugrHelm: {
-		DisplayName: Draugr Helm
-		Tooltip: ""
-	}
-
-	DraugrMail: {
-		DisplayName: Draugr Mail
-		Tooltip: ""
-	}
-
-	EinherjarGreaves: {
-		DisplayName: Einherjar Greaves
-		Tooltip: ""
-	}
-
-	EinherjarHelm: {
-		DisplayName: Einherjar Helm
-		Tooltip: ""
-	}
-
-	EinherjarPlate: {
-		DisplayName: Einherjar Plate
-		Tooltip: ""
-	}
-
-	EmberOfMuspelheim: {
-		DisplayName: Ember Of Muspelheim
-		Tooltip: ""
-	}
-
-	FenrirBag: {
-		DisplayName: Fenrir Bag
-		Tooltip: ""
-	}
-
-	FenrirsChain: {
-		DisplayName: Fenrirs Chain
-		Tooltip: ""
-	}
-
-	FenrirsFetter: {
-		DisplayName: Fenrirs Fetter
-		Tooltip: ""
-	}
-
-	FreyrsBow: {
-		DisplayName: Freyrs Bow
-		Tooltip: ""
-	}
-
-	FreyrsPotion: {
-		DisplayName: Freyrs Potion
-		Tooltip: ""
-	}
-
-	FreyrsTotem: {
-		DisplayName: Freyrs Totem
-		Tooltip: ""
-	}
-
-	FrostGiantTear: {
-		DisplayName: Frost Giant Tear
-		Tooltip: ""
-	}
-
-	Gjallarhorn: {
-		DisplayName: Gjallarhorn
-		Tooltip: ""
-	}
-
-	Gungnir: {
-		DisplayName: Gungnir
-		Tooltip: ""
-	}
-
-	HallMeadPotion: {
-		DisplayName: Hall Mead Potion
-		Tooltip: ""
-	}
-
-	Heartwood: {
-		DisplayName: Heartwood
-		Tooltip: ""
-	}
-
-	HeimdallsEye: {
-		DisplayName: Heimdalls Eye
-		Tooltip: ""
-	}
-
-	HelBag: {
-		DisplayName: Hel Bag
-		Tooltip: ""
-	}
-
-	HelCowl: {
-		DisplayName: Hel Cowl
-		Tooltip: ""
-	}
-
-	HelsCrownShard: {
-		DisplayName: Hels Crown Shard
-		Tooltip: ""
-	}
-
-	HelsGaze: {
-		DisplayName: Hels Gaze
-		Tooltip: ""
-	}
-
-	HelsGrasp: {
-		DisplayName: Hels Grasp
-		Tooltip: ""
-	}
-
-	HelShroud: {
-		DisplayName: Hel Shroud
-		Tooltip: ""
-	}
-
-	HelStone: {
-		DisplayName: Hel Stone
-		Tooltip: ""
-	}
-
-	HelSummon: {
-		DisplayName: Hel Summon
-		Tooltip: ""
-	}
-
-	HelWraps: {
-		DisplayName: Hel Wraps
-		Tooltip: ""
-	}
-
-	Laevateinn: {
-		DisplayName: Laevateinn
-		Tooltip: ""
-	}
-
-	LongshipPlank: {
-		DisplayName: Longship Plank
-		Tooltip: ""
-	}
-
-	MimirGlass: {
-		DisplayName: Mimir Glass
-		Tooltip: ""
-	}
-
-	MimirsPotion: {
-		DisplayName: Mimirs Potion
-		Tooltip: ""
-	}
-
-	Mjolnir: {
-		DisplayName: Mjolnir
-		Tooltip: ""
-	}
-
-	MuspelheimCore: {
-		DisplayName: Muspelheim Core
-		Tooltip: ""
-	}
-
-	NidhoggBag: {
-		DisplayName: Nidhogg Bag
-		Tooltip: ""
-	}
-
-	NidhoggFang: {
-		DisplayName: Nidhogg Fang
-		Tooltip: ""
-	}
-
-	NidhoggHeart: {
-		DisplayName: Nidhogg Heart
-		Tooltip: ""
-	}
-
-	NidhoggSummon: {
-		DisplayName: Nidhogg Summon
-		Tooltip: ""
-	}
-
-	OdinsMantle: {
-		DisplayName: Odins Mantle
-		Tooltip: ""
-	}
-
-	RainbowShard: {
-		DisplayName: Rainbow Shard
-		Tooltip: ""
-	}
-
-	RatatoskrAcorn: {
-		DisplayName: Ratatoskr Acorn
-		Tooltip: ""
-	}
-
-	RavenCharm: {
-		DisplayName: Raven Charm
-		Tooltip: ""
-	}
-
-	RuneMoss: {
-		DisplayName: Rune Moss
-		Tooltip: ""
-	}
-
-	RuneStone: {
-		DisplayName: Rune Stone
-		Tooltip: ""
-	}
-
-	RuneStoneBrick: {
-		DisplayName: Rune Stone Brick
-		Tooltip: ""
-	}
-
-	SacredRoot: {
-		DisplayName: Sacred Root
-		Tooltip: ""
-	}
-
-	SailCloth: {
-		DisplayName: Sail Cloth
-		Tooltip: ""
-	}
-
-	SerpentScale: {
-		DisplayName: Serpent Scale
-		Tooltip: ""
-	}
-
-	SleipnirHair: {
-		DisplayName: Sleipnir Hair
-		Tooltip: ""
-	}
-
-	SleipnirsShoe: {
-		DisplayName: Sleipnirs Shoe
-		Tooltip: ""
-	}
-
-	SpindleThread: {
-		DisplayName: Spindle Thread
-		Tooltip: ""
-	}
-
-	StaffOfStorms: {
-		DisplayName: Staff Of Storms
-		Tooltip: ""
-	}
-
-	SurtrBag: {
-		DisplayName: Surtr Bag
-		Tooltip: ""
-	}
-
-	SurtrSummon: {
-		DisplayName: Surtr Summon
-		Tooltip: ""
-	}
-
-	ThorsValorPotion: {
-		DisplayName: Thors Valor Potion
-		Tooltip: ""
-	}
-
-	ThunderIron: {
-		DisplayName: Thunder Iron
-		Tooltip: ""
-	}
-
-	TricksterPotion: {
-		DisplayName: Trickster Potion
-		Tooltip: ""
-	}
-
-	TrollHide: {
-		DisplayName: Troll Hide
-		Tooltip: ""
-	}
-
-	TurfSod: {
-		DisplayName: Turf Sod
-		Tooltip: ""
-	}
-
-	TyrsPotion: {
-		DisplayName: Tyrs Potion
-		Tooltip: ""
-	}
-
-	TyrsShield: {
-		DisplayName: Tyrs Shield
-		Tooltip: ""
-	}
-
-	ValhallaGold: {
-		DisplayName: Valhalla Gold
-		Tooltip: ""
-	}
-
-	ValhallaHoney: {
-		DisplayName: Valhalla Honey
-		Tooltip: ""
-	}
-
-	ValkyrieCuirass: {
-		DisplayName: Valkyrie Cuirass
-		Tooltip: ""
-	}
-
-	ValkyrieFeather: {
-		DisplayName: Valkyrie Feather
-		Tooltip: ""
-	}
-
-	ValkyrieHelm: {
-		DisplayName: Valkyrie Helm
-		Tooltip: ""
-	}
-
-	ValkyrieSkirt: {
-		DisplayName: Valkyrie Skirt
-		Tooltip: ""
-	}
-
-	ValkyrieSpear: {
-		DisplayName: Valkyrie Spear
-		Tooltip: ""
-	}
-
-	WargHood: {
-		DisplayName: Warg Hood
-		Tooltip: ""
-	}
-
-	WargJerkin: {
-		DisplayName: Warg Jerkin
-		Tooltip: ""
-	}
-
-	WargPelt: {
-		DisplayName: Warg Pelt
-		Tooltip: ""
-	}
-
-	WargWraps: {
-		DisplayName: Warg Wraps
-		Tooltip: ""
-	}
-
-	WorldTreeLeaf: {
-		DisplayName: World Tree Leaf
-		Tooltip: ""
-	}
-
-	WorldTreeLeaves: {
-		DisplayName: World Tree Leaves
-		Tooltip: ""
-	}
-
-	WyrmScale: {
-		DisplayName: Wyrm Scale
-		Tooltip: ""
-	}
-
-	YggdrasilBark: {
-		DisplayName: Yggdrasil Bark
-		Tooltip: ""
-	}
-
-	YggdrasilFruit: {
-		DisplayName: Yggdrasil Fruit
-		Tooltip: ""
-	}
-
-	YggdrasilSap: {
-		DisplayName: Yggdrasil Sap
-		Tooltip: ""
-	}
-}
-
-NPCs: {
-	Draugr.DisplayName: Draugr
-	Fenrir.DisplayName: Fenrir
-	FenrirChainBack.DisplayName: Fenrir Chain Back
-	FenrirChainCollar.DisplayName: Fenrir Chain Collar
-	FenrirChainLeg.DisplayName: Fenrir Chain Leg
-	Hel.DisplayName: Hel
-	Jotunn.DisplayName: Jotunn
-	Nidhogg.DisplayName: Nidhogg
-	NidhoggCoil.DisplayName: Nidhogg Coil
-	NidhoggCoilTip.DisplayName: Nidhogg Coil Tip
-	OdinsRaven.DisplayName: Odins Raven
-	Ratatoskr.DisplayName: Ratatoskr
-	Sleipnir.DisplayName: Sleipnir
-	Surtr.DisplayName: Surtr
-	Troll.DisplayName: Troll
-	Valkyrie.DisplayName: Valkyrie
-	Warg.DisplayName: Warg
-}
-
-Projectiles: {
-	FenrirHowl.DisplayName: Fenrir Howl
-	FenrirRock.DisplayName: Fenrir Rock
-	FrostShard.DisplayName: Frost Shard
-	HelWisp.DisplayName: Hel Wisp
-	NidhoggVenom.DisplayName: Nidhogg Venom
-	SurtrFlame.DisplayName: Surtr Flame
-	ThorBolt.DisplayName: Thor Bolt
 }
